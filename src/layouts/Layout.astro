@@ -1,0 +1,106 @@
+---
+import '../styles/global.css'
+import {email, name, github, linkedin, translator, route, published} from '../data/site'
+import {pageTitle, type Page} from '../data/pages'
+import Arrow from '../components/Arrow.astro'
+interface Props {page:Page; es:boolean}
+const {page, es}=Astro.props
+const {path,intro}=page
+const t=translator(es)
+const url=(p:string)=>route(es,p)
+const language=t('en','es')
+const missing=path==='/404.html'
+const article=path.startsWith('/blog/') && path!=='/blog/'
+const absolute=(p:string)=>new URL(p,Astro.site!).href
+const canonical=absolute(url(path))
+const title=pageTitle(page)
+const image=absolute('/art/'+(page.project?.art==='building'||path.includes('ifc')||path==='/impact/'?'building':'warehouse')+'.jpg')
+const nav=[['/projects/',t('Work','Proyectos')],['/impact/',t('Decisions','Decisiones')],['/blog/',t('Writing','Artículos')],['/about/',t('About','Perfil')]]
+const parent=article?nav[2]:page.project?nav[0]:null
+const author={'@type':'Person','@id':absolute('/#joel'),name,url:absolute('/about/'),sameAs:[github,linkedin],worksFor:{'@type':'Organization',name:'Ingreen Innovación'}}
+const graph=[
+  author,
+  {'@type':'WebSite','@id':absolute('/#website'),url:absolute('/'),name,author:{'@id':author['@id']}},
+  {'@type':path==='/about/'?'ProfilePage':page.guide?'TechArticle':article?'Article':'WebPage',url:canonical,
+   isPartOf:{'@id':absolute('/#website')},name:title,description:intro,inLanguage:language,image,
+   ...(path==='/about/'?{mainEntity:{'@id':author['@id']}}:{}),
+   ...(article?{headline:page.title,author:{'@id':author['@id']},datePublished:published}:{})},
+  ...(parent?[{'@type':'BreadcrumbList',itemListElement:[[url('/'),t('Home','Inicio')],[url(parent[0]),parent[1]],[url(path),page.title]].map(([p,label],i)=>({'@type':'ListItem',position:i+1,name:label,item:absolute(p)}))}]:[])
+]
+---
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="theme-color" content="#101214"/>
+    <title>{title}</title>
+    <meta name="description" content={intro}/>
+    <meta name="author" content={name}/>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+    <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Engineering notes (EN)"/>
+    {missing?<meta name="robots" content="noindex"/>:<>
+      <link rel="canonical" href={canonical}/>
+      <link rel="alternate" hreflang="en" href={absolute(path)}/>
+      <link rel="alternate" hreflang="es" href={absolute('/es'+path)}/>
+      <link rel="alternate" hreflang="x-default" href={absolute(path)}/>
+      <meta property="og:url" content={canonical}/>
+      <meta property="og:locale" content={t('en_US','es_ES')}/>
+      <meta property="og:type" content={article?'article':'website'}/>
+      <meta property="og:title" content={title}/>
+      <meta property="og:description" content={intro}/>
+      <meta property="og:image" content={image}/>
+      <meta name="twitter:card" content="summary_large_image"/>
+      <meta name="twitter:title" content={title}/>
+      <meta name="twitter:description" content={intro}/>
+      <meta name="twitter:image" content={image}/>
+      <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}/>
+    </>}
+  </head>
+  <body data-project={page.project?.id}>
+    <a class="skip" href="#main">{t('Skip to content','Ir al contenido')}</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href={url('/')}><img src="/favicon.svg" width="30" height="30" alt=""/>{name}</a>
+        <nav class="links" aria-label={t('Main','Principal')}>{nav.map(([p,label])=><a href={url(p)} aria-current={path===p?'page':undefined}>{label}</a>)}</nav>
+        <div class="switch">
+          <a lang="en" href={missing?'/':path} aria-label="EN · English" aria-current={!es?'true':undefined}>EN</a>
+          <span>/</span>
+          <a lang="es" href={missing?'/es/':'/es'+path} aria-label="ES · Español" aria-current={es?'true':undefined}>ES</a>
+        </div>
+        <a class="contact" href={url('/contact/')}>{t('Contact','Contacto')} <Arrow angle={-45} size={16}/></a>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      {parent&&<nav class="crumb micro" aria-label={t('Breadcrumb','Ruta')}><a href={url('/')}>{t('Home','Inicio')}</a><span>/</span><a href={url(parent[0])}>{parent[1]}</a></nav>}
+      <slot/>
+      {path!=='/contact/'&&!missing&&<section class:list={['close',{inner:path!=='/'}]}>
+        {path==='/'&&<p class="eyebrow">{t('Contact','Contacto')}</p>}
+        <h2>{article?t('What happened when you tried it?', '¿Qué pasó al probarlo?'):page.project?t('Working on a similar problem?', '¿Trabajas en un problema parecido?'):path==='/about/'?t('Looking for an engineer for your team?', '¿Buscas un ingeniero para tu equipo?'):t('What decision is your team stuck on?', '¿Qué decisión le cuesta tomar a tu equipo?')}</h2>
+        <a class="textlink" href={'mailto:'+email}>{email}<Arrow angle={-45}/></a>
+      </section>}
+    </main>
+    <footer><div class="wrap"><span>© {new Date().getFullYear()} {name}</span>
+      <a href={linkedin}>LinkedIn <Arrow size={15} angle={-45}/></a>
+      <a href={github}>GitHub <Arrow size={15} angle={-45}/></a>
+      <a href={url('/contact/')}>{t('Contact','Contacto')}</a>
+    </div></footer>
+    <script>
+      // Inert until a consent-aware integration subscribes to this local event.
+      document.addEventListener('click', event => {
+        if (!(event.target instanceof Element)) return
+        const a = event.target.closest('a')
+        if (!a) return
+        const match = a.pathname.match(/^\/(?:es\/)?(?:projects|CasesStudy)\/([^/]+)\/$/)
+        const name = a.protocol==='mailto:'?'contact_email_click':
+          a.hostname==='www.linkedin.com'?'linkedin_click':
+          a.hostname==='www.ifcvieweronline.eu'?'ifc_outbound_click':
+          match?'project_open':null
+        if(name) document.dispatchEvent(new CustomEvent('portfolio:event',{detail:{
+          name,path:location.pathname,language:document.documentElement.lang,
+          project:match?.[1] || document.body.dataset.project || a.dataset.project || null
+        }}))
+      })
+    </script>
+  </body>
+</html>

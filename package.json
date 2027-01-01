@@ -1,32 +1,29 @@
 {
   "name": "portfolio2025",
+  "private": true,
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "audit": "node scripts/audit.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm test && npm run build && npm run audit"
   },
   "dependencies": {
-    "@astrojs/mdx": "^3.1.1",
-    "@astrojs/react": "^4.4.0",
-    "@astrojs/rss": "^4.0.6",
-    "@astrojs/sitemap": "^3.4.2",
-    "@astrojs/tailwind": "^6.0.2",
-    "@types/react": "^19.2.2",
-    "@types/react-dom": "^19.2.2",
-    "astro": "^4.11.0",
-    "framer-motion": "^12.23.24",
-    "gsap": "^3.13.0",
-    "lucide-react": "^0.536.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "tailwindcss": "^3.4.17",
-    "three": "^0.180.0"
+    "@astrojs/rss": "4.0.12",
+    "@astrojs/sitemap": "3.4.2",
+    "@fontsource-variable/inter": "^5.2.5",
+    "astro": "4.16.18"
   },
   "devDependencies": {
-    "@types/three": "^0.180.0"
+    "cheerio": "1.0.0",
+    "three": "0.180.0",
+    "axe-core": "^4.10.3",
+    "playwright-core": "^1.55.0",
+    "sharp": "0.33.5"
   }
 }

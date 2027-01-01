@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro'
+const page={path:'/404.html',title:'Page not found',intro:'Find the portfolio in English or Spanish.'}
+---
+<Layout page={page} es={false}>
+  <div class="page-intro"><p class="eyebrow">404</p><h1>Page not found</h1>
+    <div class="actions"><a class="textlink" href="/">Back to portfolio →</a><a lang="es" class="quiet" href="/es/">Volver al inicio →</a></div>
+  </div>
+</Layout>

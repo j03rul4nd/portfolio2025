@@ -1,0 +1,35 @@
+---
+import { product, tokyo, translator } from '../data/site'
+const { es, cover=false, eager=false }=Astro.props
+const t=translator(es)
+const scenes=[
+  ['tokyo',t('Tokyo','Tokio'),t('Inside Shinjuku’s Tochōmae station','Bajo las calles de Shinjuku'),t('Cutaway of a multilevel IFC station under the street, with escalators leading down to a train.', 'Sección de una estación IFC bajo la calle, con escaleras mecánicas hasta el tren.'),tokyo],
+  ['shanghai',t('Shanghai','Shanghái'),t('Three georeferenced IFC towers','Tres torres IFC georreferenciadas'),t('Shanghai Tower, SWFC and Oriental Pearl on the riverbank in a 3D map.', 'Shanghai Tower, SWFC y la Perla Oriental junto al río en un mapa 3D.'),product+'/?model=/models/oriental-pearl/SHA-IVO-ORIENTAL-PEARL-A-0001.ifc,/models/swfc/SHA-IVO-SWFC-A-0001.ifc,/models/shanghai-tower/SHA-IVO-SHANGHAI-TOWER-A-0001.ifc&map=terrain,buildings,showcase&look=daylight'],
+  ['tunnel',t('Envalira','Envalira'),t('Six IFC files, one simulated day','Seis archivos IFC, un día simulado'),t('View down a demonstration tunnel with two highlighted ventilation fans.', 'Túnel de demostración con dos ventiladores destacados sobre la calzada.'),product+'/?scene=/scenes/envalira-tunnel-day.scene.json']
+]
+if(!cover) scenes.unshift(scenes.pop()!)
+---
+<figure class="scenes">
+  {scenes.map(([id,city,title,alt,href],i)=><Fragment>
+    <input class="sr" type="radio" name="scene" id={id} checked={i===0} />
+    <label for={id}>{city}</label>
+    <a class="frame" href={href} aria-label={t('Open 3D scene','Abrir escena 3D')+' · '+city+' · '+title}>
+      <img width="1536" height="864" loading={eager&&i===0?'eager':'lazy'} decoding="async" src={`/art/${id}-1200.webp`} srcset={`/art/${id}-640.webp 640w, /art/${id}-1200.webp 1200w, /art/${id}-1536.webp 1536w`} sizes="(max-width: 860px) 96vw, 58vw" alt={alt} />
+      <span>{title} ↗</span>
+    </a>
+  </Fragment>)}
+  <figcaption>IFC Viewer Online · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href={product+(es?'/es':'')+'/blog/ifc-station-live-trains-tokyo/'}>Toei / ODPT</a></figcaption>
+</figure>
+<style>
+  .scenes{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.4rem;min-width:0}
+  .frame{order:-1;position:relative;display:none;width:100%;border-radius:12px;overflow:hidden;color:white}
+  .frame img{display:block;width:100%;height:auto}
+  .frame span{position:absolute;inset:auto 0 0;padding:13% 4% 4%;font-size:clamp(.85rem,1.3vw,1.15rem);font-weight:550;background:linear-gradient(transparent,#070a0dd9)}
+  .frame:hover span{color:var(--accent)}
+  label{font-size:.92rem;padding:1rem 0;cursor:pointer;color:var(--muted)}
+  input:checked+label{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+  input:focus-visible+label{outline:2px solid currentColor}
+  input:checked+label+.frame{display:block}
+  figcaption{color:var(--muted);font-size:.72rem;flex-basis:100%;border-top:1px solid var(--line);padding-top:.7rem}
+  figcaption a{text-decoration:underline;color:inherit}
+</style>

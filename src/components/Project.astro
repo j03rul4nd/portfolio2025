@@ -1,0 +1,52 @@
+---
+import {type Case, translator, decisions, github, route, product, tokyo} from '../data/site'
+import Diagram from './Diagram.astro'
+import Scene from './Scene.astro'
+import Warehouse from './Warehouse.astro'
+import Arrow from './Arrow.astro'
+import Model from './Model.astro'
+import Fan from './Fan.astro'
+import Station from './Station.astro'
+interface Props { es:boolean; project:Case }
+const {es,project:p}=Astro.props
+const t=translator(es)
+---
+<article>
+  <div class="case-top">
+    <div>
+      <p class="eyebrow">{p.id==='ifc'?p.company:p.title}</p>
+      <h1>{p.h1}</h1>
+      <p class="intro">{p.intro}</p>
+      <a class="button" href={p.href}>{p.action} <Arrow angle={p.href.startsWith('http')?-45:0}/></a>
+    </div>
+    {p.id==='ifc'?<Scene es={es} eager/>:p.id==='agv'?<Warehouse es={es}/>:<figure>
+      {p.art==='building'?<Model es={es} building eager/>:<Diagram art={p.art} es={es} uid={p.id}/>}
+      <figcaption class="micro">{t('Illustrative example','Ejemplo ilustrativo')}</figcaption>
+    </figure>}
+  </div>
+  <div class="facts"><span>{p.company}</span><span>{p.role}</span></div>
+  <section class="split contribution">
+    <h2>{t('My contribution','Mi aportación')}</h2>
+    <p>{p.contribution}</p>
+  </section>
+  {p.id==='ifc'&&<Fan es={es}/>}
+  <div class="prose">
+    <h2>{p.question}</h2><p>{p.decision}</p>
+    {p.id==='ifc'&&<a href={decisions}>{t('Engineering decision D-16','Decisión de ingeniería D-16')} ↗</a>}
+    <h2>{p.id==='ifc'?t('What stays local?', '¿Qué se queda en el dispositivo?'):t('What I would verify','Qué comprobaría')}</h2>
+    <p>{p.limit}</p>
+    {p.id==='maps'&&<>
+      <h2>{t('Industry context','Contexto industrial')}</h2>
+      <p>{t('Becolve describes how Avanceon integrated GISIZE Geospatial for Ashghal in Qatar. Their water network illustrates how maintenance vehicles and incidents can share a map. My role was on the product team.', 'Becolve describe cómo Avanceon integró GISIZE Geospatial para Ashghal en Catar. Su red de agua muestra cómo consultar vehículos de mantenimiento e incidencias en un mismo mapa. Mi responsabilidad estaba en el equipo de producto.')}</p>
+      <a href="https://becolve.com/casos-exito/ashghal-qatar-water-wastewater/">{t('Becolve case study (Spanish)','Caso de Becolve')} ↗</a>
+    </>}
+    {p.id==='ingreen'&&<p><a href={github+'/digital-twin-water'}>{t('My independent water treatment simulator on GitHub','Mi simulador independiente de tratamiento de agua en GitHub')} ↗</a></p>}
+    {p.id==='ifc'&&<>
+      <h2>{t('Where is the train, exactly?', '¿Dónde está el tren exactamente?')}</h2>
+      <Station es={es}/>
+      <p>{t('In the Tochōmae station scene, a platform display changes from orange to green as a train arrives. Toei’s open feed places it at a station or between two stations. The movement in between is estimated. A recorded morning is available outside service hours.', 'En la escena de la estación de Tochōmae, la pantalla del andén pasa de naranja a verde cuando llega el tren. Los datos abiertos de Toei lo sitúan en una estación o entre dos estaciones. El movimiento intermedio se estima. Fuera de horario se puede reproducir una mañana grabada.')}</p>
+      <p><a href={tokyo}>{t('Explore the station','Explorar la estación')} ↗</a> · <a href={product+route(es,'/blog/ifc-station-live-trains-tokyo/')}>{t('Data and assumptions','Datos y supuestos')} ↗</a></p>
+      <p><a href={route(es,'/impact/')}>{t('How a user report changed my IFC validator','Cómo una incidencia cambió mi validador IFC')} →</a></p>
+    </>}
+  </div>
+</article>

@@ -1,0 +1,44 @@
+# Auditoría de joelbenitez.dev
+
+Comparativa del 1 y 2 de enero de 2027. Producción en Vercel y rama de partida `master` en [02184d2](https://github.com/j03rul4nd/portfolio2025/tree/02184d2f3fde57be68a43ac295caf85dd9bf0b1e). El despliegue de producción consultado en GitHub apuntaba a esa revisión. La nueva versión se comprobó en local.
+
+## Inventario y decisiones
+
+El sitemap anterior contenía 18 rutas. Se mantienen `/`, `/about/`, `/contact/`, `/projects/`, `/impact/`, los cuatro casos en `/CasesStudy/`, `/blog/` y las seis rutas de artículos con contenido específico. Las tres rutas con nombres heredados sobre producto y MCP conservan su dirección con textos nuevos. Se retiran los resultados comerciales sin verificar y la promoción de RapidInvoice. Los dos ejemplos de plantilla `/blog/second-post/` y `/blog/using-mdx/` pasan a `/blog/` mediante redirecciones permanentes en vercel.json. Astro preview no interpreta las reglas de Vercel.
+
+Se incorporan AGV, IFC Viewer Online, Ingreen y dos guías, para 21 URL inglesas. Las 21 españolas tienen rutas equivalentes con el prefijo /es/. El [mapa editorial](portfolio/07-mapa-editorial.md) contiene título, H1, intención, audiencia, promesa y enlaces por URL. La [investigación contrastada](portfolio/05-verificacion.md) separa autoría, experiencia de equipo y contexto de contratación. La [revisión visual](portfolio/06-tipografia-y-criterio.md) explica los cambios de jerarquía, color y legibilidad.
+
+Antes, cinco rutas principales compartían metadatos. Ahora cada URL tiene H1, título y descripción únicos, canónica HTTPS propia, tres alternates recíprocos, JSON-LD y metadatos sociales locales. Se conserva el RSS inglés. Los enlaces entre guía y caso mantienen el idioma. La página de error devuelve 404 en el servidor local, lleva noindex y ofrece las dos entradas. El sitemap conserva solo páginas navegables. Referencias de [Google sobre idiomas](https://developers.google.com/search/docs/specialty/international/localized-versions) y [perfil](https://developers.google.com/search/docs/appearance/structured-data/profile-page).
+
+## Qué se midió
+
+Chromium headless en Windows, sesión independiente por URL, altura 900 px, DPR 1, sin emulación de red lenta o CPU. Una visita por combinación. Se sumó encodedDataLength de los eventos Network.loadingFinished observados por el cliente CDP de la página hasta cinco segundos después de DOMContentLoaded. Los subframes en otros procesos pueden quedar fuera. El navegador recogió LCP y cambios de layout sin interacción en la misma ventana. Para el ancho de 375 px se activó la emulación móvil. No son resultados de campo.
+
+| URL y ancho | Bytes en producción anterior | Bytes en preview local | Solicitudes observadas | LCP observado antes / local | CLS observado antes / local |
+| --- | ---: | ---: | --- | --- | --- |
+| / · 375 | 3.308.233 | 155.458 | 37 / 8 | 3.556 / 184 ms | 0 / 0 |
+| / · 1440 | 3.308.621 | 246.116 | 37 / 8 | 764 / 172 ms | 0,00007 / 0,00206 |
+| /CasesStudy/gisizebim/ · 375 | 1.163.136 | 80.527 | 14 / 6 | 648 / 76 ms | 0 / 0 |
+| /CasesStudy/gisizebim/ · 1440 | 775.214 | 95.441 | 14 / 6 | 632 / 116 ms | 0,00008 / 0,00096 |
+
+El servidor, la compresión y la latencia difieren. Estos resultados describen la carga observada y no predicen el LCP de producción. En disco, public/ pasa de 7.972.115 bytes a unos 1,21 MB. Se eliminaron imágenes de plantilla y material de facturación, el iframe Spline, dos fuentes redundantes, la carga global de MapLibre, Chart.js y React y el componente de facturas. Se sirven variantes WebP locales, tamaño reservado, prioridad alta para el almacén, carga diferida en contenido posterior y controles HTML sin exigir un motor 3D. Las escenas completas se abren fuera del portfolio por decisión del lector.
+
+## Comprobaciones
+
+- Node 22.15.0 y npm 11.3.0. Build de partida con 18 páginas. `npm run check` en la rama nueva supera cuatro pruebas de IFC y telemetría y genera 43 HTML, incluida la 404. La comprobación de TypeScript estricta de los módulos de datos también pasa.
+- `node scripts/audit.mjs --external` detectó cero incidencias en HTML, enlaces internos, anclas, assets, metadatos, idioma, JSON-LD, sitemap, robots, RSS y profundidad. La sintaxis y los tipos esperados se validaron localmente. La aparición de resultados enriquecidos queda fuera del alcance de esta prueba.
+- Se solicitaron las 32 URL externas con GET y seguimiento de redirecciones. 31 devolvieron 200. LinkedIn devolvió 999 al cliente automático. El enlace coincide con el perfil público de GitHub. Revisarlo manualmente tras la publicación. Un 200 de entrada no garantiza disponibilidad futura, datos en directo ni capacidad de renderizado de la GPU.
+- `node scripts/browser.mjs` recorrió 43 destinos en Chromium a 375, 768 y 1440 px, tomó 129 capturas y ejecutó axe a 375 y 1440 px. También probó contenido sin JS a 320 px, movimiento reducido, teclado, idioma, atrás, correo, escenas, vehículos, ventiladores y simulación MQTT. Sin incidencias detectadas en la última pasada.
+- `node scripts/reading.mjs` recorrió 42 rutas en WebKit 27.2 y Chromium 159 con interacción táctil, ancho 390, orientación horizontal 844, espaciado modificado y tamaño de raíz al 200 % en escritorio. Sin desbordamiento detectado. Se corrigieron el nombre accesible de EN/ES, la identificación de enlaces en la fuente de Envalira, la cuadrícula que sobresalía en móvil y el texto de la ficha AGV. Faltan Safari físico, lector de pantalla y pruebas con personas. Las herramientas automáticas no certifican conformidad integral.
+- En la demo publicada de almacén se abrió Fleet en escritorio y móvil. AGV-01, 03 y 04 compartían D2 en la muestra observada. Un destino compartido no confirma espera. La portada ilustra una instantánea con posiciones recreadas. El estado del visor externo cambia con el tiempo.
+- Se abrió walls.ifc en el visor publicado y se seleccionó Wall A. El panel mostró #27 y el GlobalId esperado. Durante esa sesión se observaron solicitudes de servicio y de medición, sin evidencia de carga del archivo en ese recorrido. No se generaliza la observación a almacenamiento, enlace compartido ni todas las funciones del producto.
+
+## Lectura de contratación y límites
+
+Antes de pedir una conversación, un responsable técnico puede comprobar producto, una decisión de arquitectura y una corrección discutida con un usuario. El papel individual en GISize se ilustra con el trabajo junto a diseño y con las guías para integradores. Ingreen se explica con datos sintéticos. Para afirmar un resultado empresarial o un efecto en el equipo harían falta evidencia adicional y autorización. No se publican cifras de contratación como logros, resultados de ahorro, cargos de dirección, testimonios ni fotografías de clientes.
+
+No se encontró un proveedor de analítica conectado al sitio ni acceso a datos de Search Console en esta sesión. El evento local `portfolio:event` solo emite nombre, ruta sin consulta, idioma e identificador de proyecto cuando procede. Ningún destino de analítica está activo. Los pasos de verificación, consentimiento y seguimiento están en [el plan de 90 días](seo-90-days.md). No se ha modificado el dominio, indexación ni producción.
+
+## Capturas
+
+[Inicio anterior](portfolio/screens/antes.webp) · [Inicio actual](portfolio/screens/inicio.webp) · [Móvil anterior](portfolio/screens/antes-movil.webp) · [Móvil actual](portfolio/screens/inicio-movil.webp) · [Página completa en WebKit](portfolio/screens/webkit-es.webp) · [Caso IFC en español](portfolio/screens/ifc.webp)

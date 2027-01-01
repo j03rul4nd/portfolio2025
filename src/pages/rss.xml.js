@@ -1,16 +1,14 @@
-import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import rss from '@astrojs/rss'
+import {pages} from '../data/pages'
+import {published, name} from '../data/site'
 
-export async function GET(context) {
-	const posts = await getCollection('blog');
-	return rss({
-		title: SITE_TITLE,
-		description: SITE_DESCRIPTION,
-		site: context.site,
-		items: posts.map((post) => ({
-			...post.data,
-			link: `/blog/${post.slug}/`,
-		})),
-	});
+export function GET({site}){
+  return rss({
+    title: name + ' | Engineering notes',
+    description: 'BIM, digital twins and industrial software.',
+    site,
+    items:pages(false).filter(p=>p.guide||p.note).map(p=>({
+      title:p.title,link:p.path,description:p.intro,pubDate:new Date(published)
+    }))
+  })
 }

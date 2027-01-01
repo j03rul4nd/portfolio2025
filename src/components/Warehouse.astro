@@ -1,0 +1,69 @@
+---
+import Model from './Model.astro'
+import {translator} from '../data/site'
+const {es}=Astro.props
+const t=translator(es)
+const vehicles=[
+  [49.79,36.66,36,'D2'],[51.96,51.67,61,'D3'],[45.21,60.34,50,'D2'],
+  [70.6,52.66,48,'D2'],[24.52,48.54,67,'D3'],[46.83,69.91,39,'A16']
+]
+---
+<figure class="warehouse" aria-label={t('Explore six simulated vehicles','Explora seis vehículos simulados')}>
+  <div class="drawing">
+    <Model es={es} eager />
+    {vehicles.map(([x,y,level,dock],i)=>
+      <div class="vehicle" style={`left:${x}%;top:${y}%`}>
+        <input type="radio" name="vehicle" id={'v'+i} checked={i===2} aria-label={`AGV-0${i+1}, ${level}%, ${dock}`} />
+        <label for={'v'+i}><span></span></label>
+        <div class="callout" class:list={{flip:i===3}}>
+          <strong>AGV-0{i+1}</strong>
+          <div><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="17" height="11" rx="2"/><path d="M19.5 4v4"/><rect x="2.5" y="2.5" width={13*Number(level)/100} height="7" stroke="none" fill="currentColor"/></svg>{level}%</div>
+          <small>{i===5?t('Pick','Recogida'):i===1||i===4?t('Handling','En carga'):t('Deliver','Entrega')} → {i===5?'A16':t('Dock','Muelle')+' '+dock}</small>
+        </div>
+      </div>
+    )}
+  </div>
+  <figcaption class="micro">
+    <span><i></i>{t('Simulated data','Datos simulados')}</span>
+    <span>{t('Select a vehicle','Elige un vehículo')} <b> / </b> {t('6 AGVs','6 AGV')}</span>
+  </figcaption>
+</figure>
+<style>
+  .warehouse{position:relative;isolation:isolate;width:100%;margin:0 auto}
+  .warehouse:before{content:'';position:absolute;inset:-12% -6% 0;z-index:-1;background:repeating-linear-gradient(32deg,#8296a124 0 1px,transparent 1px 32px),repeating-linear-gradient(-32deg,#8296a124 0 1px,transparent 1px 32px),radial-gradient(ellipse,#38404588,transparent 70%);mask-image:radial-gradient(ellipse,#000 25%,transparent 73%)}
+  .drawing,.vehicle{position:relative}
+  .vehicle{position:absolute;width:0;height:0}
+  input,label{position:absolute;left:-17px;top:-17px;width:34px;height:34px;margin:0}
+  input{opacity:0}
+  label{display:grid;place-items:center;cursor:pointer}
+  label span{width:12px;aspect-ratio:1;border-radius:50%;background:#fafcf9;border:3px solid #222831;box-shadow:0 0 0 1px #fff9}
+  input:focus-visible+label span,input:checked+label span,label:hover span{width:17px;background:var(--accent);box-shadow:0 0 0 2px var(--accent),0 0 0 7px #baff6a46}
+  input:focus-visible+label{outline:2px solid white;outline-offset:3px;border-radius:50%}
+  .callout{position:absolute;width:max-content;max-width:45vw;display:none;pointer-events:none;bottom:54px;left:28px;background:#101416f5;border:1px solid #99c765;border-radius:8px;grid-template-columns:1fr auto;gap:.45rem 1rem;padding:.8rem 1rem;box-shadow:0 9px 28px #0005;font:500 .84rem var(--mono);white-space:nowrap;z-index:2}
+  .callout:before{content:'';position:absolute;left:-30px;bottom:-55px;width:1px;height:62px;background:var(--accent);transform-origin:bottom;transform:rotate(28deg)}
+  .callout.flip{left:auto;right:28px}
+  .callout.flip:before{left:auto;right:-30px;transform:rotate(-28deg)}
+  input:checked~.callout{display:grid}
+  .callout strong{font-weight:600;letter-spacing:.03em}
+  .callout div{color:var(--accent);display:flex;align-items:center;gap:6px}
+  .callout small{grid-column:span 2;color:#d4d8de;white-space:normal;font-size:.81rem}
+  figcaption,figcaption span{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+  figcaption{padding:0 5%;margin-top:-2%;color:var(--muted)}
+  i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px #bef86b55}
+  b{color:#707774}
+  @media(max-width:600px){
+    .warehouse:before{inset:-10% 0 0}
+    .callout{gap:.24rem .65rem;padding:.48rem .6rem;font-size:.76rem;bottom:36px;left:12px;max-width:42vw}
+    .callout strong{letter-spacing:0}
+    .callout div{gap:4px}
+    .callout small{font-size:.73rem}
+    .callout:before{left:-13px;bottom:-36px;height:38px;transform:rotate(19deg)}
+    .callout.flip{right:18px}
+    .callout.flip:before{right:-20px;transform:rotate(-28deg);height:41px}
+    figcaption{font-size:.74rem;letter-spacing:0;text-transform:none;flex-wrap:wrap;gap:.4rem}
+    figcaption span{gap:.35rem}
+    input,label{width:27px;height:27px;top:-13.5px;left:-13.5px}
+  }
+  @media(min-width:601px) and (max-width:860px){.warehouse:before{inset:-10% -3% 0}}
+  @media(max-width:360px){.callout{padding:.44rem;gap:.24rem .35rem;font-size:.73rem}.callout small{font-size:.72rem}}
+</style>

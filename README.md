@@ -1,68 +1,30 @@
-# Astro Starter Kit: Blog
+# Joel Benítez Donari · joelbenitez.dev
 
-```sh
-npm create astro@latest -- --template blog
-```
+Portfolio estático en Astro. Inglés en la raíz y español en /es/. El visor 3D y sus modelos grandes se abren en IFC Viewer Online. La lectura y las ilustraciones principales funcionan sin WebGL.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/blog)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/blog)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/blog/devcontainer.json)
+## Desarrollo
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Con Node 22 y npm, ejecutar `npm ci`, después `npm run dev`. Para probar el resultado estático, ejecutar `npm run check` y `npm run preview -- --host 127.0.0.1 --port 4367`.
 
-![blog](https://github.com/withastro/astro/assets/2244813/ff10799f-a816-4703-b967-c78997e8323d)
+En una segunda terminal se pueden ejecutar las siguientes pruebas.
 
-Features:
+- `node scripts/browser.mjs` toma capturas en .qa/screens, comprueba los recorridos y ejecuta axe. Usa Chrome instalado o CHROME_BIN con la ruta del ejecutable Chromium.
+- `node scripts/reading.mjs` prueba legibilidad y tacto con WebKit y Chromium. Indicar WEBKIT_BIN y CHROME_BIN para usar binarios existentes. Si no están disponibles se pueden instalar con `npx playwright-core install chromium webkit` y especificar los ejecutables. BASE_URL permite cambiar el servidor de pruebas.
+- `node scripts/audit.mjs --external` valida dist sin red y lista las URL externas para comprobarlas aparte.
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and OpenGraph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+## Edición
 
-## 🚀 Project Structure
+Las rutas y traducciones parten de src/data/pages.ts, work.ts, previous.ts y notes.ts. El layout centraliza idioma, datos estructurados y navegación. Cada ruta nueva necesita título, descripción, enlaces entrantes y contraparte real en ambos idiomas. Las guías y sus ejemplos se mantienen juntos en src/components/Guide.astro, public/examples y tests. La ficha de Envalira conserva los identificadores de la escena. El mapa de enlaces y las capturas en docs documentan esta revisión.
 
-Inside of your Astro project, you'll see the following folders and files:
+Los renders de almacén y edificio están versionados como WebP. Para regenerarlos, crear .qa, ejecutar `blender -b -t 6 -P scripts/art.py -- warehouse`, repetir con `building` y ejecutar `node scripts/media.mjs`. Verificar las coordenadas PINS con las etiquetas del almacén si cambia la cámara. No se necesita Blender en el build.
 
-```text
-├── public/
-├── src/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
-```
+Las capturas de [Tokio](https://www.ifcvieweronline.eu/blog/ifc-station-live-trains-tokyo/), [Envalira](https://www.ifcvieweronline.eu/blog/tunnel-bim-model-ventilation-systems/) y [Shanghái](https://www.ifcvieweronline.eu/) proceden de IFC Viewer Online. Las imágenes de estación y túnel se optimizaron desde station-live-trains-1600x900.jpg, station-live-trains-3.jpg, station-live-trains-4.jpg y tunnel-at-work-1600x900.jpg en /blog/images/. La vista urbana procede de /images/home/ifc-viewer-online-shanghai-ifc-models-3d-city-map-1920.webp. Se usan copias locales WebP de ancho 640, 1200 y, en la galería, 1536 px. Las atribuciones y límites del modelo se detallan en [la verificación](docs/portfolio/05-verificacion.md).
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Investigación y QA
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+- [Cinco documentos originales](docs/portfolio/README.md)
+- [Contraste de fuentes](docs/portfolio/05-verificacion.md)
+- [Tipografía y criterio visual](docs/portfolio/06-tipografia-y-criterio.md)
+- [Mapa editorial](docs/portfolio/07-mapa-editorial.md)
+- [Mediciones y capturas](docs/seo-baseline.md)
+- [Plan de búsqueda y contacto](docs/seo-90-days.md)

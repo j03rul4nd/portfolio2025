@@ -1,0 +1,68 @@
+---
+import {translator,route,agv,product} from '../data/site'
+import {pages,type Page} from '../data/pages'
+import {work} from '../data/work'
+import Arrow from './Arrow.astro'
+import Warehouse from './Warehouse.astro'
+import Scene from './Scene.astro'
+import Diagram from './Diagram.astro'
+import Model from './Model.astro'
+interface Props { es:boolean; page:Page }
+const {page,es}=Astro.props
+const t=translator(es)
+const url=(p:string)=>route(es,p)
+const [,fleet,ingreen,bim,maps]=work(es)
+---
+<section class="hero">
+  <div class="pitch">
+    <p class="eyebrow">Industrial IoT <span> / </span> BIM <span> / </span> GIS</p>
+    <h1>{page.title}<em>.</em></h1>
+    <p class="intro">{page.intro.split('IFC Viewer Online')[0]}<a href={url('/projects/ifc-viewer-online/')}>IFC Viewer Online</a>{page.intro.split('IFC Viewer Online')[1]}</p>
+    <div class="actions">
+      <a class="button" href={agv} data-project="agv">{t('Open 3D warehouse','Abrir almacén 3D')} <Arrow angle={-45}/></a>
+      <a class="quiet" href={url(fleet.path)}>{t('How it works','Cómo funciona')} <Arrow/></a>
+    </div>
+  </div>
+  <Warehouse es={es}/>
+</section>
+<section class="block" id="work">
+  <div class="section-top">
+    <h2>{t('Selected work','Proyectos destacados')}</h2>
+    <a class="quiet" href={url('/projects/')}>{t('All projects','Ver todos')} <Arrow/></a>
+  </div>
+  <div class="feature">
+    <Scene es={es} cover />
+    <div>
+      <p class="eyebrow">{t('Independent product','Producto propio')}</p>
+      <h3>IFC Viewer Online</h3>
+      <p>{t('Look beneath a Tokyo street, find a fan in a tunnel or line up three towers in Shanghai. I built a browser-based BIM viewer that lets you move from a city map down to the properties of one component.', 'Mira bajo una calle de Tokio, localiza un ventilador en un túnel o sitúa tres torres en Shanghái. Creé un visor BIM para pasar del mapa de una ciudad a las propiedades de una pieza en el navegador.')}</p>
+      <div class="actions">
+        <a class="textlink" href={url('/projects/ifc-viewer-online/')}>{t('Inside the product','Cómo lo construí')} <Arrow/></a>
+        <a class="quiet" data-project="ifc" href={product+url('/')}>{t('Open viewer','Abrir visor')} <Arrow angle={-45}/></a>
+      </div>
+    </div>
+  </div>
+  <div class="tiles">
+    {[ingreen,maps,bim].map(item=><a href={url(item.path)}>
+      <div class="tile-art">{item.id==='bim'?<Model es={es} building/>:<Diagram es={es} art={item.art} uid={item.id}/>}</div>
+      <p class="micro">{item.company}</p>
+      <h3>{item.title}<Arrow angle={-45} size={23}/></h3>
+      <p>{item.id==='bim'?t('Keeping a selected part in view while the renderer skips unnecessary geometry.', 'Mantener una pieza a la vista mientras el motor descarta geometría innecesaria.'):item.intro}</p>
+    </a>)}
+  </div>
+</section>
+<section class="block split">
+  <div><p class="eyebrow">IFC 4.3 · #1087</p>
+  <h2>{t('Why did a road change a pipe check?', '¿Por qué una carretera cambió la validación de una tubería?')}</h2></div>
+  <div><p>{t('A user reported a false warning in IFC Viewer Online. I had already fixed the pipe. What I missed was the road. Here’s how I narrowed the rule and tested both sides of it.', 'Un usuario señaló un aviso incorrecto en IFC Viewer Online. Ya había corregido el caso de la tubería. Se me había escapado la carretera. Así acoté la regla y probé cuándo debía saltar el aviso.')}</p>
+  <a class="textlink" href={url('/impact/')}>{t('Read the decision','Ver la decisión')} <Arrow/></a></div>
+</section>
+<section class="block">
+  <div class="section-top"><h2>{t('Engineering notes','Notas de ingeniería')}</h2><a class="quiet" href={url('/blog/')}>{t('All notes','Ver todas')} <Arrow/></a></div>
+  {pages(es).filter(p=>p.guide).map(p=><a class="row" href={url(p.path)}><span class="micro">{p.guide==='inspect-ifc'?'BIM / IFC':'IoT / Three.js'}</span><h3>{p.title}</h3><Arrow/></a>)}
+</section>
+<section class="block split">
+  <h2>{t('From the factory floor to the browser','De la planta industrial al navegador')}</h2>
+  <div><p>{t('I trained in automation and robotics. The habit that stayed with me is tracing a signal back to its source. Today I use it to design software at Ingreen and build products of my own.', 'Me formé en automatización y robótica. Conservo la costumbre de seguir cada señal hasta su origen. Hoy la aplico al diseño de software en Ingreen y al desarrollo de mis propios productos.')}</p>
+  <a class="textlink" href={url('/about/')}>{t('My path into engineering','Mi trayectoria')} <Arrow/></a></div>
+</section>

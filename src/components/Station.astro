@@ -1,0 +1,31 @@
+---
+import {translator} from '../data/site'
+const {es}=Astro.props
+const t=translator(es)
+const states=[
+  ['approach',t('Approaching','Se acerca'),t('Orange paving beside the track. The train is approaching platform 2.', 'Pavimento naranja junto a la vía. El tren se acerca al andén 2.')],
+  ['arrival',t('At the platform','En el andén'),t('Green paving by the escalator. The train is now at platform 2.', 'Pavimento verde junto a la escalera. El tren ya está en el andén 2.')]
+]
+---
+<figure>
+  {states.map(([id,label,alt],i)=><Fragment>
+    <input class="sr" type="radio" name="train" id={id} checked={i===0}/>
+    <label for={id}>{label}</label>
+    <div>
+      <img src={`/art/${id}-1200.webp`} srcset={`/art/${id}-640.webp 640w, /art/${id}-1200.webp 1200w`} sizes="(max-width:860px) 90vw,780px" width="1200" height="675" alt={alt} loading="lazy" decoding="async"/>
+      <p>{alt}</p>
+    </div>
+  </Fragment>)}
+  <figcaption>Tochōmae · IFC Viewer Online · Toei / ODPT · © OpenStreetMap</figcaption>
+</figure>
+<style>
+  figure{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:1.75rem}
+  div{display:none;order:2;width:100%;margin-top:.65rem}
+  img{width:100%;display:block;height:auto;border-radius:.65rem}
+  label{cursor:pointer;min-height:44px;padding:.7rem 1rem;border:1px solid var(--line);border-radius:3rem;font-size:.87rem}
+  input:checked+label{color:var(--accent);border-color:var(--accent)}
+  input:checked+label+div{display:block}
+  input:focus-visible+label{outline:2px solid white;outline-offset:3px}
+  figure div p{font-size:.98rem;margin:.75rem 0 0}
+  figcaption{order:3;color:var(--muted);font-size:.74rem}
+</style>

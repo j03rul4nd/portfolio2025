@@ -1,0 +1,32 @@
+---
+import {route,github,email,linkedin,translator} from '../data/site'
+import Arrow from './Arrow.astro'
+const {es,path}=Astro.props
+const t=translator(es)
+const url=(p:string)=>route(es,p)
+const career=[
+  [t('Feb 2026 – present','Feb 2026 – actualidad'),'Ingreen Innovación',t('In digital twin R&D, I connect industrial data and geospatial APIs to 3D scenes. A reading only becomes useful once someone can identify the equipment and judge how current the information is.', 'En I+D de gemelos digitales conecto datos industriales y API geoespaciales con escenas 3D. Una lectura resulta útil cuando alguien puede reconocer el equipo y saber si el dato sigue vigente.'),'/projects/ingreen/',t('Follow a signal','Seguir una señal')],
+  ['2023 – 2025','Becolve Digital',t('On the GISize team I built interfaces for maps, BIM models and scheduling. I worked with design on shared styling and wrote in-product guides so integrators could find configuration steps next to the controls.', 'En el equipo de GISize desarrollé interfaces para mapas, modelos BIM y planificación. Colaboré con diseño en los estilos compartidos y escribí guías para que los integradores tuvieran los pasos de configuración junto a los controles.'),'/CasesStudy/gisizemaps/',t('GISize Maps case study','Caso GISize Maps')],
+  ['2022 – 2023','Zentinel MDS',t('I followed machine readings through MQTT, storage and Grafana. Building both ends of that path taught me to look upstream when a chart is misleading.', 'Seguí lecturas de máquina desde MQTT hasta el almacenamiento y Grafana. Desarrollar ambos extremos me enseñó a revisar el origen cuando una gráfica induce a error.'),'/CasesStudy/zentcore/',t('Inside ZentCore','Conocer ZentCore')],
+  ['2021 – 2022','Emasa',t('As a junior automation technician I worked on commissioning and an MQTT project. On site, the first question was always practical. What is the machine doing right now?', 'Como técnico júnior de automatización trabajé en puestas en marcha y en un proyecto MQTT. En planta la primera pregunta siempre era práctica. ¿Qué está haciendo ahora mismo la máquina?'),'/blog/mqtt-threejs/',t('Try a simulated message','Probar un mensaje simulado')]
+]
+---
+{path==='/about/'&&<>
+<section class="split contribution"><h2>{t('A product of my own','Un producto propio')}</h2><div>
+<p>{t('I also build IFC Viewer Online independently. I decide which problems to tackle, implement the changes and answer reports from people who use the viewer. One reopened issue changed how I handle infrastructure models.', 'También desarrollo IFC Viewer Online de forma independiente. Priorizo los problemas, implemento cambios y respondo a quienes usan el visor. Una incidencia reabierta cambió mi forma de tratar modelos de infraestructura.')}</p>
+<a class="textlink" href={url('/impact/')}>{t('From report to regression test','Del aviso a la prueba de regresión')} <Arrow/></a></div></section>
+{career.map(([year,company,body,path,label])=><section class="split career"><div><p class="micro">{year}</p><h2>{company}</h2></div><div><p>{body}</p><a class="textlink" href={url(path)}>{label} <Arrow/></a></div></section>)}
+</>}
+{path==='/contact/'&&<div class="contacts">
+{[['Email',email,'mailto:'+email],['LinkedIn','Joel Benítez Donari',linkedin],['GitHub','j03rul4nd',github]].map(([network,label,href])=><a class="row" href={href}><span class="micro">{network}</span><span>{label}</span><Arrow angle={-45}/></a>)}
+</div>}
+{path==='/impact/'&&<article class="prose">
+  <h2>{t('The missing condition','La condición que faltaba')}</h2>
+  <p>{t('A pipe assigned to the site was valid in isolation. Add a road or bridge to the same IFC file and the validator suggested moving the pipe. The model was describing a network that could extend well beyond that road.', 'Una tubería asignada al emplazamiento era válida de forma aislada. Al añadir una carretera o un puente al IFC, el validador sugería mover la tubería. La red podía extenderse mucho más allá de esa carretera.')}</p>
+  <a href={github+'/ifc-viewer-online/issues/1087'}>{t('Read the reopened issue','Leer la incidencia reabierta')} #1087 ↗</a>
+  <h2>{t('Keep the useful warning','Conservar el aviso útil')}</h2>
+  <p>{t('I could have suppressed every site-level hint. That would have hidden a useful clue about kerbs and walls. I narrowed the exception to networks and their components, then tested the neighbouring case that still needed the warning.', 'Podía desactivar todos los avisos del emplazamiento. Eso habría ocultado una pista útil sobre bordillos y muros. Acoté la excepción a redes y sus componentes y probé también el caso vecino que debía conservar el aviso.')}</p>
+  <div class="comparison">{[t('Pipe, fitting or chamber','Tubería, accesorio o arqueta'),t('Kerb','Bordillo')].map((item,i)=><div><strong>{item}</strong><code>IfcSite + IfcRoad</code><span>{i?t('Keep hint','Conservar aviso'):t('No hint','Sin aviso')}</span></div>)}</div>
+  <p>{t('Both fixtures contain a road. Changing only the element type makes a future regression easier to diagnose. The check can flag an unusual assignment. Only the project team can confirm the intended structure.', 'Los dos ejemplos contienen una carretera. Variar solo el tipo de elemento facilita diagnosticar una regresión. La regla puede señalar una asignación inusual. El equipo del proyecto debe confirmar la estructura prevista.')}</p>
+  <a href={github+'/ifc-viewer-online/pull/1088/files'}>{t('Inspect the code and tests','Examinar código y pruebas')} #1088 ↗</a>
+</article>}
