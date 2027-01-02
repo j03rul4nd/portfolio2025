@@ -34,9 +34,11 @@ export function pages(es:boolean): Page[] {
     ...notes(es).map(note=>({path:'/blog/'+note.slug+'/', title:note.title,intro:note.intro,note})),
   ]
 }
-export function pageTitle({path,title,project}:Page) {
+export function pageTitle({path,title,project}:Page,es:boolean) {
   if(path==='/') return name+' | '+title
   if(path==='/contact/') return title
+  if(project?.id==='ifc') return 'IFC Viewer Online | '+title+' | Joel Benítez'
+  if(project?.id==='ingreen') return 'Ingreen | '+(es?'Gemelos digitales e IoT industrial':'Digital twins and industrial IoT')+' | Joel Benítez'
   if(project && ['bim','maps','schedule','zent','agv'].includes(project.id)) return project.title+' | '+title+' | Joel Benítez'
   return title+' | '+name
 }

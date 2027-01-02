@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css'
+import serif from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url'
+import italic from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url'
+import sans from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
 import {email, name, github, linkedin, translator, route, published} from '../data/site'
 import {pageTitle, type Page} from '../data/pages'
 import Icon from '../components/Icon.astro'
@@ -14,7 +17,7 @@ const missing=path==='/404.html'
 const article=path.startsWith('/blog/') && path!=='/blog/'
 const absolute=(p:string)=>new URL(p,Astro.site!).href
 const canonical=absolute(url(path))
-const title=pageTitle(page)
+const title=pageTitle(page,es)
 const image=absolute('/art/'+(page.project?.id==='agv'?'warehouse-1500.webp':
   page.project?.id==='ifc'?'tunnel-1200.webp':
   page.project?page.project.id+'.webp':'joel-'+language+'.jpg'))
@@ -36,6 +39,7 @@ const graph=[
   <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    {page.project && [serif,italic,sans].map(href=><link rel="preload" href={href} as="font" type="font/woff2" crossorigin="anonymous"/>)}
     <meta name="theme-color" content="#091829"/>
     <script is:inline>
       try {

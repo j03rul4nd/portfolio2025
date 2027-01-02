@@ -1,0 +1,39 @@
+---
+const {id}=Astro.props
+const count=(n:number)=>Array.from({length:n},(_,i)=>i)
+---
+<svg aria-hidden="true" viewBox="0 0 800 640" fill="none" stroke="currentColor" stroke-width="1">
+  {id==='ifc'&&<>
+    {count(16).map(i=><path d={`M${398-i*28} 620 V360a${2+i*28} ${2+i*28} 0 0 1 ${4+i*56} 0V620`} opacity={.8-i/25}/>)}
+    <path d="M5 320h790M400 0v620" stroke-dasharray="14 5 2 5"/>
+  </>}
+  {id==='agv'&&<>
+    {count(13).map(i=><path d={`M${-500+i*94} 110l1150 538M${1230-i*96} 70L${340-i*96} 640`}/>)}
+    <path d="M0 433l205-130 422 196 148-94" stroke-width="5" stroke-dasharray="16 14"/>
+  </>}
+  {id==='ingreen'&&<>
+    {count(18).map(i=><path d={`M-20 ${290+i*17}Q120 ${i*26+100},390 ${375+i*10}T840 ${186+i*23}`}/>)}
+    {count(23).map(i=><path d={`M60 ${110+i*18}h${i%5===0?36:14}M735 ${110+i*18}h${i%5===0?36:14}`}/>)}
+  </>}
+  {id==='bim'&&<>
+    <path d="M35 220 351 64 755 226 436 391ZM35 220V433L436 613 755 433V226M436 613V391M351 64v197M35 433l316-172 404 172" stroke-dasharray="10 5"/>
+    <path d="M9 200 351 32l436 176M25 181l-6 34M350 12v45M760 185l-7 32M28 462l379 170M35 448v35M400 603v31"/>
+    {count(7).map(i=><path d={`M${50+i*50} ${210-i*24}V${426-i*26}`}/>)}
+  </>}
+  {id==='maps'&&<>
+    {count(24).map(i=><path d={`M-40 ${330-i*17} C172 ${476-i*21} 41 ${38-i*9} 290 ${160-i*10} S609 ${683-i*22} 850 ${407-i*15}M-30 ${490+i*17}Q70 ${358+i*21} 350 ${477+i*19}T830 ${465+i*8}`}/>)}
+  </>}
+  {id==='schedule'&&<>
+    {count(6).map(i=><circle cx="400" cy="320" r={273+i*19}/>)}
+    {count(120).map(i=><path d={i%5?'M400 6v12':'M400 0v28'} transform={`rotate(${i*3} 400 320)`} stroke-width={i%5?1:2}/>)}
+    <path d="M12 320h780M400 0v640"/>
+  </>}
+  {id==='zent'&&<>
+    {count(15).map(i=><path d={`M0 ${i*40+35}h800`}/>)}
+    {count(20).map(i=><path d={`M${i*40+20} 6v628`}/>)}
+    <path d="M-15 350H25l13-43 13 83 21-167 29 136h49l25-87 23 248 21-177h330l6-8 20 57 19-30h51l12-64 8 62h19l16-132 23 186 14-62h98" stroke-width="3"/>
+  </>}
+</svg>
+<style>
+  svg{position:absolute;width:122%;height:122%;left:-11%;top:-11%;pointer-events:none;color:var(--ink);opacity:.28;mask-image:radial-gradient(ellipse,#000 35%,transparent 73%)}
+</style>

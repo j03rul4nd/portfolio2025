@@ -10,11 +10,14 @@ En una segunda terminal se pueden ejecutar las siguientes pruebas.
 
 - `node scripts/browser.mjs` toma capturas en .qa/screens, comprueba los recorridos y ejecuta axe. Usa Chrome instalado o CHROME_BIN con la ruta del ejecutable Chromium.
 - `node scripts/reading.mjs` prueba legibilidad y tacto con WebKit y Chromium. Indicar WEBKIT_BIN y CHROME_BIN para usar binarios existentes. Si no están disponibles se pueden instalar con `npx playwright-core install chromium webkit` y especificar los ejecutables. BASE_URL permite cambiar el servidor de pruebas.
+- `node scripts/studies.mjs` comprueba las siete recreaciones 3D en Chromium, sus tres estados, la carga bajo demanda y las vistas estáticas sin JavaScript. Usa CHROME_BIN y BASE_URL como las pruebas anteriores.
 - `node scripts/audit.mjs --external` valida dist sin red y lista las URL externas para comprobarlas aparte.
 
 ## Edición
 
 Las rutas y traducciones parten de src/data/pages.ts, work.ts, previous.ts y notes.ts. El layout centraliza idioma, datos estructurados y navegación. Cada ruta nueva necesita título, descripción, enlaces entrantes y contraparte real en ambos idiomas. Las guías y sus ejemplos se mantienen juntos en src/components/Guide.astro, public/examples y tests. La ficha de Envalira conserva los identificadores de la escena. El mapa de enlaces y las capturas en docs documentan esta revisión.
+
+Las escenas de los casos están en `src/scene/studies/`. Los textos y estados se editan en `src/data/studies.ts`. Para actualizar las vistas estáticas tras cambiar la geometría, ejecutar `node scripts/study-posters.mjs` antes del build. Se puede acotar por caso, por ejemplo `node scripts/study-posters.mjs ifc ingreen`. Usa Chrome o CHROME_BIN.
 
 El almacén está versionado en WebP. Para regenerarlo, crear .qa, ejecutar `blender -b -t 6 -P scripts/art.py -- warehouse` y ejecutar `node scripts/media.mjs`. Verificar las coordenadas PINS con las etiquetas del almacén si cambia la cámara. No se necesita Blender en el build.
 

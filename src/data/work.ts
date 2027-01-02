@@ -6,8 +6,8 @@ export function work(es: boolean): Case[] {
   return [
     {
       id:'ifc', path:'/projects/ifc-viewer-online/', company:t('Independent product','Producto propio'),
-      title:'IFC Viewer Online', h1:t('Building IFC Viewer Online','Cómo construí IFC Viewer Online'),
-      intro:t('The Envalira tunnel model contains several fans. A plan shows you where they are. Checking the rated power of one fan takes you into its IFC properties.', 'En el túnel de Envalira hay varios ventiladores. El plano te dice dónde están. Para conocer la potencia nominal de uno de ellos necesitas su ficha IFC.'),
+      title:'IFC Viewer Online', h1:t('22 kW with the fan stopped','22 kW con el ventilador parado'),
+      intro:t('The Envalira model shows the same value after you stop the fan. Can you use the IFC property to work out how much electricity it draws?', 'En el modelo de Envalira, la ficha del ventilador conserva el mismo valor al cortar la señal de marcha. ¿Sirve para calcular el consumo?'),
       role:t('Product & engineering','Producto e ingeniería'),
       contribution:t('I build IFC Viewer Online independently. I design the review workflow and write the software behind it, from opening a file in the browser to explaining why a check flagged an element.', 'Creé IFC Viewer Online y me ocupo tanto del producto como de la ingeniería. Cuando alguien me envía una incidencia, puedo seguir el recorrido completo, desde el clic que hizo en el modelo hasta la regla que generó el aviso.'),
       question:t('Why build the tree before anyone asks for it?', '¿Por qué preparar el árbol antes de que alguien lo abra?'),
@@ -17,10 +17,10 @@ export function work(es: boolean): Case[] {
     },
     {
       id:'agv', path:'/projects/agv-digital-twin/', company:t('Independent simulation','Simulación propia'),
-      title:t('Warehouse digital twin','Gemelo digital de almacén'), h1:t('Which vehicles are heading to the same dock?', '¿Qué vehículos van al mismo muelle?'),
-      intro:t('Six automated guided vehicles share a warehouse. A dispatch planner can follow a mission from a rack to a dock and see where several routes converge.', 'Seis vehículos autónomos comparten un almacén. Sigue un pedido desde la estantería hasta el muelle y observa dónde se cruzan las rutas.'),
+      title:t('Warehouse digital twin','Gemelo digital de almacén'), h1:t('Three vehicles bound for dock D2', 'Tres vehículos hacia el muelle D2'),
+      intro:t('Six automated guided vehicles share a warehouse. A dispatch planner can follow a mission from a rack to a dock and see where several routes converge.', 'Seis vehículos de guiado automático comparten almacén. Tres van al mismo muelle. ¿Hay cola o todavía están de camino?'),
       role:t('End-to-end development','Desarrollo integral'),
-      contribution:t('I built the 3D simulation, vehicle behaviour and interface. In the demo, open Fleet and compare the destination codes. Choose a vehicle and follow its mission as the floor changes.', 'Desarrollé la simulación 3D, el comportamiento de los vehículos y la interfaz. En la demo, abre Fleet y compara los destinos. Elige un vehículo y sigue su misión mientras cambia la planta.'),
+      contribution:t('I built the warehouse simulation, programmed the vehicles and designed the interface so a planner could move from a mission in the fleet list to a vehicle on the floor.', 'Programé el movimiento de los vehículos, modelé el almacén en 3D y diseñé la interfaz para poder pasar de la lista de misiones a un vehículo concreto en planta.'),
       question:t('Does a shared destination mean a queue?', '¿Un destino común implica una cola?'),
       decision:t('A fleet list makes it easy to compare battery levels. The floor plan shows whether vehicles bound for D2 are still picking or already waiting at the dock. Keeping both views lets a planner test a suspicion before changing the dispatch order.', 'Una lista permite comparar baterías. El plano revela si los vehículos con destino D2 siguen recogiendo pedidos o ya esperan en el muelle. Con ambas vistas se puede contrastar la sospecha antes de cambiar el orden de expedición.'),
       limit:t('Every order and vehicle here is simulated. To use this on a real floor I would first verify the vehicle IDs, clock drift and the event that actually confirms delivery with the warehouse team.', 'Los pedidos y vehículos son simulados. Para llevarlo a planta, primero contrastaría con el equipo los identificadores, el desfase de los relojes y el evento que confirma una entrega.'),
@@ -28,14 +28,14 @@ export function work(es: boolean): Case[] {
     },
     {
       id:'ingreen',path:'/projects/ingreen/',company:'Ingreen Innovación',
-      title:t('Digital twin R&D','I+D en gemelos digitales'),h1:t('Connecting industrial data to 3D scenes at Ingreen','De los datos industriales al 3D en Ingreen'),
-      intro:t('Two identical tanks sit side by side. A reading arrives at 68%. Which tank should change on screen, and when should the operator stop trusting the value?', 'Dos depósitos idénticos, uno al lado del otro. Llega una lectura del 68 %. ¿Qué depósito debe cambiar en pantalla? ¿Cuándo deja de ser fiable ese dato?'),
+      title:t('Digital twin R&D','I+D en gemelos digitales'),h1:t('Would you trust that 68%?','¿Sigue siendo fiable ese 68 %?'),
+      intro:t('A level sensor stops transmitting. In the digital twin the tank looks steady. Step through eleven seconds to see how I handle the reading in this simulation.', 'Un sensor de nivel deja de transmitir. En el gemelo digital el depósito parece estable. Avanza once segundos para ver cómo trato el dato en esta simulación.'),
       role:t('R&D · Since February 2026','I+D · Desde febrero de 2026'),
       contribution:t('At Ingreen Innovación I work on digital twins. I integrate industrial data, geospatial APIs and web-based 3D scenes. I made this small example separately to explain the integration problem without exposing a project or a client.', 'En Ingreen Innovación trabajo en gemelos digitales. Integro datos industriales, API geoespaciales y escenas 3D en la web. He creado este ejemplo aparte para explicar el problema sin exponer información de proyectos o clientes.'),
       question:t('What happens when the signal stops?', '¿Qué ocurre si se corta la señal?'),
       decision:t('In this example I bind the sensor to TK-02 by ID. After ten seconds without a fresh sample I hide the liquid and label the reading stale. Keeping the last value on screen would be simpler, but it could make a disconnected sensor look healthy.', 'En este ejemplo vinculo el sensor a TK-02 por identificador. Tras diez segundos sin una muestra nueva, oculto el líquido y marco el dato como caducado. Conservar el nivel sería más sencillo, pero un sensor desconectado podría parecer operativo.'),
       limit:t('The ten-second threshold is illustrative. The right interval depends on how quickly the process changes and what decision depends on it. The guide lets you replay a late message.', 'El umbral de diez segundos es ilustrativo. El intervalo depende de la velocidad del proceso y de qué decisión se toma con el dato. En la guía puedes reproducir un mensaje que llega tarde.'),
-      art:'tanks',action:t('Replay the readings','Reproducir las lecturas'),href:route(es,'/blog/mqtt-threejs/'),next:'/CasesStudy/zentcore/'
+      art:'tanks',action:t('Replay the readings','Reproducir las lecturas'),href:route(es,'/blog/mqtt-threejs/')+'#tank-example',next:'/CasesStudy/zentcore/'
     },
     ...previous(es)
   ]

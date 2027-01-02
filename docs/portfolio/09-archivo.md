@@ -34,3 +34,23 @@ Selección tomada del [portfolio de Joel de 2024](https://github.com/j03rul4nd/P
 | ZentCore | blog/ZentinelMDS/Coverportada_dashboard.png | Conservar el montaje de pantallas |
 
 Las capturas se convirtieron a WebP de calidad 86 con una variante de 570 px y otra de hasta 1440 px, sin ampliar el original. Las demás escenas del visor se documentan en el [README](../../README.md).
+
+## Siete portadas de proyecto
+
+[Comparativa de escritorio](screens/projects.webp) · [Comparativa en móvil](screens/projects-mobile.webp) · [Recorrido de IFC Viewer Online](screens/ifc.webp)
+
+El primer plano plantea una pregunta que se puede investigar en tres pasos. Después, las fichas separan el ejemplo didáctico de la aportación profesional de Joel. Las maquetas de Three.js son originales, construidas para este portfolio. Los rótulos «Recreación 3D» distinguen estas ilustraciones de las capturas de archivo, los IFC descargables y los vídeos. Los valores ficticios sirven para razonar sobre una decisión.
+
+| Proyecto | Recurso y acción | Qué se puede comprobar |
+| --- | --- | --- |
+| IFC Viewer Online | Acero azulado sobre líneas de flujo. Arranque, parada y despiece del ventilador | La ficha de #239 en Envalira da la potencia nominal. Para conocer el consumo hace falta otra fuente. El despiece es ilustrativo. |
+| Almacén | Maqueta ámbar. El AGV-03 viaja desde la estantería al muelle D2 | El destino aparece antes de la llegada. Tres misiones con el mismo destino pueden estar en fases distintas. |
+| Ingreen | Depósitos de vidrio y escala turquesa. Avance de 0 a 10 y 11 segundos | Al caducar el dato desaparece el nivel. El modelo evita representar un vaciado. Una lectura tardía se descarta. Ejemplo independiente de cualquier instalación de la empresa. |
+| GISize BIM | Válvula de volante rojo. Retirar un muro, aislar la válvula y restituir el conjunto | La visibilidad de las piezas adyacentes determina si se puede seguir la línea. |
+| GISize Maps | Maqueta de dos orillas. Activar la alarma y recorrer el puente | El cambio de estado conserva las referencias de acceso. El barrio se diseñó para este ejercicio. |
+| GISize Scheduler | Esfera mecánica sobre fondo ciruela. Desplazar dos agujas y comprobar la hora de revisión | Mover el inicio conserva el intervalo previsto. La hora programada por sí sola no acredita ejecución. |
+| ZentCore | Osciloscopio verde. Mostrar un hueco, interpolar y rastrear las muestras | El trazo discontinuo deja ver dónde faltan lecturas. El instrumento es una metáfora visual del historial. |
+
+El generador `node scripts/study-posters.mjs` usa las mismas cámaras, materiales y posiciones de los controles. Para cada caso crea dos copias de la primera vista a 650 y 1250 px y dos estados secundarios a 900 px. El lote de 28 WebP en public/studies suma 1.376.872 bytes. Se versionan para que el build funcione sin navegador ni GPU.
+
+Para revisar, compilar y servir según el [README](../../README.md), ejecutar `node scripts/studies.mjs` y comprobar los fotogramas de .qa/studies. Revisar también el control con flechas y movimiento reducido. La pérdida del contexto WebGL recupera las vistas estáticas. El motor deja de animar al ocultar la página.

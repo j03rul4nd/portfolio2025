@@ -6,7 +6,7 @@ import Home from '../components/Home.astro'
 import Project from '../components/Project.astro'
 import Guide from '../components/Guide.astro'
 import Profile from '../components/Profile.astro'
-import Plate from '../components/Plate.astro'
+import StudyThumbnail from '../components/StudyThumbnail.astro'
 import Arrow from '../components/Arrow.astro'
 import Diagram from '../components/Diagram.astro'
 
@@ -40,7 +40,7 @@ const label=guide?t('Guide','Guía'):note?t('Field note','Nota técnica'):path==
     </div>
     {index&&<>
       {rows.map((p,i)=>p.project?<a href={url(p.path)} class="row project-row">
-        <Plate id={p.project.id} es={es} thumb eager={i===0}/>
+        <StudyThumbnail id={p.project.id} eager={i===0}/>
         <div><span class="micro">{p.project.company}</span><h2>{p.project.title}</h2><p>{p.intro}</p></div><Arrow size={24}/>
       </a>:<a href={url(p.path)} class="row"><span class="micro">{(p.guide?t('Guide','Guía'):t('Note','Nota'))}</span>
         <div><h2>{p.title}</h2><p>{p.intro}</p></div><Arrow size={24}/></a>)}
@@ -57,5 +57,17 @@ const label=guide?t('Guide','Guía'):note?t('Field note','Nota técnica'):path==
     </article>}
     <Profile es={es} path={path}/>
   </>}
-  {next&&<a class="row next" href={url(next.path)}><span class="micro">{t('Read next','A continuación')}</span><h2>{next.title}</h2><Arrow size={24}/></a>}
+  {project&&next?.project?<a class="row next project-row onward" href={url(next.path)}>
+    <StudyThumbnail id={next.project.id}/>
+    <div><span class="micro">{t('Next project','Siguiente proyecto')} · {next.project.title}</span><h2>{next.title}</h2></div>
+    <Arrow size={28}/>
+  </a>:next&&<a class="row next" href={url(next.path)}><span class="micro">{t('Read next','A continuación')}</span><h2>{next.title}</h2><Arrow size={24}/></a>}
 </Layout>
+<style>
+  @media(max-width:860px){
+    .onward{grid-template-columns:24% minmax(0,1fr) auto;gap:.8rem}
+    .onward :global(figure){grid-column:auto;margin:0}
+    .onward h2{font-size:clamp(1.45rem,5vw,2.4rem)}
+    .onward .micro{font-size:.72rem}
+  }
+</style>

@@ -23,6 +23,13 @@ for(const [engine,binary] of [[webkit,process.env.WEBKIT_BIN],[chromium,process.
         })
         if(result)failures.push([engine.name(),path,mode,result])
       }
+      if (await p.locator('[data-study]').count()) {
+        for (const k of [1,2,0]) {
+          await p.locator('.study label').nth(k).tap()
+          await p.locator('.study img.p'+k).evaluate(img=>img.decode())
+          assert.ok(await p.locator('.reading .p'+k).isVisible())
+        }
+      }
       await check('phone')
       if([0,16,20,22,35,40].includes(i))await p.screenshot({path:'.qa/reading/'+engine.name()+i+'.jpg',quality:80,fullPage:true})
       if(path==='/es/'){

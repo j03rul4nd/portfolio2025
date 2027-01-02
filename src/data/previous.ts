@@ -66,10 +66,10 @@ export function previous(es: boolean): Case[] {
       path: '/CasesStudy/gisizescheduler/',
       company: 'Becolve Digital · 2023–2025',
       title: 'GISize Scheduler & Sequencer',
-      h1: t('Rescheduling a shift inspection', 'Una inspección cambia de hora'),
+      h1: t('One hour later', 'Una hora más tarde'),
       intro: t(
         'A holiday moves the inspection from three to four. Rewriting the procedure for a one-hour change would make it easy to miss a step.',
-        'Por un festivo, la inspección pasa de las tres a las cuatro. Si hubiera que rehacer el procedimiento para moverlo una hora, sería fácil dejarse un paso.'
+        'El viernes es festivo. La inspección pasa de las tres a las cuatro. ¿Qué ocurre con la revisión que ya estaba prevista a las cuatro?'
       ),
       role: t('Frontend developer and UI/UX designer', 'Desarrollador frontend y diseñador de interfaces'),
       contribution: t(
@@ -95,7 +95,7 @@ export function previous(es: boolean): Case[] {
       path: '/CasesStudy/zentcore/',
       company: 'Zentinel MDS · 2023',
       title: 'ZentCore',
-      h1: t('The gap in a machine’s pressure history', 'Un hueco en el historial de presión'),
+      h1: t('The gap between the readings', 'El hueco entre las lecturas'),
       intro: t(
         'Join the two circles in the chart and the pressure looks almost steady. Leave the gap and a technician can see where the readings stopped.',
         'Si unes los dos círculos de la gráfica, parece que la presión apenas ha variado. El hueco indica dónde dejaron de llegar lecturas.'
@@ -117,7 +117,7 @@ export function previous(es: boolean): Case[] {
       art: 'signal',
       action: t('Follow a simulated MQTT reading in Three.js', 'Seguir una lectura MQTT simulada en Three.js'),
       href: route(es, '/blog/mqtt-threejs/'),
-      next: '/projects/ingreen/',
+      next: '/CasesStudy/gisizebim/',
     },
   ]
 }

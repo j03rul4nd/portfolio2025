@@ -94,57 +94,57 @@ Desarrollo software para operar plantas, revisar modelos BIM y planificar expedi
 
 ## BIM y producto · comprobar la potencia del ventilador y abrir el visor
 
-**/projects/ifc-viewer-online/** · Building IFC Viewer Online | Joel Benítez Donari
+**/projects/ifc-viewer-online/** · IFC Viewer Online | 22 kW with the fan stopped | Joel Benítez
 
-H1 · Building IFC Viewer Online
+H1 · 22 kW with the fan stopped
 
-The Envalira tunnel model contains several fans. A plan shows you where they are. Checking the rated power of one fan takes you into its IFC properties.
+The Envalira model shows the same value after you stop the fan. Can you use the IFC property to work out how much electricity it draws?
 
-[IFC Viewer Online/](https://www.ifcvieweronline.eu/) · [IFC Viewer Online/ · Envalira](https://www.ifcvieweronline.eu/?scene=/scenes/envalira-tunnel-day.scene.json) · [IFC Viewer Online/ · Tokio](https://www.ifcvieweronline.eu/?scene=/scenes/tokyo-tochomae-station.scene.json) · [IFC Viewer Online/ · Shanghái](https://www.ifcvieweronline.eu/?model=/models/oriental-pearl/SHA-IVO-ORIENTAL-PEARL-A-0001.ifc,/models/swfc/SHA-IVO-SWFC-A-0001.ifc,/models/shanghai-tower/SHA-IVO-SHANGHAI-TOWER-A-0001.ifc&map=terrain,buildings,showcase&look=daylight) · [IFC Viewer Online/blog/ifc-station-live-trains-tokyo/](https://www.ifcvieweronline.eu/blog/ifc-station-live-trains-tokyo/) · [IFC Viewer Online/models/envalira/tunnel-ventilation.ifc](https://www.ifcvieweronline.eu/models/envalira/tunnel-ventilation.ifc) · [IFC Viewer Online/blog/tunnel-bim-model-ventilation-systems/](https://www.ifcvieweronline.eu/blog/tunnel-bim-model-ventilation-systems/) · [IFC Viewer Online/scenes/envalira-tunnel-day.scene.json](https://www.ifcvieweronline.eu/scenes/envalira-tunnel-day.scene.json) · [https://github.com/j03rul4nd/ifc-viewer-online/blob/2b608e22f04abdef436d1a59b108cb12b5cb5118/DECISIONS.md](https://github.com/j03rul4nd/ifc-viewer-online/blob/2b608e22f04abdef436d1a59b108cb12b5cb5118/DECISIONS.md) · [/impact/](https://joelbenitez.dev/impact/) · [/blog/inspect-ifc/](https://joelbenitez.dev/blog/inspect-ifc/)
+[IFC Viewer Online/ · Envalira](https://www.ifcvieweronline.eu/?scene=/scenes/envalira-tunnel-day.scene.json) · [IFC Viewer Online/ · Tokio](https://www.ifcvieweronline.eu/?scene=/scenes/tokyo-tochomae-station.scene.json) · [IFC Viewer Online/ · Shanghái](https://www.ifcvieweronline.eu/?model=/models/oriental-pearl/SHA-IVO-ORIENTAL-PEARL-A-0001.ifc,/models/swfc/SHA-IVO-SWFC-A-0001.ifc,/models/shanghai-tower/SHA-IVO-SHANGHAI-TOWER-A-0001.ifc&map=terrain,buildings,showcase&look=daylight) · [IFC Viewer Online/blog/ifc-station-live-trains-tokyo/](https://www.ifcvieweronline.eu/blog/ifc-station-live-trains-tokyo/) · [IFC Viewer Online/models/envalira/tunnel-ventilation.ifc](https://www.ifcvieweronline.eu/models/envalira/tunnel-ventilation.ifc) · [IFC Viewer Online/blog/tunnel-bim-model-ventilation-systems/](https://www.ifcvieweronline.eu/blog/tunnel-bim-model-ventilation-systems/) · [IFC Viewer Online/scenes/envalira-tunnel-day.scene.json](https://www.ifcvieweronline.eu/scenes/envalira-tunnel-day.scene.json) · [IFC Viewer Online/](https://www.ifcvieweronline.eu/) · [https://github.com/j03rul4nd/ifc-viewer-online/blob/2b608e22f04abdef436d1a59b108cb12b5cb5118/DECISIONS.md#d-16--auto-spatial-tree-build-on-model-load-separate-from-validation](https://github.com/j03rul4nd/ifc-viewer-online/blob/2b608e22f04abdef436d1a59b108cb12b5cb5118/DECISIONS.md#d-16--auto-spatial-tree-build-on-model-load-separate-from-validation) · [/impact/](https://joelbenitez.dev/impact/) · [/blog/inspect-ifc/](https://joelbenitez.dev/blog/inspect-ifc/)
 
-**/es/projects/ifc-viewer-online/** · Cómo construí IFC Viewer Online | Joel Benítez Donari
+**/es/projects/ifc-viewer-online/** · IFC Viewer Online | 22 kW con el ventilador parado | Joel Benítez
 
-H1 · Cómo construí IFC Viewer Online
+H1 · 22 kW con el ventilador parado
 
-En el túnel de Envalira hay varios ventiladores. El plano te dice dónde están. Para conocer la potencia nominal de uno de ellos necesitas su ficha IFC.
+En el modelo de Envalira, la ficha del ventilador conserva el mismo valor al cortar la señal de marcha. ¿Sirve para calcular el consumo?
 
-[IFC Viewer Online/es/](https://www.ifcvieweronline.eu/es/) · [IFC Viewer Online/ · Envalira](https://www.ifcvieweronline.eu/?scene=/scenes/envalira-tunnel-day.scene.json) · [IFC Viewer Online/ · Tokio](https://www.ifcvieweronline.eu/?scene=/scenes/tokyo-tochomae-station.scene.json) · [IFC Viewer Online/ · Shanghái](https://www.ifcvieweronline.eu/?model=/models/oriental-pearl/SHA-IVO-ORIENTAL-PEARL-A-0001.ifc,/models/swfc/SHA-IVO-SWFC-A-0001.ifc,/models/shanghai-tower/SHA-IVO-SHANGHAI-TOWER-A-0001.ifc&map=terrain,buildings,showcase&look=daylight) · [IFC Viewer Online/es/blog/ifc-station-live-trains-tokyo/](https://www.ifcvieweronline.eu/es/blog/ifc-station-live-trains-tokyo/) · [IFC Viewer Online/models/envalira/tunnel-ventilation.ifc](https://www.ifcvieweronline.eu/models/envalira/tunnel-ventilation.ifc) · [IFC Viewer Online/es/blog/tunnel-bim-model-ventilation-systems/](https://www.ifcvieweronline.eu/es/blog/tunnel-bim-model-ventilation-systems/) · [IFC Viewer Online/scenes/envalira-tunnel-day.scene.json](https://www.ifcvieweronline.eu/scenes/envalira-tunnel-day.scene.json) · [https://github.com/j03rul4nd/ifc-viewer-online/blob/2b608e22f04abdef436d1a59b108cb12b5cb5118/DECISIONS.md](https://github.com/j03rul4nd/ifc-viewer-online/blob/2b608e22f04abdef436d1a59b108cb12b5cb5118/DECISIONS.md) · [/es/impact/](https://joelbenitez.dev/es/impact/) · [/es/blog/inspect-ifc/](https://joelbenitez.dev/es/blog/inspect-ifc/)
+[IFC Viewer Online/ · Envalira](https://www.ifcvieweronline.eu/?scene=/scenes/envalira-tunnel-day.scene.json) · [IFC Viewer Online/ · Tokio](https://www.ifcvieweronline.eu/?scene=/scenes/tokyo-tochomae-station.scene.json) · [IFC Viewer Online/ · Shanghái](https://www.ifcvieweronline.eu/?model=/models/oriental-pearl/SHA-IVO-ORIENTAL-PEARL-A-0001.ifc,/models/swfc/SHA-IVO-SWFC-A-0001.ifc,/models/shanghai-tower/SHA-IVO-SHANGHAI-TOWER-A-0001.ifc&map=terrain,buildings,showcase&look=daylight) · [IFC Viewer Online/es/blog/ifc-station-live-trains-tokyo/](https://www.ifcvieweronline.eu/es/blog/ifc-station-live-trains-tokyo/) · [IFC Viewer Online/models/envalira/tunnel-ventilation.ifc](https://www.ifcvieweronline.eu/models/envalira/tunnel-ventilation.ifc) · [IFC Viewer Online/es/blog/tunnel-bim-model-ventilation-systems/](https://www.ifcvieweronline.eu/es/blog/tunnel-bim-model-ventilation-systems/) · [IFC Viewer Online/scenes/envalira-tunnel-day.scene.json](https://www.ifcvieweronline.eu/scenes/envalira-tunnel-day.scene.json) · [IFC Viewer Online/es/](https://www.ifcvieweronline.eu/es/) · [https://github.com/j03rul4nd/ifc-viewer-online/blob/2b608e22f04abdef436d1a59b108cb12b5cb5118/DECISIONS.md#d-16--auto-spatial-tree-build-on-model-load-separate-from-validation](https://github.com/j03rul4nd/ifc-viewer-online/blob/2b608e22f04abdef436d1a59b108cb12b5cb5118/DECISIONS.md#d-16--auto-spatial-tree-build-on-model-load-separate-from-validation) · [/es/impact/](https://joelbenitez.dev/es/impact/) · [/es/blog/inspect-ifc/](https://joelbenitez.dev/es/blog/inspect-ifc/)
 
-## Logística · comparar misiones de una flota simulada
+## Logística · distinguir cola y asignación de muelle en una flota simulada
 
-**/projects/agv-digital-twin/** · Warehouse digital twin | Which vehicles are heading to the same dock? | Joel Benítez
+**/projects/agv-digital-twin/** · Warehouse digital twin | Three vehicles bound for dock D2 | Joel Benítez
 
-H1 · Which vehicles are heading to the same dock?
+H1 · Three vehicles bound for dock D2
 
 Six automated guided vehicles share a warehouse. A dispatch planner can follow a mission from a rack to a dock and see where several routes converge.
 
 [IFC Viewer Online/msp-global/ · AGV](https://www.ifcvieweronline.eu/msp-global/?open=agv) · [/projects/ingreen/](https://joelbenitez.dev/projects/ingreen/)
 
-**/es/projects/agv-digital-twin/** · Gemelo digital de almacén | ¿Qué vehículos van al mismo muelle? | Joel Benítez
+**/es/projects/agv-digital-twin/** · Gemelo digital de almacén | Tres vehículos hacia el muelle D2 | Joel Benítez
 
-H1 · ¿Qué vehículos van al mismo muelle?
+H1 · Tres vehículos hacia el muelle D2
 
-Seis vehículos autónomos comparten un almacén. Sigue un pedido desde la estantería hasta el muelle y observa dónde se cruzan las rutas.
+Seis vehículos de guiado automático comparten almacén. Tres van al mismo muelle. ¿Hay cola o todavía están de camino?
 
 [IFC Viewer Online/msp-global/ · AGV](https://www.ifcvieweronline.eu/msp-global/?open=agv) · [/es/projects/ingreen/](https://joelbenitez.dev/es/projects/ingreen/)
 
-## Dirección de I+D · seguir un dato hasta una escena
+## Dirección de I+D · observar la caducidad de un dato en un gemelo digital
 
-**/projects/ingreen/** · Connecting industrial data to 3D scenes at Ingreen | Joel Benítez Donari
+**/projects/ingreen/** · Ingreen | Digital twins and industrial IoT | Joel Benítez
 
-H1 · Connecting industrial data to 3D scenes at Ingreen
+H1 · Would you trust that 68%?
 
-Two identical tanks sit side by side. A reading arrives at 68%. Which tank should change on screen, and when should the operator stop trusting the value?
+A level sensor stops transmitting. In the digital twin the tank looks steady. Step through eleven seconds to see how I handle the reading in this simulation.
 
-[/blog/mqtt-threejs/](https://joelbenitez.dev/blog/mqtt-threejs/) · [https://github.com/j03rul4nd/digital-twin-water](https://github.com/j03rul4nd/digital-twin-water) · [/CasesStudy/zentcore/](https://joelbenitez.dev/CasesStudy/zentcore/)
+[/blog/mqtt-threejs/#tank-example](https://joelbenitez.dev/blog/mqtt-threejs/#tank-example) · [https://github.com/j03rul4nd/digital-twin-water](https://github.com/j03rul4nd/digital-twin-water) · [/CasesStudy/zentcore/](https://joelbenitez.dev/CasesStudy/zentcore/)
 
-**/es/projects/ingreen/** · De los datos industriales al 3D en Ingreen | Joel Benítez Donari
+**/es/projects/ingreen/** · Ingreen | Gemelos digitales e IoT industrial | Joel Benítez
 
-H1 · De los datos industriales al 3D en Ingreen
+H1 · ¿Sigue siendo fiable ese 68 %?
 
-Dos depósitos idénticos, uno al lado del otro. Llega una lectura del 68 %. ¿Qué depósito debe cambiar en pantalla? ¿Cuándo deja de ser fiable ese dato?
+Un sensor de nivel deja de transmitir. En el gemelo digital el depósito parece estable. Avanza once segundos para ver cómo trato el dato en esta simulación.
 
-[/es/blog/mqtt-threejs/](https://joelbenitez.dev/es/blog/mqtt-threejs/) · [https://github.com/j03rul4nd/digital-twin-water](https://github.com/j03rul4nd/digital-twin-water) · [/es/CasesStudy/zentcore/](https://joelbenitez.dev/es/CasesStudy/zentcore/)
+[/es/blog/mqtt-threejs/#tank-example](https://joelbenitez.dev/es/blog/mqtt-threejs/#tank-example) · [https://github.com/j03rul4nd/digital-twin-water](https://github.com/j03rul4nd/digital-twin-water) · [/es/CasesStudy/zentcore/](https://joelbenitez.dev/es/CasesStudy/zentcore/)
 
 ## Ingeniería 3D · distinguir visibilidad de memoria
 
@@ -154,7 +154,7 @@ H1 · The valve behind the wall
 
 Isolate a valve in a BIM model and the pipes you need to trace disappear. Sometimes the most useful control is the one that hides just the wall.
 
-[https://www.gisize.com/bim-integration-module/](https://www.gisize.com/bim-integration-module/) · [/art/bim.webp](https://joelbenitez.dev/art/bim.webp) · [/projects/ifc-viewer-online/](https://joelbenitez.dev/projects/ifc-viewer-online/)
+[/art/bim.webp](https://joelbenitez.dev/art/bim.webp) · [https://www.gisize.com/bim-integration-module/](https://www.gisize.com/bim-integration-module/) · [/projects/ifc-viewer-online/](https://joelbenitez.dev/projects/ifc-viewer-online/)
 
 **/es/CasesStudy/gisizebim/** · GISize BIM | La válvula que queda detrás del muro | Joel Benítez
 
@@ -162,17 +162,17 @@ H1 · La válvula que queda detrás del muro
 
 Al aislar una válvula en un modelo BIM, desaparecen las tuberías que querías seguir. A veces basta con poder ocultar el muro.
 
-[https://www.gisize.com/bim-integration-module/](https://www.gisize.com/bim-integration-module/) · [/art/bim.webp](https://joelbenitez.dev/art/bim.webp) · [/es/projects/ifc-viewer-online/](https://joelbenitez.dev/es/projects/ifc-viewer-online/)
+[/art/bim.webp](https://joelbenitez.dev/art/bim.webp) · [https://www.gisize.com/bim-integration-module/](https://www.gisize.com/bim-integration-module/) · [/es/projects/ifc-viewer-online/](https://joelbenitez.dev/es/projects/ifc-viewer-online/)
 
-## Integración GIS · ubicar una alarma en una red
+## Integración GIS · conservar la referencia de acceso al recibir una alarma
 
 **/CasesStudy/gisizemaps/** · GISize Maps | A pump alarm on the far bank | Joel Benítez
 
-H1 · A pump alarm on the far bank
+H1 · A pump alarm on the far bankthe river
 
 In this example, the alarm list tells a dispatcher that pump P-07 needs attention. The map shows the crew where to cross the river to reach it.
 
-[https://www.gisize.com/geospatial-module/](https://www.gisize.com/geospatial-module/) · [/art/maps.webp](https://joelbenitez.dev/art/maps.webp) · [https://becolve.com/casos-exito/ashghal-qatar-water-wastewater/](https://becolve.com/casos-exito/ashghal-qatar-water-wastewater/) · [/projects/ingreen/](https://joelbenitez.dev/projects/ingreen/)
+[/art/maps.webp](https://joelbenitez.dev/art/maps.webp) · [https://becolve.com/casos-exito/ashghal-qatar-water-wastewater/](https://becolve.com/casos-exito/ashghal-qatar-water-wastewater/) · [https://www.gisize.com/geospatial-module/](https://www.gisize.com/geospatial-module/) · [/projects/ingreen/](https://joelbenitez.dev/projects/ingreen/)
 
 **/es/CasesStudy/gisizemaps/** · GISize Maps | Una alarma al otro lado del río | Joel Benítez
 
@@ -180,43 +180,43 @@ H1 · Una alarma al otro lado del río
 
 En este ejemplo, la alarma identifica la bomba P-07. Al técnico que sale a revisarla, el plano le indica por dónde cruzar el río.
 
-[https://www.gisize.com/geospatial-module/](https://www.gisize.com/geospatial-module/) · [/art/maps.webp](https://joelbenitez.dev/art/maps.webp) · [https://becolve.com/casos-exito/ashghal-qatar-water-wastewater/](https://becolve.com/casos-exito/ashghal-qatar-water-wastewater/) · [/es/projects/ingreen/](https://joelbenitez.dev/es/projects/ingreen/)
+[/art/maps.webp](https://joelbenitez.dev/art/maps.webp) · [https://becolve.com/casos-exito/ashghal-qatar-water-wastewater/](https://becolve.com/casos-exito/ashghal-qatar-water-wastewater/) · [https://www.gisize.com/geospatial-module/](https://www.gisize.com/geospatial-module/) · [/es/projects/ingreen/](https://joelbenitez.dev/es/projects/ingreen/)
 
 ## Operaciones · separar calendario y secuencia
 
-**/CasesStudy/gisizescheduler/** · GISize Scheduler & Sequencer | Rescheduling a shift inspection | Joel Benítez
+**/CasesStudy/gisizescheduler/** · GISize Scheduler & Sequencer | One hour later | Joel Benítez
 
-H1 · Rescheduling a shift inspection
+H1 · One hour later
 
 A holiday moves the inspection from three to four. Rewriting the procedure for a one-hour change would make it easy to miss a step.
 
-[https://www.gisize.com/scheduler-sequencer-module/](https://www.gisize.com/scheduler-sequencer-module/) · [/art/schedule.webp](https://joelbenitez.dev/art/schedule.webp) · [/CasesStudy/gisizemaps/](https://joelbenitez.dev/CasesStudy/gisizemaps/)
+[/art/schedule.webp](https://joelbenitez.dev/art/schedule.webp) · [https://www.gisize.com/scheduler-sequencer-module/](https://www.gisize.com/scheduler-sequencer-module/) · [/CasesStudy/gisizemaps/](https://joelbenitez.dev/CasesStudy/gisizemaps/)
 
-**/es/CasesStudy/gisizescheduler/** · GISize Scheduler & Sequencer | Una inspección cambia de hora | Joel Benítez
+**/es/CasesStudy/gisizescheduler/** · GISize Scheduler & Sequencer | Una hora más tarde | Joel Benítez
 
-H1 · Una inspección cambia de hora
+H1 · Una hora más tarde
 
-Por un festivo, la inspección pasa de las tres a las cuatro. Si hubiera que rehacer el procedimiento para moverlo una hora, sería fácil dejarse un paso.
+El viernes es festivo. La inspección pasa de las tres a las cuatro. ¿Qué ocurre con la revisión que ya estaba prevista a las cuatro?
 
-[https://www.gisize.com/scheduler-sequencer-module/](https://www.gisize.com/scheduler-sequencer-module/) · [/art/schedule.webp](https://joelbenitez.dev/art/schedule.webp) · [/es/CasesStudy/gisizemaps/](https://joelbenitez.dev/es/CasesStudy/gisizemaps/)
+[/art/schedule.webp](https://joelbenitez.dev/art/schedule.webp) · [https://www.gisize.com/scheduler-sequencer-module/](https://www.gisize.com/scheduler-sequencer-module/) · [/es/CasesStudy/gisizemaps/](https://joelbenitez.dev/es/CasesStudy/gisizemaps/)
 
-## IIoT · identificar una señal en su historial
+## IIoT · rastrear la pérdida de muestras en un historial
 
-**/CasesStudy/zentcore/** · ZentCore | The gap in a machine’s pressure history | Joel Benítez
+**/CasesStudy/zentcore/** · ZentCore | The gap between the readings | Joel Benítez
 
-H1 · The gap in a machine’s pressure history
+H1 · The gap between the readings
 
 Join the two circles in the chart and the pressure looks almost steady. Leave the gap and a technician can see where the readings stopped.
 
-[/blog/mqtt-threejs/](https://joelbenitez.dev/blog/mqtt-threejs/) · [/art/zent.webp](https://joelbenitez.dev/art/zent.webp) · [/projects/ingreen/](https://joelbenitez.dev/projects/ingreen/)
+[/art/zent.webp](https://joelbenitez.dev/art/zent.webp) · [/blog/mqtt-threejs/](https://joelbenitez.dev/blog/mqtt-threejs/) · [/CasesStudy/gisizebim/](https://joelbenitez.dev/CasesStudy/gisizebim/)
 
-**/es/CasesStudy/zentcore/** · ZentCore | Un hueco en el historial de presión | Joel Benítez
+**/es/CasesStudy/zentcore/** · ZentCore | El hueco entre las lecturas | Joel Benítez
 
-H1 · Un hueco en el historial de presión
+H1 · El hueco entre las lecturas
 
 Si unes los dos círculos de la gráfica, parece que la presión apenas ha variado. El hueco indica dónde dejaron de llegar lecturas.
 
-[/es/blog/mqtt-threejs/](https://joelbenitez.dev/es/blog/mqtt-threejs/) · [/art/zent.webp](https://joelbenitez.dev/art/zent.webp) · [/es/projects/ingreen/](https://joelbenitez.dev/es/projects/ingreen/)
+[/art/zent.webp](https://joelbenitez.dev/art/zent.webp) · [/es/blog/mqtt-threejs/](https://joelbenitez.dev/es/blog/mqtt-threejs/) · [/es/CasesStudy/gisizebim/](https://joelbenitez.dev/es/CasesStudy/gisizebim/)
 
 ## Ingeniería · elegir una pregunta técnica
 
