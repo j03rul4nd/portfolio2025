@@ -33,7 +33,7 @@ export function studies(es:boolean):Record<string,Story>{
     agv:{
       accent:t('dock D2','muelle D2'),
       part:'AGV–03 / D2',
-      caption:t('Illustrative route for AGV-03. The amber line records the distance travelled.','Recorrido ilustrativo del AGV-03. El trazo ámbar marca el camino recorrido.'),
+      caption:t('Illustrative route for AGV-03. The orange line records the distance travelled.','Recorrido ilustrativo del AGV-03. El trazo naranja marca el camino recorrido.'),
       labels:[t('Rack','Estante'),t('Aisle','Pasillo'),t('Dock','Muelle')],
       readings:[
         t('The order is on board. D2 already appears in the mission.','El pedido ya está a bordo. La misión ya indica D2.'),
@@ -93,7 +93,7 @@ export function studies(es:boolean):Record<string,Story>{
     schedule:{
       accent:t('later','más tarde'),
       part:'15:00 → 16:00',
-      caption:t('A planning dial. Gold marks the reading, red the review. Both hands indicate scheduled hours.','Reloj de planificación. La aguja dorada marca la lectura y la roja, la revisión. Ambas indican horas programadas.'),
+      caption:t('A planning dial. Graphite marks the reading, orange the review. Both hands indicate scheduled hours.','Reloj de planificación. La aguja gris marca la lectura y la naranja, la revisión. Ambas indican horas programadas.'),
       labels:[t('Usual day','Habitual'),t('Holiday','Festivo'),'17:05'],
       readings:[
         t('Reading at 15:00. Review at 16:00.','Lectura a las 15:00. Revisión a las 16:00.'),
@@ -108,7 +108,7 @@ export function studies(es:boolean):Record<string,Story>{
     zent:{
       accent:t('the readings','las lecturas'),
       part:'CH 01 / MQTT',
-      caption:t('An illustrative instrument with a simulated pressure signal. The amber circles mark the edges of a gap.','Instrumento ilustrativo con una señal de presión simulada. Los círculos ámbar delimitan el intervalo sin datos.'),
+      caption:t('An illustrative instrument with a simulated pressure signal. The orange circles mark the edges of a gap.','Instrumento ilustrativo con una señal de presión simulada. Los círculos naranjas delimitan el intervalo sin datos.'),
       labels:[t('Samples','Muestras'),t('Join','Unir'),t('Trace','Rastrear')],
       readings:[
         t('Two samples frame a period without any measurements.','Hay dos muestras a los extremos de un intervalo sin mediciones.'),

@@ -32,5 +32,6 @@ La portada utiliza geometría IFC procesada sin conexión. El tema sigue al sist
 - [Tipografía y criterio visual](docs/portfolio/06-tipografia-y-criterio.md)
 - [Mapa editorial](docs/portfolio/07-mapa-editorial.md)
 - [Dirección de arte y estudios de 2026](docs/portfolio/08-referencias-editoriales.md)
+- [Tipografía, contraste y referencias profesionales](docs/portfolio/10-referencias.md)
 - [Mediciones y capturas](docs/seo-baseline.md)
 - [Plan de búsqueda y contacto](docs/seo-90-days.md)

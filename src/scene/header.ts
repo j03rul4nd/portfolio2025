@@ -5,7 +5,7 @@ const dark=window.matchMedia('(prefers-color-scheme: dark)')
 function syncTheme(){
   const night=html.dataset.theme?html.dataset.theme==='dark':dark.matches
   mode.setAttribute('aria-pressed',String(night))
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content',night?'#091829':'#f6f4ee')
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',night?'#141513':'#f7f7f4')
 }
 mode.hidden=menu.hidden=false
 syncTheme()
@@ -19,7 +19,12 @@ const setMenu=(open:boolean)=>{
   menu.setAttribute('aria-expanded',String(open))
   menu.closest('header')!.classList.toggle('open',open)
 }
-menu.onclick=()=>setMenu(menu.getAttribute('aria-expanded')!=='true')
+menu.onclick=()=>{
+  const opening=menu.getAttribute('aria-expanded')!=='true'
+  setMenu(opening)
+  if(opening)document.querySelector<HTMLAnchorElement>('#navigation a')?.focus({preventScroll:true})
+}
+window.matchMedia('(max-width:740px)').addEventListener('change',()=>setMenu(false))
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){setMenu(false);menu.focus()}
 })

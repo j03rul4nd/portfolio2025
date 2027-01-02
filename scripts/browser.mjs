@@ -47,6 +47,7 @@ try {
   assert.equal(await p.locator('html').getAttribute('data-theme'),'dark')
   await p.locator('.menu-toggle').click()
   assert.ok(await p.locator('#navigation').isVisible())
+  assert.ok(await p.locator('#navigation a:first-child').evaluate(a=>a===document.activeElement))
   await p.keyboard.press('Escape')
   assert.ok(!await p.locator('#navigation').isVisible())
   await p.locator('.reel').click()

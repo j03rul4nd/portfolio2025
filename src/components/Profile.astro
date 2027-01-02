@@ -30,7 +30,12 @@ const career=[
   'IFC Viewer Online es mi producto. Decido qué desarrollar, escribo el código y atiendo a quienes lo usan. En diciembre me avisaron de un fallo que creía haber resuelto. Bastó con añadir una carretera a un pequeño modelo de prueba para reproducirlo.'
 )}</p>
 <a class="textlink" href={url('/impact/')}>{t('Read about the validator fix','Ver cómo corregí el validador')} <Arrow/></a></div></section>
+<section class="split contribution">
+  <h2>{t('What I ask of AI','Qué le pido a la IA')}</h2>
+  <div><p>{t('An AI assistant can draft a change to silence a warning. I still have to decide which mistakes an engineer needs to see. My test includes both a valid pipe and a misplaced kerb. If both go quiet, the fix has gone too far.', 'Una IA puede proponer un cambio para eliminar un aviso. A mí me toca decidir qué errores necesita detectar el ingeniero. Por eso mi prueba incluye una tubería válida y un bordillo mal asignado. Si desaparecen los dos avisos, la solución se ha pasado de largo.')}</p></div>
+</section>
 {career.map(([year,company,body,path,label])=><section class="split career"><div><p class="micro">{year}</p><h2>{company}</h2></div><div><p>{body}</p><a class="textlink" href={url(path)}>{label} <Arrow/></a></div></section>)}
+<figure class="walk"><img loading="lazy" src="/art/forest.webp" srcset="/art/forest-sm.webp 640w, /art/forest.webp 1280w" sizes="90vw" width="1280" height="720" alt={t('A walker on a forest path lined with lanterns','Un caminante en un sendero de bosque entre faroles')}/></figure>
 </>}
 {path==='/contact/'&&<div class="contacts">
 {[['Email',email,'mailto:'+email],['LinkedIn','Joel Benítez Donari',linkedin],['GitHub','j03rul4nd',github]].map(([network,label,href])=><a class="row" href={href}><span class="micro">{network}</span><span>{label}</span><Arrow angle={-45}/></a>)}
@@ -54,3 +59,4 @@ const career=[
   )}</p>
   <a href={github+'/ifc-viewer-online/pull/1088/files'}>{t('Inspect the fix and regression test','Ver la corrección y la prueba de regresión')} #1088 ↗</a>
 </article>}
+<style>.walk img{display:block;width:100%;height:auto}.walk{margin-block:2rem 5rem}</style>

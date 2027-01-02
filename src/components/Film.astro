@@ -6,18 +6,32 @@ const t=translator(es)
 ---
 <a href="/film/viewer.mp4" class="reel">
   <span><Icon name="play" size={18}/></span>
-  {t('Watch the film','Ver la película')} <small>00:23</small>
+  {t('Watch film','Ver vídeo')} <small>00:23</small>
 </a>
 <dialog aria-label="IFC Viewer Online">
   <div><span>IFC Viewer Online</span><form method="dialog"><button aria-label={t('Close film','Cerrar película')}><Icon name="dismiss"/></button></form></div>
   <video controls playsinline preload="none" src="/film/viewer.mp4" width="1280" height="720" aria-describedby="description" aria-label={t('Silent architectural film','Película de arquitectura sin sonido')}></video>
+  <p class="cue" data-lines={JSON.stringify([
+    t('Wukang Mansion · Separate the floors to inspect the building.','Wukang Mansion · Separa las plantas para examinar el edificio.'),
+    t('The layers come back together to show the full building.','Las plantas vuelven a encajar para mostrar el edificio completo.'),
+    t('Shanghai Tower · Zoom out to see the building in its surroundings.','Shanghai Tower · Aléjate para ver el edificio en su entorno urbano.')
+  ])}></p>
   <p id="description">{t('The floors of Wukang Mansion separate, glow green and slide back together. The camera pulls away from Shanghai Tower as the city lights come on. Silent renders.', 'Las plantas de Wukang Mansion se separan, se iluminan en verde y vuelven a encajar. La cámara se aleja de Shanghai Tower mientras se encienden las luces de la ciudad. Recreación sin sonido.')}</p>
+  <p><a href={es?'/es/projects/ifc-viewer-online/':'/projects/ifc-viewer-online/'}>{t('Explore IFC Viewer Online','Explorar IFC Viewer Online')} →</a></p>
   <p><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://www.ifcvieweronline.eu/media/film/CREDITS.txt">{t('Credits','Créditos')}</a></p>
 </dialog>
 <script>
   document.querySelectorAll<HTMLAnchorElement>('.reel').forEach(reel=>{
     const film=reel.nextElementSibling as HTMLDialogElement
     const video=film.querySelector('video')!
+    const cue=film.querySelector<HTMLElement>('.cue')!
+    const lines=JSON.parse(cue.dataset.lines!)
+    function caption(){
+      const text=lines[video.currentTime<8?0:video.currentTime<15.5?1:2]
+      if(cue.textContent!==text)cue.textContent=text
+    }
+    caption()
+    video.addEventListener('timeupdate',caption)
     reel.addEventListener('click',e=>{
       if(!film.showModal||e.ctrlKey||e.metaKey||e.shiftKey)return
       e.preventDefault()
@@ -31,22 +45,21 @@ const t=translator(es)
 </script>
 <style>
   .reel,.reel span,dialog div{display:flex;align-items:center}
-  .reel{width:max-content;max-width:100%;font-size:.98rem;gap:.9rem;margin-top:clamp(1.35rem,3vw,3rem);flex-wrap:wrap;font-weight:510}
-  small{font:.77rem var(--mono);color:var(--muted)}
-  .reel span{position:relative;width:52px;height:52px;border-radius:50%;border:1px solid currentColor;justify-content:center;color:var(--accent)}
-  .reel span:before{content:'';position:absolute;inset:-5px;border:1px solid transparent;border-top-color:currentColor;border-radius:50%;transform:rotate(35deg)}
-  .reel:hover span{color:var(--bg);background:var(--accent);border-color:var(--accent)}
-  .reel:hover span:before{border-top-color:var(--accent);transform:rotate(250deg)}
-  dialog{width:min(90vw,1140px);max-width:100%;background:#081420;color:white;border:0;padding:0}
-  dialog::backdrop{background:#020a15eb}
+  .reel{min-height:44px;font-size:.93rem;gap:.55rem;font-weight:530}
+  small{font:.83rem var(--mono);color:var(--muted)}
+  .reel span{display:grid;place-items:center}
+  .reel:is(:hover,:focus-visible){color:var(--accent)}
+  dialog{width:min(90vw,1140px);max-width:100%;background:#141513;color:white;border:0;padding:0}
+  dialog::backdrop{background:#0d0e0ceb}
   dialog div{justify-content:space-between;padding-left:1rem}
   button{width:48px;height:48px}
-  video{display:block;width:100%;height:auto;max-height:68svh;background:black}
-  dialog p{font-size:.9rem;color:#c5d5e5;margin:1rem}
-  dialog a{text-decoration:underline}
-  @media(max-width:740px){.reel span{width:42px;height:42px}.reel{font-size:.9rem;margin-top:1.1rem}}
+  video{display:block;width:100%;height:auto;max-height:60svh;background:black}
+  dialog p{font-size:.9rem;color:#dddeda;margin:1rem}
+  dialog .cue{color:white;font-size:1rem;min-height:3em} dialog #description{display:none} dialog a,dialog a:hover{color:white;text-decoration:underline;text-underline-offset:.2em}dialog a:hover{text-decoration-thickness:2px}dialog :focus-visible{outline-color:#ff925e}
+  @media(max-width:740px){.reel{font-size:.88rem;gap:.3rem}}
+  @media(max-width:370px){small{display:none}}
   @media(prefers-reduced-motion:no-preference){
-    .reel span,.reel span:before{transition:all .55s var(--ease)}
+
     dialog[open]{animation:film .32s var(--ease)}
     @keyframes film{from{opacity:0;transform:scale(.97) translateY(8px)}}
   }

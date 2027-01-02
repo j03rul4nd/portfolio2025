@@ -7,9 +7,8 @@ Las imágenes editadas se publican en public/art y los vídeos en public/film. L
 Los IFC de arquitectura, estructura e instalaciones están en public/models/hotel-vela de IFC Viewer Online. La ruta pública y el contexto del modelo están en [la investigación](08-referencias-editoriales.md). Es una referencia aproximada para demostrar el producto. La banda ámbar separa visualmente una planta. Ningún color representa ocupación, estado, avería ni una medición en directo.
 
 1. Ejecutar `node scripts/vela.mjs ../ifc` con un checkout de IFC Viewer Online que contenga los tres archivos y web-ifc instalado. Ajustar la ruta al checkout. El conversor extrae los materiales y guarda posiciones en centímetros, índices y aristas en un fichero binario comprimido. El resultado actual ocupa 93.151 bytes.
-2. Ejecutar `node scripts/sea.mjs` para regenerar el campo de olas determinista. Es un fondo ilustrativo sin valor cartográfico.
-3. Ejecutar el build y abrir Astro preview en el puerto 4367. Ejecutar `node scripts/vela-posters.mjs` con CHROME_BIN si la instalación local de Chromium lo requiere. Volver a compilar para incorporar las imágenes a dist. La miniatura plana permanece disponible si falta WebGL2 o la descompresión del navegador.
-4. Comprobar [fachada](screens/vela-0.webp), [estructura](screens/vela-1.webp) e [instalaciones](screens/vela-2.webp). Para las tarjetas sociales se usó el navegador a 1200 × 630, tema oscuro, sin controles y con la dirección de la web. Conservar ambos idiomas.
+2. Ejecutar el build y abrir Astro preview en el puerto 4367. Ejecutar `node scripts/vela-posters.mjs` con CHROME_BIN si la instalación local de Chromium lo requiere. Volver a compilar para incorporar las imágenes a dist. La miniatura plana permanece disponible si falta WebGL2 o la descompresión del navegador.
+3. Comprobar [fachada](screens/vela-0.webp), [estructura](screens/vela-1.webp) e [instalaciones](screens/vela-2.webp). Para las tarjetas sociales se usó el navegador a 1200 × 630, tema oscuro, sin controles y con la dirección de la web. Conservar ambos idiomas.
 
 ## Película de IFC Viewer Online
 
@@ -23,11 +22,12 @@ Con Blender 4.5, crear .qa y ejecutar `blender -b -t 4 --factory-startup --pytho
 
 ## Fotografías y capturas históricas
 
-Selección tomada del [portfolio de Joel de 2024](https://github.com/j03rul4nd/Portfolio2024/tree/58f7bd29b53efa752372e3d3987d843fc3948bad/public/images). Se conserva la interfaz de la época. Son material de archivo y no acreditan responsabilidad sobre un despliegue concreto. La ampliación muestra la imagen plana. La perspectiva de GISize Maps se aplica únicamente en CSS.
+Las dos fotos personales proceden de Joel. El retrato de joel.jpeg se convierte a WebP de 360 y 800 px y la fotografía de sendero de image 12.jpg a 640 y 1280 px. Se omiten los metadatos de cámara. El retrato aparece en el recorrido profesional y el paisaje cierra la página de perfil.
+
+Selección tomada del [portfolio de Joel de 2024](https://github.com/j03rul4nd/Portfolio2024/tree/58f7bd29b53efa752372e3d3987d843fc3948bad/public/images). Se conserva la interfaz de la época. Son material de archivo y no acreditan responsabilidad sobre un despliegue concreto. La ampliación muestra la imagen plana.
 
 | Uso | Original en public/images | Tratamiento |
 | --- | --- | --- |
-| Perfil | aboutMe/profile.jpg | Recorte interior centrado y escala de grises |
 | GISize BIM | projects/covergisizebim.png | Vista de modelo y plano |
 | GISize Maps | blog/gisizemaps/geospatial_4.png | Retirar los primeros 48 px de la ventana |
 | Scheduler | projects/schreduler/gisizeSchredulerCover.png | Conservar la presentación del módulo |
@@ -43,14 +43,14 @@ El primer plano plantea una pregunta que se puede investigar en tres pasos. Desp
 
 | Proyecto | Recurso y acción | Qué se puede comprobar |
 | --- | --- | --- |
-| IFC Viewer Online | Acero azulado sobre líneas de flujo. Arranque, parada y despiece del ventilador | La ficha de #239 en Envalira da la potencia nominal. Para conocer el consumo hace falta otra fuente. El despiece es ilustrativo. |
-| Almacén | Maqueta ámbar. El AGV-03 viaja desde la estantería al muelle D2 | El destino aparece antes de la llegada. Tres misiones con el mismo destino pueden estar en fases distintas. |
-| Ingreen | Depósitos de vidrio y escala turquesa. Avance de 0 a 10 y 11 segundos | Al caducar el dato desaparece el nivel. El modelo evita representar un vaciado. Una lectura tardía se descarta. Ejemplo independiente de cualquier instalación de la empresa. |
-| GISize BIM | Válvula de volante rojo. Retirar un muro, aislar la válvula y restituir el conjunto | La visibilidad de las piezas adyacentes determina si se puede seguir la línea. |
+| IFC Viewer Online | Acero sobre líneas de flujo. Arranque, parada y despiece del ventilador | La ficha de #239 en Envalira da la potencia nominal. Para conocer el consumo hace falta otra fuente. El despiece es ilustrativo. |
+| Almacén | Maqueta de almacén. El AGV-03 viaja desde la estantería al muelle D2 | El destino aparece antes de la llegada. Tres misiones con el mismo destino pueden estar en fases distintas. |
+| Ingreen | Depósitos de vidrio y indicador de nivel. Avance de 0 a 10 y 11 segundos | Al caducar el dato desaparece el nivel. El modelo evita representar un vaciado. Una lectura tardía se descarta. Ejemplo independiente de cualquier instalación de la empresa. |
+| GISize BIM | Conjunto de válvula y tuberías. Retirar un muro, aislar la válvula y restituir el conjunto | La visibilidad de las piezas adyacentes determina si se puede seguir la línea. |
 | GISize Maps | Maqueta de dos orillas. Activar la alarma y recorrer el puente | El cambio de estado conserva las referencias de acceso. El barrio se diseñó para este ejercicio. |
-| GISize Scheduler | Esfera mecánica sobre fondo ciruela. Desplazar dos agujas y comprobar la hora de revisión | Mover el inicio conserva el intervalo previsto. La hora programada por sí sola no acredita ejecución. |
-| ZentCore | Osciloscopio verde. Mostrar un hueco, interpolar y rastrear las muestras | El trazo discontinuo deja ver dónde faltan lecturas. El instrumento es una metáfora visual del historial. |
+| GISize Scheduler | Esfera mecánica de dos agujas. Desplazar dos agujas y comprobar la hora de revisión | Mover el inicio conserva el intervalo previsto. La hora programada por sí sola no acredita ejecución. |
+| ZentCore | Osciloscopio. Mostrar un hueco, interpolar y rastrear las muestras | El trazo discontinuo deja ver dónde faltan lecturas. El instrumento es una metáfora visual del historial. |
 
-El generador `node scripts/study-posters.mjs` usa las mismas cámaras, materiales y posiciones de los controles. Para cada caso crea dos copias de la primera vista a 650 y 1250 px y dos estados secundarios a 900 px. El lote de 28 WebP en public/studies suma 1.376.872 bytes. Se versionan para que el build funcione sin navegador ni GPU.
+El generador `node scripts/study-posters.mjs` usa las mismas cámaras, materiales y posiciones de los controles. Para cada caso crea dos copias de la primera vista a 650 y 1250 px y dos estados secundarios a 900 px. El lote de 28 WebP en public/studies suma 1.204.662 bytes. Se versionan para que el build funcione sin navegador ni GPU.
 
 Para revisar, compilar y servir según el [README](../../README.md), ejecutar `node scripts/studies.mjs` y comprobar los fotogramas de .qa/studies. Revisar también el control con flechas y movimiento reducido. La pérdida del contexto WebGL recupera las vistas estáticas. El motor deja de animar al ocultar la página.

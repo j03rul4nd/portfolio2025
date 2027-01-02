@@ -45,7 +45,7 @@ const {part,caption,labels,readings}=studies(es)[id]
 </script>
 <style>
   .study{position:relative;min-width:0}
-  .model-view{position:relative;overflow:clip;isolation:isolate;width:100%;aspect-ratio:5/4}
+  .model-view{position:relative;overflow:clip;isolation:isolate;background:var(--paper);width:100%;aspect-ratio:5/4}
   .plinth{position:absolute;inset:auto 10% -3%;height:17%;background:radial-gradient(ellipse,#06132255,transparent 65%);filter:blur(8px)}
   canvas,.pose{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .pose{filter:drop-shadow(0 1.15rem 1rem #091d3115)}
@@ -78,7 +78,7 @@ const {part,caption,labels,readings}=studies(es)[id]
   @media(max-width:374px){label{font-size:.8rem}.steps{column-gap:.38rem}}
   @media(prefers-reduced-motion:no-preference){
     label span:before{transition:transform .35s var(--ease)}
-    label:hover span:before{transform:scaleX(.4)}
+    label:has(input:not(:checked)):hover span:before{transform:scaleX(.4)}
     .reading span{animation:legend .36s var(--ease)}
     @keyframes legend{from{transform:translateY(.28rem);opacity:0}}
   }

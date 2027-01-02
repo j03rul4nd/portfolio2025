@@ -59,7 +59,7 @@ const layers=[
       const input=root.querySelector<HTMLInputElement>('input:checked')!
       target=Number(input.value)
       poster.alt=input.dataset.description!
-      if(draw)move(angle+(target-layer)*.17,850)
+      if(draw)move(angle+(target-layer)*.17,480)
       else {
         poster.srcset=target?'':'/art/vela-0-720.webp 720w, /art/vela-0-1320.webp 1320w'
         poster.src='/art/vela-'+target+(target?'-960':'-1320')+'.webp'
@@ -102,23 +102,23 @@ const layers=[
       }
       canvas.onlostpointercapture=()=>{x=undefined;render()}
       controls.querySelectorAll('button').forEach(btn=>{
-        btn.onclick=()=>move(angle+Number(btn.dataset.turn)*Math.PI/4,650)
+        btn.onclick=()=>move(angle+Number(btn.dataset.turn)*Math.PI/4,360)
       })
     }).catch(fallback)
   })
 </script>
 <style>
   .vela{position:relative;min-width:0;align-self:stretch;display:grid;grid-template-rows:1fr auto;align-items:center}
-  .viewport{position:relative;width:min(114%,94svh);aspect-ratio:6/5;justify-self:center;grid-area:1/1}
-  canvas,img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .viewport{position:relative;width:min(105%,86svh);aspect-ratio:6/5;justify-self:center;grid-area:1/1}
+  canvas,img{filter:grayscale(.78) contrast(1.09);position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   canvas,.ready img{opacity:0}
   .ready canvas{opacity:1;cursor:grab;touch-action:pan-y pinch-zoom;pointer-events:auto}
   .ready canvas:active{cursor:grabbing}
-  .orbit:not([hidden]){display:flex;align-items:center;position:absolute;right:5%;top:44%;flex-direction:column;gap:.35rem;color:var(--fg);font-size:.73rem}
-  .orbit button{color:inherit;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--veil)}
-  .orbit button:hover{background:#35648b;color:white}
+  .orbit:not([hidden]){display:flex;align-items:center;position:absolute;right:3%;top:38%;flex-direction:column;gap:.35rem;color:var(--fg);font-size:.8125rem}
+  .orbit button{color:inherit;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:3px;background:var(--veil)}
+  .orbit button:hover{background:var(--fg);color:var(--bg)}
   .orbit button:last-child :global(svg){scale:-1 1}
-  figcaption{position:absolute;right:0;top:7%;font-size:.77rem;letter-spacing:.01em}
+  figcaption{position:absolute;right:0;top:7%;font-size:.8125rem;letter-spacing:.01em}
   figcaption a{padding:.8rem 0}
   figcaption a span{color:var(--muted)}
   .layers{display:flex;gap:clamp(.65rem,2.1vw,2.5rem);justify-self:center}
@@ -130,7 +130,7 @@ const layers=[
   input:focus-visible+label{outline:2px solid currentColor}
   @media(prefers-reduced-motion:no-preference){
     label:before,.orbit button{transition:transform .45s var(--ease),background .25s}
-    label:hover:before{transform:scaleX(.4)}
+    input:not(:checked)+label:hover:before{transform:scaleX(.4)}
   }
   @media(max-width:1000px){
     .layers{gap:.95rem}
@@ -139,10 +139,10 @@ const layers=[
     figcaption{top:1%}
   }
   @media(max-width:740px){
-    .viewport{width:min(103%,510px);margin-block:.75rem}
+    .viewport{width:min(100%,440px);margin-block:1.4rem}
     .orbit:not([hidden]){right:5%;top:24%;gap:0}
     figcaption{position:static;text-align:center;margin-top:-.6rem;margin-bottom:.6rem;z-index:1}
     .layers{justify-content:space-between;width:min(94%,400px);gap:.25rem;flex-wrap:wrap;border-top:1px solid var(--line)}
-    label{font-size:.79rem;gap:.25rem;padding:.8rem 0}
+    label{font-size:.8125rem;gap:.25rem;padding:.8rem 0}
   }
 </style>

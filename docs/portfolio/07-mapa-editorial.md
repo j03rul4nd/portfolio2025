@@ -4,73 +4,73 @@ Generado desde los HTML del 2 de enero de 2027. Cada par tiene canónica propia,
 
 ## CTO y fundador · explorar el Hotel Vela por disciplinas y abrir IFC Viewer Online
 
-**/** · Joel Benítez Donari | Digital Twin & Industrial Software Engineer
+**/** · Digital Twin & BIM Software Engineer | Joel Benítez Donari
 
-H1 · Joel Benítez Donari Digital Twin & Industrial Software Engineer
+H1 · Digital Twin & BIM Software Engineer
 
-I build 3D tools for the people who run factories, buildings and infrastructure. I work in R&D at Ingreen and build IFC Viewer Online independently.
+I created IFC Viewer Online to help engineers inspect BIM models in a browser. At Ingreen I connect industrial IoT data to 3D digital twins.
 
-[/projects/ingreen/](https://joelbenitez.dev/projects/ingreen/) · [/projects/ifc-viewer-online/](https://joelbenitez.dev/projects/ifc-viewer-online/) · [/film/viewer.mp4](https://joelbenitez.dev/film/viewer.mp4) · [IFC Viewer Online/media/film/CREDITS.txt](https://www.ifcvieweronline.eu/media/film/CREDITS.txt) · [IFC Viewer Online/ · Hotel Vela](https://www.ifcvieweronline.eu/?model=/models/hotel-vela/BCN-IVO-ZZ-XX-M3-A-0002.ifc,/models/hotel-vela/BCN-IVO-ZZ-XX-M3-S-0002.ifc,/models/hotel-vela/BCN-IVO-ZZ-XX-M3-M-0002.ifc) · [IFC Viewer Online/](https://www.ifcvieweronline.eu/) · [IFC Viewer Online/ · Tokio](https://www.ifcvieweronline.eu/?scene=/scenes/tokyo-tochomae-station.scene.json) · [IFC Viewer Online/ · Shanghái](https://www.ifcvieweronline.eu/?model=/models/oriental-pearl/SHA-IVO-ORIENTAL-PEARL-A-0001.ifc,/models/swfc/SHA-IVO-SWFC-A-0001.ifc,/models/shanghai-tower/SHA-IVO-SHANGHAI-TOWER-A-0001.ifc&map=terrain,buildings,showcase&look=daylight) · [IFC Viewer Online/ · Envalira](https://www.ifcvieweronline.eu/?scene=/scenes/envalira-tunnel-day.scene.json) · [IFC Viewer Online/blog/ifc-station-live-trains-tokyo/](https://www.ifcvieweronline.eu/blog/ifc-station-live-trains-tokyo/) · [/projects/agv-digital-twin/](https://joelbenitez.dev/projects/agv-digital-twin/) · [/impact/](https://joelbenitez.dev/impact/) · [/blog/inspect-ifc/](https://joelbenitez.dev/blog/inspect-ifc/) · [/blog/mqtt-threejs/](https://joelbenitez.dev/blog/mqtt-threejs/)
+[/projects/ifc-viewer-online/](https://joelbenitez.dev/projects/ifc-viewer-online/) · [/projects/ingreen/](https://joelbenitez.dev/projects/ingreen/) · [/film/viewer.mp4](https://joelbenitez.dev/film/viewer.mp4) · [IFC Viewer Online/media/film/CREDITS.txt](https://www.ifcvieweronline.eu/media/film/CREDITS.txt) · [IFC Viewer Online/ · Hotel Vela](https://www.ifcvieweronline.eu/?model=/models/hotel-vela/BCN-IVO-ZZ-XX-M3-A-0002.ifc,/models/hotel-vela/BCN-IVO-ZZ-XX-M3-S-0002.ifc,/models/hotel-vela/BCN-IVO-ZZ-XX-M3-M-0002.ifc) · [IFC Viewer Online/](https://www.ifcvieweronline.eu/) · [IFC Viewer Online/ · Tokio](https://www.ifcvieweronline.eu/?scene=/scenes/tokyo-tochomae-station.scene.json) · [IFC Viewer Online/ · Shanghái](https://www.ifcvieweronline.eu/?model=/models/oriental-pearl/SHA-IVO-ORIENTAL-PEARL-A-0001.ifc,/models/swfc/SHA-IVO-SWFC-A-0001.ifc,/models/shanghai-tower/SHA-IVO-SHANGHAI-TOWER-A-0001.ifc&map=terrain,buildings,showcase&look=daylight) · [IFC Viewer Online/ · Envalira](https://www.ifcvieweronline.eu/?scene=/scenes/envalira-tunnel-day.scene.json) · [IFC Viewer Online/blog/ifc-station-live-trains-tokyo/](https://www.ifcvieweronline.eu/blog/ifc-station-live-trains-tokyo/) · [/impact/](https://joelbenitez.dev/impact/) · [/about/](https://joelbenitez.dev/about/) · [/projects/agv-digital-twin/](https://joelbenitez.dev/projects/agv-digital-twin/) · [/blog/inspect-ifc/](https://joelbenitez.dev/blog/inspect-ifc/) · [/blog/mqtt-threejs/](https://joelbenitez.dev/blog/mqtt-threejs/)
 
-**/es/** · Joel Benítez Donari | Ingeniero de software industrial y gemelos digitales
+**/es/** · Ingeniero de gemelos digitales y BIM | Joel Benítez Donari
 
-H1 · Joel Benítez Donari Ingeniero de software industrial y gemelos digitales
+H1 · Ingeniero de gemelos digitales y BIM
 
-Desarrollo herramientas 3D para quienes gestionan fábricas, edificios e infraestructuras. Trabajo en I+D en Ingreen y desarrollo IFC Viewer Online por mi cuenta.
+Creé IFC Viewer Online para revisar modelos BIM en el navegador. En Ingreen conecto datos de IoT industrial con gemelos digitales en 3D.
 
-[/es/projects/ingreen/](https://joelbenitez.dev/es/projects/ingreen/) · [/es/projects/ifc-viewer-online/](https://joelbenitez.dev/es/projects/ifc-viewer-online/) · [/film/viewer.mp4](https://joelbenitez.dev/film/viewer.mp4) · [IFC Viewer Online/media/film/CREDITS.txt](https://www.ifcvieweronline.eu/media/film/CREDITS.txt) · [IFC Viewer Online/ · Hotel Vela](https://www.ifcvieweronline.eu/?model=/models/hotel-vela/BCN-IVO-ZZ-XX-M3-A-0002.ifc,/models/hotel-vela/BCN-IVO-ZZ-XX-M3-S-0002.ifc,/models/hotel-vela/BCN-IVO-ZZ-XX-M3-M-0002.ifc) · [IFC Viewer Online/es/](https://www.ifcvieweronline.eu/es/) · [IFC Viewer Online/ · Tokio](https://www.ifcvieweronline.eu/?scene=/scenes/tokyo-tochomae-station.scene.json) · [IFC Viewer Online/ · Shanghái](https://www.ifcvieweronline.eu/?model=/models/oriental-pearl/SHA-IVO-ORIENTAL-PEARL-A-0001.ifc,/models/swfc/SHA-IVO-SWFC-A-0001.ifc,/models/shanghai-tower/SHA-IVO-SHANGHAI-TOWER-A-0001.ifc&map=terrain,buildings,showcase&look=daylight) · [IFC Viewer Online/ · Envalira](https://www.ifcvieweronline.eu/?scene=/scenes/envalira-tunnel-day.scene.json) · [IFC Viewer Online/es/blog/ifc-station-live-trains-tokyo/](https://www.ifcvieweronline.eu/es/blog/ifc-station-live-trains-tokyo/) · [/es/projects/agv-digital-twin/](https://joelbenitez.dev/es/projects/agv-digital-twin/) · [/es/impact/](https://joelbenitez.dev/es/impact/) · [/es/blog/inspect-ifc/](https://joelbenitez.dev/es/blog/inspect-ifc/) · [/es/blog/mqtt-threejs/](https://joelbenitez.dev/es/blog/mqtt-threejs/)
+[/es/projects/ifc-viewer-online/](https://joelbenitez.dev/es/projects/ifc-viewer-online/) · [/es/projects/ingreen/](https://joelbenitez.dev/es/projects/ingreen/) · [/film/viewer.mp4](https://joelbenitez.dev/film/viewer.mp4) · [IFC Viewer Online/media/film/CREDITS.txt](https://www.ifcvieweronline.eu/media/film/CREDITS.txt) · [IFC Viewer Online/ · Hotel Vela](https://www.ifcvieweronline.eu/?model=/models/hotel-vela/BCN-IVO-ZZ-XX-M3-A-0002.ifc,/models/hotel-vela/BCN-IVO-ZZ-XX-M3-S-0002.ifc,/models/hotel-vela/BCN-IVO-ZZ-XX-M3-M-0002.ifc) · [IFC Viewer Online/es/](https://www.ifcvieweronline.eu/es/) · [IFC Viewer Online/ · Tokio](https://www.ifcvieweronline.eu/?scene=/scenes/tokyo-tochomae-station.scene.json) · [IFC Viewer Online/ · Shanghái](https://www.ifcvieweronline.eu/?model=/models/oriental-pearl/SHA-IVO-ORIENTAL-PEARL-A-0001.ifc,/models/swfc/SHA-IVO-SWFC-A-0001.ifc,/models/shanghai-tower/SHA-IVO-SHANGHAI-TOWER-A-0001.ifc&map=terrain,buildings,showcase&look=daylight) · [IFC Viewer Online/ · Envalira](https://www.ifcvieweronline.eu/?scene=/scenes/envalira-tunnel-day.scene.json) · [IFC Viewer Online/es/blog/ifc-station-live-trains-tokyo/](https://www.ifcvieweronline.eu/es/blog/ifc-station-live-trains-tokyo/) · [/es/impact/](https://joelbenitez.dev/es/impact/) · [/es/about/](https://joelbenitez.dev/es/about/) · [/es/projects/agv-digital-twin/](https://joelbenitez.dev/es/projects/agv-digital-twin/) · [/es/blog/inspect-ifc/](https://joelbenitez.dev/es/blog/inspect-ifc/) · [/es/blog/mqtt-threejs/](https://joelbenitez.dev/es/blog/mqtt-threejs/)
 
 ## Selección técnica · trayectoria y colaboración en GISize
 
-**/about/** · From industrial automation to digital twins | Joel Benítez Donari
+**/about/** · From the factory floor to my own BIM viewer | Joel Benítez Donari
 
-H1 · From industrial automation to digital twins
+H1 · From the factory floor to my own BIM viewer
 
-I’m Joel Benítez Donari. I started in automation and robotics, close enough to machines to see what gets lost between a sensor and a screen.
+I led frontend development for GISize BIM at Becolve. Today I work on digital twins at Ingreen and run my own product, IFC Viewer Online.
 
 [/impact/](https://joelbenitez.dev/impact/) · [/projects/ingreen/](https://joelbenitez.dev/projects/ingreen/) · [/CasesStudy/gisizemaps/](https://joelbenitez.dev/CasesStudy/gisizemaps/) · [/CasesStudy/zentcore/](https://joelbenitez.dev/CasesStudy/zentcore/) · [/blog/mqtt-threejs/](https://joelbenitez.dev/blog/mqtt-threejs/)
 
-**/es/about/** · De la automatización industrial a los gemelos digitales | Joel Benítez Donari
+**/es/about/** · De la planta industrial a mi propio visor BIM | Joel Benítez Donari
 
-H1 · De la automatización industrial a los gemelos digitales
+H1 · De la planta industrial a mi propio visor BIM
 
-Soy Joel Benítez Donari. Empecé en automatización y robótica, lo bastante cerca de las máquinas para ver qué se pierde entre un sensor y una pantalla.
+En Becolve lideré el desarrollo del frontend de GISize BIM. Hoy investigo gemelos digitales en Ingreen y estoy al frente de IFC Viewer Online.
 
 [/es/impact/](https://joelbenitez.dev/es/impact/) · [/es/projects/ingreen/](https://joelbenitez.dev/es/projects/ingreen/) · [/es/CasesStudy/gisizemaps/](https://joelbenitez.dev/es/CasesStudy/gisizemaps/) · [/es/CasesStudy/zentcore/](https://joelbenitez.dev/es/CasesStudy/zentcore/) · [/es/blog/mqtt-threejs/](https://joelbenitez.dev/es/blog/mqtt-threejs/)
 
 ## Contratación · escribir un correo profesional
 
-**/contact/** · Talk to Joel Benítez Donari
+**/contact/** · Contact Joel Benítez Donari | Industrial software
 
-H1 · Talk to Joel Benítez Donari
+H1 · What are you building?
 
-Building an industrial product or growing an engineering team? Tell me about the role and what you’d like us to build together.
+If you’re growing an industrial software team, tell me who uses your product, what’s holding you up and where you’d like me to take the lead.
 
 [mailto:joelbenitezdonari@gmail.com](mailto:joelbenitezdonari@gmail.com) · [https://www.linkedin.com/in/joel-benitez-iiot-industry/](https://www.linkedin.com/in/joel-benitez-iiot-industry/) · [https://github.com/j03rul4nd](https://github.com/j03rul4nd)
 
-**/es/contact/** · Contacta con Joel Benítez Donari
+**/es/contact/** · Contacta con Joel Benítez Donari | Software industrial
 
-H1 · Contacta con Joel Benítez Donari
+H1 · ¿Qué estáis construyendo?
 
-¿Estás creando un producto industrial o ampliando tu equipo de ingeniería? Cuéntame qué perfil buscáis y qué te gustaría que construyéramos juntos.
+Si buscáis reforzar vuestro equipo de software industrial, contadme quién usa el producto, qué os frena y de qué queréis que me encargue.
 
 [mailto:joelbenitezdonari@gmail.com](mailto:joelbenitezdonari@gmail.com) · [https://www.linkedin.com/in/joel-benitez-iiot-industry/](https://www.linkedin.com/in/joel-benitez-iiot-industry/) · [https://github.com/j03rul4nd](https://github.com/j03rul4nd)
 
 ## Responsable de producto · comparar la incidencia con la prueba de regresión
 
-**/impact/** · When a valid pipe triggers a warning | Joel Benítez Donari
+**/impact/** · Which IFC warning should stay? | Joel Benítez Donari
 
-H1 · When a valid pipe triggers a warning
+H1 · Which IFC warning should stay?
 
-A user reported an IFC 4.3 warning I thought I had fixed. The key to reproducing it was a road elsewhere in the model.
+A user reported a false warning in IFC Viewer Online. I reproduced it in an IFC 4.3 model and wrote a test to keep the warning that mattered.
 
 [https://github.com/j03rul4nd/ifc-viewer-online/issues/1087](https://github.com/j03rul4nd/ifc-viewer-online/issues/1087) · [https://github.com/j03rul4nd/ifc-viewer-online/pull/1088/files](https://github.com/j03rul4nd/ifc-viewer-online/pull/1088/files) · [/projects/ifc-viewer-online/](https://joelbenitez.dev/projects/ifc-viewer-online/)
 
-**/es/impact/** · Cuando una tubería válida genera un aviso | Joel Benítez Donari
+**/es/impact/** · ¿Qué aviso del validador IFC debía conservar? | Joel Benítez Donari
 
-H1 · Cuando una tubería válida genera un aviso
+H1 · ¿Qué aviso del validador IFC debía conservar?
 
-Un usuario volvió a recibir un aviso de IFC 4.3 que creía haber corregido. La clave para reproducirla era una carretera en otra parte del modelo.
+Un usuario detectó un falso positivo en IFC Viewer Online. Lo reproduje en un modelo IFC 4.3 y escribí una prueba para conservar el aviso útil.
 
 [https://github.com/j03rul4nd/ifc-viewer-online/issues/1087](https://github.com/j03rul4nd/ifc-viewer-online/issues/1087) · [https://github.com/j03rul4nd/ifc-viewer-online/pull/1088/files](https://github.com/j03rul4nd/ifc-viewer-online/pull/1088/files) · [/es/projects/ifc-viewer-online/](https://joelbenitez.dev/es/projects/ifc-viewer-online/)
 
@@ -80,7 +80,7 @@ Un usuario volvió a recibir un aviso de IFC 4.3 que creía haber corregido. La 
 
 H1 · Digital twins, BIM & industrial IoT
 
-I build software for people who operate plants, inspect BIM models and plan deliveries. Here’s where I worked and what I built.
+Inspect a fan in IFC Viewer Online, trace an alarm on a GIS map or follow a warehouse vehicle. Each case explains a decision I made and how to test it.
 
 [/projects/ifc-viewer-online/](https://joelbenitez.dev/projects/ifc-viewer-online/) · [/projects/agv-digital-twin/](https://joelbenitez.dev/projects/agv-digital-twin/) · [/projects/ingreen/](https://joelbenitez.dev/projects/ingreen/) · [/CasesStudy/gisizebim/](https://joelbenitez.dev/CasesStudy/gisizebim/) · [/CasesStudy/gisizemaps/](https://joelbenitez.dev/CasesStudy/gisizemaps/) · [/CasesStudy/gisizescheduler/](https://joelbenitez.dev/CasesStudy/gisizescheduler/) · [/CasesStudy/zentcore/](https://joelbenitez.dev/CasesStudy/zentcore/) · [/blog/terrain3dmap/](https://joelbenitez.dev/blog/terrain3dmap/) · [/blog/pbr-editor/](https://joelbenitez.dev/blog/pbr-editor/) · [/blog/qrlinker/](https://joelbenitez.dev/blog/qrlinker/)
 
@@ -88,7 +88,7 @@ I build software for people who operate plants, inspect BIM models and plan deli
 
 H1 · Gemelos digitales, BIM e IoT industrial
 
-Desarrollo software para operar plantas, revisar modelos BIM y planificar expediciones. Estos son los proyectos y mi papel en cada uno.
+Inspecciona un ventilador en IFC Viewer Online, localiza una alarma en un mapa GIS o sigue un vehículo en un almacén. En cada caso explico qué decidí y por qué.
 
 [/es/projects/ifc-viewer-online/](https://joelbenitez.dev/es/projects/ifc-viewer-online/) · [/es/projects/agv-digital-twin/](https://joelbenitez.dev/es/projects/agv-digital-twin/) · [/es/projects/ingreen/](https://joelbenitez.dev/es/projects/ingreen/) · [/es/CasesStudy/gisizebim/](https://joelbenitez.dev/es/CasesStudy/gisizebim/) · [/es/CasesStudy/gisizemaps/](https://joelbenitez.dev/es/CasesStudy/gisizemaps/) · [/es/CasesStudy/gisizescheduler/](https://joelbenitez.dev/es/CasesStudy/gisizescheduler/) · [/es/CasesStudy/zentcore/](https://joelbenitez.dev/es/CasesStudy/zentcore/) · [/es/blog/terrain3dmap/](https://joelbenitez.dev/es/blog/terrain3dmap/) · [/es/blog/pbr-editor/](https://joelbenitez.dev/es/blog/pbr-editor/) · [/es/blog/qrlinker/](https://joelbenitez.dev/es/blog/qrlinker/)
 
@@ -116,7 +116,7 @@ En el modelo de Envalira, la ficha del ventilador conserva el mismo valor al cor
 
 H1 · Three vehicles bound for dock D2
 
-Six automated guided vehicles share a warehouse. A dispatch planner can follow a mission from a rack to a dock and see where several routes converge.
+Six automated guided vehicles share a simulated warehouse. Three are heading to the same dock. Are they queuing or still on their way?
 
 [IFC Viewer Online/msp-global/ · AGV](https://www.ifcvieweronline.eu/msp-global/?open=agv) · [/projects/ingreen/](https://joelbenitez.dev/projects/ingreen/)
 
@@ -124,7 +124,7 @@ Six automated guided vehicles share a warehouse. A dispatch planner can follow a
 
 H1 · Tres vehículos hacia el muelle D2
 
-Seis vehículos de guiado automático comparten almacén. Tres van al mismo muelle. ¿Hay cola o todavía están de camino?
+Seis vehículos de guiado automático comparten un almacén simulado. Tres van al mismo muelle. ¿Hay cola o todavía están de camino?
 
 [IFC Viewer Online/msp-global/ · AGV](https://www.ifcvieweronline.eu/msp-global/?open=agv) · [/es/projects/ingreen/](https://joelbenitez.dev/es/projects/ingreen/)
 
@@ -166,9 +166,9 @@ Al aislar una válvula en un modelo BIM, desaparecen las tuberías que querías 
 
 ## Integración GIS · conservar la referencia de acceso al recibir una alarma
 
-**/CasesStudy/gisizemaps/** · GISize Maps | A pump alarm on the far bank | Joel Benítez
+**/CasesStudy/gisizemaps/** · GISize Maps | A pump alarm across the river | Joel Benítez
 
-H1 · A pump alarm on the far bankthe river
+H1 · A pump alarm across the river
 
 In this example, the alarm list tells a dispatcher that pump P-07 needs attention. The map shows the crew where to cross the river to reach it.
 
@@ -188,7 +188,7 @@ En este ejemplo, la alarma identifica la bomba P-07. Al técnico que sale a revi
 
 H1 · One hour later
 
-A holiday moves the inspection from three to four. Rewriting the procedure for a one-hour change would make it easy to miss a step.
+Friday is a holiday. The inspection moves from three to four. What happens to the review already scheduled for four?
 
 [/art/schedule.webp](https://joelbenitez.dev/art/schedule.webp) · [https://www.gisize.com/scheduler-sequencer-module/](https://www.gisize.com/scheduler-sequencer-module/) · [/CasesStudy/gisizemaps/](https://joelbenitez.dev/CasesStudy/gisizemaps/)
 

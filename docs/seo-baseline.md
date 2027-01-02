@@ -23,9 +23,9 @@ Chromium headless en Windows, sesión independiente por URL, altura 900 px, DPR 
 
 El servidor, la compresión y la latencia difieren. Estos resultados describen la carga observada y no predicen el LCP de producción. En disco, public/ pasa de 7.972.115 bytes a 6.445.892 bytes, incluidos 3.686.511 bytes de vídeo bajo demanda. Se eliminaron imágenes de plantilla y material de facturación, el iframe Spline, dos fuentes redundantes, la carga global de MapLibre, Chart.js y React y el componente de facturas. Se sirven variantes WebP locales, tamaño reservado, prioridad alta para la imagen del Hotel Vela en portada, carga diferida en contenido posterior y controles HTML sin exigir un motor 3D. Las escenas completas se abren fuera del portfolio por decisión del lector.
 
-## Revisión de los proyectos
+## Revisión de los proyectos · d34909a
 
-La última versión añade [siete escenas originales](portfolio/09-archivo.md) y sus alternativas estáticas. El directorio public ocupa 7.822.763 bytes, incluidos ambos vídeos y 1.376.872 bytes de vistas WebP. Es el tamaño de todos los archivos estáticos en disco. El visitante recibe los recursos correspondientes a su recorrido.
+Esta versión intermedia añade [siete escenas originales](portfolio/09-archivo.md) y sus alternativas estáticas. El directorio public ocupa 7.822.763 bytes, incluidos ambos vídeos y 1.376.872 bytes de vistas WebP. Es el tamaño de todos los archivos estáticos en disco. El visitante recibe los recursos correspondientes a su recorrido.
 
 Repetí la medición local en contextos nuevos de Chromium, hasta tres visitas en paralelo, con el mismo intervalo de cinco segundos, altura 900 px y DPR 1. La portada inglesa registró 515.055 bytes en móvil y 740.275 en escritorio. Los números de la tabla son bytes transferidos en las páginas españolas antes de tocar los controles. La caché, la altura de pantalla y la proximidad de las imágenes con carga diferida pueden alterar el resultado.
 
@@ -42,6 +42,12 @@ Repetí la medición local en contextos nuevos de Chromium, hasta tres visitas e
 El CLS observado en esas siete páginas fue 0 en móvil y entre 0 y 0,0027 en escritorio tras precargar las tres fuentes usadas en la primera pantalla. En la pasada anterior Ingreen había registrado 0,089 en escritorio. Es una muestra local por combinación.
 
 Vite avisa del tamaño del módulo 3D compartido, 521 kB minificado y 136 kB con gzip. Ninguna de las catorce visitas a los casos solicitó ese módulo ni los MP4 durante la carga inicial. La primera interacción con movimiento habilitado importa Three.js. Con movimiento reducido se pueden elegir las tres posiciones como imágenes. `node scripts/studies.mjs` comprobó las 21 posiciones en Chromium con WebGL por software, la secuencia de reproducción y la alternativa sin JavaScript. En WebKit y Chromium se probaron además los tres controles táctiles de cada ficha en ambos idiomas.
+
+## Revisión de identidad y posicionamiento
+
+El título principal y el título de búsqueda comienzan con la especialidad. [Criterios y contraste](portfolio/10-referencias.md) y [consultas objetivo](seo-90-days.md). Los datos anteriores corresponden a revisiones previas. En esta versión el módulo diferido de Three.js pesa 525 kB minificado y 136 kB con gzip. Se ha retirado el fondo de olas, añadido las dos fotos proporcionadas y sustituido los renders de los casos.
+
+Medición final en local siguiendo el procedimiento anterior. En la portada inglesa se observaron 414.332 bytes a 375 px y 698.230 a 1440 px. En los siete proyectos en español, entre 172.025 y 286.094 bytes iniciales a 375 px. El directorio public suma 7.923.303 bytes. La prueba de espaciado detectó un desbordamiento en la cabecera española al ampliar el texto al 200 %. Se corrigió el flujo de navegación y se repitió la prueba en los dos motores sin incidencias. Se verificó el enfoque del primer enlace al abrir el menú, el retorno con Escape y el contraste en diez páginas oscuras.
 
 ## Comprobaciones
 

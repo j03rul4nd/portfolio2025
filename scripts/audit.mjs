@@ -134,7 +134,13 @@ function checkPage(route, $) {
     if (el.length !== 1 || !value) report(route, `expected one non-empty ${selector}`)
     return value
   }
-  required('h1')
+  const headline = required('h1')
+  if (route === '/' || route === '/es/') {
+    const role = route === '/' ? /digital twin.*BIM.*engineer/i : /ingeniero.*gemelos digitales.*BIM/i
+    if (!role.test(headline) || !$('title').text().startsWith(headline)) {
+      report(route, 'lead with the engineering role in the H1 and title')
+    }
+  }
   required('main')
   required('head meta[name="viewport"]', 'content')
   checkLinks(route, $)

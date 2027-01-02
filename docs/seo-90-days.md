@@ -2,6 +2,19 @@
 
 El día 0 empieza cuando se publique la revisión en `joelbenitez.dev`. La revisión local cubre el HTML y los recursos de la rama. Las métricas de búsqueda, visitas y contactos quedan pendientes de medición. El objetivo es descubrir qué preguntas llevan a un responsable técnico hasta un caso, una demostración o una conversación con Joel.
 
+## Consultas de descubrimiento
+
+La intención de contratación encabeza la portada. El H1 y el inicio de title coinciden en cada idioma. El nombre figura en cabecera, al final del título y en la entidad Person. Google dispone de varias señales para componer los [enlaces de título](https://developers.google.com/search/docs/appearance/title-link?hl=es). Es una hipótesis de captación, sin datos de volumen ni previsión de posición.
+
+| Necesidad | Hipótesis de búsqueda | Destino |
+| --- | --- | --- |
+| Incorporar a un ingeniero | Ingeniero de gemelos digitales y BIM · Digital Twin & BIM Software Engineer | Portada y perfil |
+| Evaluar proyectos | IoT industrial, BIM y GIS · industrial digital twin projects | Proyectos, Ingreen y GISize |
+| Resolver una revisión | Propiedades IFC, GlobalId, revisión de archivo en CDE | Guía de inspección IFC |
+| Evaluar responsabilidad de producto | Desarrollo de visor BIM, validación IFC | IFC Viewer Online e incidencia 1087 |
+
+El [contexto de CDE en la guía BIM de Extremadura](https://www.juntaex.es/documents/77055/621269/Publicacion-Guia_BIM.pdf/db44dd08-6d36-339c-6d81-d04297ab1df9?t=1649061028489) sirve para distinguir la gestión de información del acto puntual de inspeccionar un archivo. Evitar atribuir a Joel la implantación de un CDE. Medir aparte las consultas informativas amplias, como «innovación», y las de contratación.
+
 ## Preparar el histórico
 
 1. Abrir [Search Console](https://search.google.com/search-console/) con una cuenta autorizada. Si la propiedad ya existe, solicitar acceso al propietario y conservar la configuración actual.

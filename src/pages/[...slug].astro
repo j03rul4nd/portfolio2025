@@ -36,7 +36,7 @@ const label=guide?t('Guide','Guía'):note?t('Field note','Nota técnica'):path==
       <p class="intro">{page.intro}</p>
       {(guide||note)&&<div class="byline"><a href={url('/about/')}>{name}</a> · <time datetime={published}>{t('1 January 2027','1 de enero de 2027')}</time></div>}
     </div>
-    {path==='/about/'&&<img class="portrait" src="/art/portrait.webp" alt={name} width="560" height="560"/>}
+    {path==='/about/'&&<img class="portrait" src="/art/portrait.webp" alt={name} width="800" height="1200" srcset="/art/portrait-sm.webp 360w, /art/portrait.webp 800w" sizes="(max-width:860px) 44vw, 33vw"/>}
     </div>
     {index&&<>
       {rows.map((p,i)=>p.project?<a href={url(p.path)} class="row project-row">

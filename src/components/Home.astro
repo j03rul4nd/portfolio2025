@@ -18,12 +18,13 @@ const [ifc,fleet,ingreen]=work(es)
 <section class="hero night">
   <div class="wrap spread">
     <div class="pitch">
-      <h1>Joel Benítez <em>Donari</em> <span>{page.title}</span></h1>
-      <p>{t('I work in R&D at','Trabajo en I+D en')} <a href={url(ingreen.path)}>Ingreen</a>{t(' and I’m the creator of ',' y soy el creador de ')}<a href={url(ifc.path)}>IFC Viewer Online</a>.</p>
-      <Film es={es}/>
+      <p class="role">{t('Product engineering','Ingeniería de producto')} <span>/</span> {t('Industrial IoT','IoT industrial')}</p>
+      <h1>{page.title}</h1>
+      <p>{t('I built ','Creé ')}<a href={url(ifc.path)}>IFC Viewer Online</a>{t(' to inspect BIM models in a browser. At ',' para revisar modelos BIM en el navegador. En ')}<a href={url(ingreen.path)}>Ingreen</a>{t(' I connect live sensor data to digital twins.',' conecto sensores de planta con gemelos digitales.')}</p>
+      <div class="start"><a class="primary" href={url('/projects/')}>{t('View projects','Ver proyectos')} <Arrow/></a><Film es={es}/></div>
     </div>
     <Vela es={es}/>
-    <a class="scroll" href="#work"><Icon name="down" size={18}/>{t('Selected work','Proyectos seleccionados')}</a>
+    <a class="scroll" href="#work"><Icon name="down" size={18}/>{t('Explore the viewer','Explorar el visor')}</a>
   </div>
 </section>
 <section class="chapter" id="work">
@@ -43,11 +44,21 @@ const [ifc,fleet,ingreen]=work(es)
   </div>
   <Scene es={es} cover/>
 </section>
+<section class="block split identity">
+  <img src="/art/portrait.webp" srcset="/art/portrait-sm.webp 360w, /art/portrait.webp 800w" sizes="(max-width:860px) 57vw, 32vw" width="800" height="1200" loading="lazy" alt="Joel Benítez Donari"/>
+  <div>
+    <p class="eyebrow">Joel Benítez Donari</p>
+    <h2>{t('From commissioning machines to running a product','De la puesta en marcha en planta a dirigir un producto')}</h2>
+    <p>{t('In 2021 I was writing automation code and commissioning equipment in Reus. At Becolve I led frontend development for GISize BIM. Today, when an engineer reports a problem with my viewer, I decide what to change and how to prove the fix works.', 'En 2021 programaba automatismos y participaba en puestas en marcha en Reus. En Becolve lideré el desarrollo del frontend de GISize BIM. Hoy, cuando un ingeniero me señala un fallo en mi visor, decido qué cambiar y cómo comprobar que lo he resuelto.')}</p>
+    <p>{t('A pipe and a kerb triggered the same warning. Only one of them needed fixing.','Una tubería y un bordillo generaban el mismo aviso. Solo uno de los dos estaba mal asignado.')}</p>
+    <div class="actions"><a href={url('/impact/')} class="textlink">{t('See the decision','Ver la decisión')} <Arrow/></a><a href={url('/about/')} class="quiet">{t('My background','Mi trayectoria')} <Arrow/></a></div>
+  </div>
+</section>
 <section class="block split research">
   <div>
     <p class="eyebrow">{t('Industrial IoT / R&D','IoT industrial / I+D')}</p>
     <h2>Ingreen <em>Innovación</em></h2>
-    <p>{t('At Ingreen I connect industrial signals to 3D models. One of the hardest things to show on screen is silence. If a level sensor stops transmitting, the last reading can still look entirely plausible.', 'En Ingreen conecto señales industriales con modelos 3D. Una de las cosas más difíciles de representar es el silencio. Si un sensor deja de transmitir, la última lectura puede seguir pareciendo válida.')}</p>
+    <p>{t('At Ingreen I connect industrial signals to 3D models. If a level sensor stops transmitting, the last reading can still look entirely plausible.', 'En Ingreen conecto señales industriales con modelos 3D. Si un sensor deja de transmitir, la última lectura puede seguir pareciendo válida.')}</p>
     <a class="textlink" href={url(ingreen.path)}>{t('When a sensor goes quiet','Qué hago si se pierde la señal')} <Arrow/></a>
   </div>
   <a href={url(ingreen.path)}><Plate id="ingreen" es={es} thumb/><span class="caption">{t('Independent simulation · Tank 02','Simulación propia · Depósito 02')}</span></a>
@@ -67,47 +78,49 @@ const [ifc,fleet,ingreen]=work(es)
   {pages(es).filter(p=>p.guide).map(p=><a class="row" href={url(p.path)}><span class="micro">{p.guide==='inspect-ifc'?'BIM / IFC':'IoT / Three.js'}</span><h3>{p.title}</h3><Arrow/></a>)}
 </section>
 <style>
-  .hero{position:relative;isolation:isolate;overflow:clip;display:grid;align-items:center;margin-inline:calc((100% - 100vw)/2);background:radial-gradient(ellipse 52% 62% at 75% 51%,#24598388,transparent 90%),linear-gradient(112deg,var(--veil) 18%,var(--sky) 70%,var(--veil))}
-  .hero:before{content:'';position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(90deg,transparent 23%,#3679ac 55%,#255170);mask: url('/art/sea.webp') 50% 50% / 100% 100% luminance;z-index:-1}
-  .hero:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 63%,var(--veil) 98%);z-index:-1}
-  .spread{position:relative;display:grid;grid-template-columns:minmax(0,45%) minmax(0,55%);align-items:center;padding-top:var(--header);min-height:min(100svh,1120px)}
+  .hero{position:relative;isolation:isolate;overflow:clip;margin-inline:calc((100% - 100vw)/2);background:var(--bg);border-bottom:1px solid var(--line)}
+  .spread{position:relative;display:grid;grid-template-columns:minmax(0,48%) minmax(0,52%);align-items:center;min-height:calc(min(93svh,940px) - var(--header))}
   .spread:before{content:'';position:absolute;bottom:3.64rem;left:0;right:0;height:1px;background:var(--line)}
-  .pitch{padding-block:3rem 6rem;position:relative;z-index:1}
-  h1{font-size:clamp(4.5rem,min(10vw,16svh),10.75rem);letter-spacing:-.043em;line-height:.89;text-wrap:initial}
-  h1 em{display:block;color:var(--tint)}
-  h1 span,.pitch p{display:block;font:435 clamp(1.05rem,1.48vw,1.44rem)/1.44 Inter,sans-serif;letter-spacing:-.025em;max-width:34ch;text-wrap:pretty}
-  h1 span{margin-top:clamp(1.6rem,2.4vw,2.6rem)}
-  .pitch p{margin-top:.45rem;color:var(--muted);font-size:clamp(1rem,1.2vw,1.22rem);max-width:34ch}
-  .pitch p a{text-decoration:underline;text-underline-offset:.2em;text-decoration-color:var(--line)}
+  .pitch{padding-block:4.7rem 7rem;position:relative;z-index:1}
+  h1{font-size:clamp(3.2rem,5.55vw,5.9rem);line-height:1.015;letter-spacing:-.052em;font-weight:595;text-wrap:balance}
+  .pitch .role{font:500 clamp(.94rem,1.3vw,1.2rem)/1.4 var(--display);margin-bottom:1.5rem;color:var(--fg)}
+  .role span{color:var(--accent);padding-inline:.4em}
+  h1+p{margin-top:1.55rem;max-width:44ch;line-height:1.58}
+  .pitch p a{text-decoration:underline;text-underline-offset:.2em;text-decoration-color:var(--muted);color:var(--fg)}
+  .pitch p a:hover{color:var(--accent)}
+  .start,.primary{display:flex;align-items:center;gap:1.4rem}
+  .start{flex-wrap:wrap;margin-top:2rem;row-gap:.7rem}
+  .primary{padding:.96rem 1.3rem;background:var(--fg);color:var(--bg);font-size:.96rem;font-weight:550;border-radius:3px}
+  .primary:is(:hover,:focus-visible){background:var(--accent);color:var(--bg)}
+  .identity{grid-template-columns:.75fr 1.25fr;gap:10%}
+  .identity img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top}
+  .identity p+p{margin-top:1rem}
   .scroll{position:absolute;bottom:0;display:flex;align-items:center;gap:.8rem;height:3.64rem;font-size:.88rem}
   .chapter{padding-block:clamp(3rem,7vw,7.5rem)}
   .chapter .eyebrow{margin:0}
   .feature{grid-template-columns:1fr 1fr;gap:6%;margin-bottom:3rem}
-  .feature h2{font-size:clamp(4.75rem,8vw,9rem);line-height:.96}
+  .feature h2{font-size:clamp(3.8rem,6.6vw,7.6rem);line-height:.96}
   .actions{margin-top:.9rem}
   .split h2{margin-bottom:1.55rem}
   .split{align-items:center}
   .fleet{grid-template-columns:1.3fr 1fr}
   .caption{display:block;margin-top:.7rem;font-size:.82rem;color:var(--muted)}
   @media(max-width:1000px){
-    .pitch{max-width:89%}.spread{min-height:min(750px,95svh)}
+    .pitch{max-width:100%}.spread{min-height:calc(min(750px,95svh) - var(--header))}
     .spread:before{bottom:5.25rem}
     .scroll{height:5.25rem}
   }
-  @media(max-width:860px){.fleet,.feature{grid-template-columns:1fr}.feature{gap:1.6rem}.feature h2{font-size:clamp(3rem,10vw,5rem)}.fleet>div{order:-1}}
+  @media(max-width:860px){.identity img{width:56%}.identity,.fleet,.feature{grid-template-columns:1fr}.feature{gap:1.6rem}.feature h2{font-size:clamp(3rem,10vw,5rem)}.fleet>div{order:-1}}
   @media(max-width:740px){
-    .spread{grid-template-columns:100%;padding-top:calc(var(--header) + 1.4rem);min-height:min(100svh,850px)}
+    .spread{grid-template-columns:100%;min-height:calc(min(100svh,850px) - var(--header))}
     .pitch{padding:0;max-width:none}
-    h1{font-size:clamp(3.1rem,15.2vw,6.6rem);line-height:.96}
-    h1 em{display:inline}
-    .spread{grid-template-rows:auto 1fr;padding-top:calc(var(--header) + clamp(1.4rem,5svh,3.8rem))}
-    h1 span,.pitch p{font-size:1rem;line-height:1.42;max-width:36ch}
-    h1 span{margin-top:1.1rem}
-    .pitch p{margin-top:.28rem;font-size:.94rem}
+    h1{font-size:clamp(2.35rem,10vw,4.35rem);max-width:16ch}
+    .pitch .role{margin-bottom:.82rem}
+    .spread{grid-template-rows:auto 1fr;padding-top:1.8rem}
+    h1+p{font-size:1rem;line-height:1.5;margin-top:1.1rem}
+    .start{margin-top:1.25rem;gap:1rem}
+    .primary{gap:.65rem;font-size:.89rem;padding:.85rem 1rem}
     .scroll,.spread:before{display:none}
-    .hero{background:radial-gradient(ellipse 75% 37% at 55% 65%,#21547d88,transparent),var(--veil)}
-    .hero:before{height:37%;background:#428ed0}
-    .hero:after{background:linear-gradient(transparent 76%,var(--veil) 90%)}
     .feature{margin-bottom:1.5rem}
     .chapter .section-top{gap:.1rem}
   }

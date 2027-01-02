@@ -14,16 +14,16 @@ export interface Page {
 export function pages(es:boolean): Page[] {
   const t = translator(es)
   return [
-    {path:'/', title:t('Digital Twin & Industrial Software Engineer','Ingeniero de software industrial y gemelos digitales'),
-      intro:t('I build 3D tools for the people who run factories, buildings and infrastructure. I work in R&D at Ingreen and build IFC Viewer Online independently.', 'Desarrollo herramientas 3D para quienes gestionan fábricas, edificios e infraestructuras. Trabajo en I+D en Ingreen y desarrollo IFC Viewer Online por mi cuenta.')},
+    {path:'/', title:t('Digital Twin & BIM Software Engineer','Ingeniero de gemelos digitales y BIM'),
+      intro:t('I created IFC Viewer Online to help engineers inspect BIM models in a browser. At Ingreen I connect industrial IoT data to 3D digital twins.', 'Creé IFC Viewer Online para revisar modelos BIM en el navegador. En Ingreen conecto datos de IoT industrial con gemelos digitales en 3D.')},
     {path:'/projects/',title:t('Digital twins, BIM & industrial IoT','Gemelos digitales, BIM e IoT industrial'),
-      intro:t('I build software for people who operate plants, inspect BIM models and plan deliveries. Here’s where I worked and what I built.', 'Desarrollo software para operar plantas, revisar modelos BIM y planificar expediciones. Estos son los proyectos y mi papel en cada uno.')},
-    {path:'/about/',title:t('From industrial automation to digital twins','De la automatización industrial a los gemelos digitales'),
-      intro:t('I’m Joel Benítez Donari. I started in automation and robotics, close enough to machines to see what gets lost between a sensor and a screen.', 'Soy Joel Benítez Donari. Empecé en automatización y robótica, lo bastante cerca de las máquinas para ver qué se pierde entre un sensor y una pantalla.')},
-    {path:'/impact/',title:t('When a valid pipe triggers a warning','Cuando una tubería válida genera un aviso'),
-      intro:t('A user reported an IFC 4.3 warning I thought I had fixed. The key to reproducing it was a road elsewhere in the model.', 'Un usuario volvió a recibir un aviso de IFC 4.3 que creía haber corregido. La clave para reproducirla era una carretera en otra parte del modelo.')},
-    {path:'/contact/',title:t('Talk to Joel Benítez Donari','Contacta con Joel Benítez Donari'),
-      intro:t('Building an industrial product or growing an engineering team? Tell me about the role and what you’d like us to build together.', '¿Estás creando un producto industrial o ampliando tu equipo de ingeniería? Cuéntame qué perfil buscáis y qué te gustaría que construyéramos juntos.')},
+      intro:t('Inspect a fan in IFC Viewer Online, trace an alarm on a GIS map or follow a warehouse vehicle. Each case explains a decision I made and how to test it.', 'Inspecciona un ventilador en IFC Viewer Online, localiza una alarma en un mapa GIS o sigue un vehículo en un almacén. En cada caso explico qué decidí y por qué.')},
+    {path:'/about/',title:t('From the factory floor to my own BIM viewer','De la planta industrial a mi propio visor BIM'),
+      intro:t('I led frontend development for GISize BIM at Becolve. Today I work on digital twins at Ingreen and run my own product, IFC Viewer Online.', 'En Becolve lideré el desarrollo del frontend de GISize BIM. Hoy investigo gemelos digitales en Ingreen y estoy al frente de IFC Viewer Online.')},
+    {path:'/impact/',title:t('Which IFC warning should stay?', '¿Qué aviso del validador IFC debía conservar?'),
+      intro:t('A user reported a false warning in IFC Viewer Online. I reproduced it in an IFC 4.3 model and wrote a test to keep the warning that mattered.', 'Un usuario detectó un falso positivo en IFC Viewer Online. Lo reproduje en un modelo IFC 4.3 y escribí una prueba para conservar el aviso útil.')},
+    {path:'/contact/',title:t('What are you building?', '¿Qué estáis construyendo?'),
+      intro:t('If you’re growing an industrial software team, tell me who uses your product, what’s holding you up and where you’d like me to take the lead.', 'Si buscáis reforzar vuestro equipo de software industrial, contadme quién usa el producto, qué os frena y de qué queréis que me encargue.')},
     {path:'/blog/',title:t('Engineering notes','Notas de ingeniería'),
       intro:t('Small models, runnable examples and product decisions from my work with IFC, Three.js and industrial data.', 'Modelos pequeños, ejemplos ejecutables y decisiones de producto de mi trabajo con IFC, Three.js y datos industriales.')},
     {path:'/blog/inspect-ifc/',guide:'inspect-ifc',title:t('How to inspect IFC properties in a browser','Cómo consultar propiedades IFC en el navegador'),
@@ -35,8 +35,8 @@ export function pages(es:boolean): Page[] {
   ]
 }
 export function pageTitle({path,title,project}:Page,es:boolean) {
-  if(path==='/') return name+' | '+title
-  if(path==='/contact/') return title
+  if(path==='/') return title+' | '+name
+  if(path==='/contact/') return (es?'Contacta con ':'Contact ')+name+(es?' | Software industrial':' | Industrial software')
   if(project?.id==='ifc') return 'IFC Viewer Online | '+title+' | Joel Benítez'
   if(project?.id==='ingreen') return 'Ingreen | '+(es?'Gemelos digitales e IoT industrial':'Digital twins and industrial IoT')+' | Joel Benítez'
   if(project && ['bim','maps','schedule','zent','agv'].includes(project.id)) return project.title+' | '+title+' | Joel Benítez'

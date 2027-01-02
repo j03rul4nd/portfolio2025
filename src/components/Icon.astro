@@ -27,17 +27,11 @@ const shapes:Record<Glyph,string[]> = {
   .theme g,[aria-pressed=true] .theme>path{display:none}
   [aria-pressed=true] .theme g{display:block}
   @media(prefers-reduced-motion:no-preference){
-    .glyph,.glyph path{transition:transform .35s var(--ease),stroke-dashoffset .45s var(--ease)}
-    :is(button,a):active .glyph{scale:.9}
-    :is(button,a):hover .dismiss{transform:rotate(90deg)}
-    button:hover .orbit{transform:rotate(-25deg)}
-    button:hover .theme{transform:rotate(24deg)}
-    :is(a,button):hover .expand{transform:scale(1.16)}
+    .glyph,.glyph path{transition:transform .18s var(--ease),stroke-dashoffset .45s var(--ease)}
+    :is(button,a):active .glyph{opacity:.72}
+    button:is(:hover,:focus-visible) .orbit{transform:translateX(-2px)}
     a:hover .down{transform:translateY(5px)}
     label:hover .slabs path:first-child{transform:translateY(2px)}
     label:hover .slabs path:last-child{transform:translateY(-2px)}
-    :is(.pipe,.facade) path:last-child{stroke-dasharray:36}
-    label:hover :is(.pipe,.facade) path:last-child,input:checked+label :is(.pipe,.facade) path:last-child{animation:trace .65s var(--ease)}
-    @keyframes trace{from{stroke-dashoffset:36}}
   }
 </style>

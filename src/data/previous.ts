@@ -37,15 +37,15 @@ export function previous(es: boolean): Case[] {
       path: '/CasesStudy/gisizemaps/',
       company: 'Becolve Digital · 2024',
       title: 'GISize Maps',
-      h1: t('A pump alarm on the far bank', 'Una alarma al otro lado del río'),
+      h1: t('A pump alarm across the river', 'Una alarma al otro lado del río'),
       intro: t(
         'In this example, the alarm list tells a dispatcher that pump P-07 needs attention. The map shows the crew where to cross the river to reach it.',
         'En este ejemplo, la alarma identifica la bomba P-07. Al técnico que sale a revisarla, el plano le indica por dónde cruzar el río.'
       ),
       role: t('Lead frontend developer', 'Responsable de frontend'),
       contribution: t(
-        'I led frontend development as we extended GISize Maps from AVEVA’s Operations Management Interface (OMI) to the web. I also wrote the guides for integrators and operators. They could look up a parameter or troubleshoot a configuration from inside the application.',
-        'Me encargué del frontend cuando ampliamos GISize Maps para que funcionara tanto en la interfaz de operaciones de AVEVA (OMI) como en la web. También escribí las guías para integradores y operadores. Podían consultar un parámetro o resolver dudas de configuración desde la propia aplicación.'
+        'I led frontend development as we extended GISize Maps from AVEVA’s Operations Management Interface (OMI) to the web. I wrote guides that integrators and operators could open inside the product to check a parameter or troubleshoot a configuration.',
+        'Lideré el desarrollo del frontend cuando ampliamos GISize Maps de la interfaz de operaciones de AVEVA (OMI) a la web. Escribí guías para que integradores y operadores pudieran consultar parámetros y resolver dudas de configuración dentro de la aplicación.'
       ),
       question: t('The map stays put as the alarm changes', 'El plano permanece, la alarma cambia'),
       decision: t(
@@ -68,7 +68,7 @@ export function previous(es: boolean): Case[] {
       title: 'GISize Scheduler & Sequencer',
       h1: t('One hour later', 'Una hora más tarde'),
       intro: t(
-        'A holiday moves the inspection from three to four. Rewriting the procedure for a one-hour change would make it easy to miss a step.',
+        'Friday is a holiday. The inspection moves from three to four. What happens to the review already scheduled for four?',
         'El viernes es festivo. La inspección pasa de las tres a las cuatro. ¿Qué ocurre con la revisión que ya estaba prevista a las cuatro?'
       ),
       role: t('Frontend developer and UI/UX designer', 'Desarrollador frontend y diseñador de interfaces'),
