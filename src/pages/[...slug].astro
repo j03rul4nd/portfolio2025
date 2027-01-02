@@ -1,0 +1,73 @@
+---
+import Layout from '../layouts/Layout.astro'
+import {pages,type Page} from '../data/pages'
+import {published, route, translator, name} from '../data/site'
+import Home from '../components/Home.astro'
+import Project from '../components/Project.astro'
+import Guide from '../components/Guide.astro'
+import Profile from '../components/Profile.astro'
+import StudyThumbnail from '../components/StudyThumbnail.astro'
+import Arrow from '../components/Arrow.astro'
+import Diagram from '../components/Diagram.astro'
+
+export function getStaticPaths(){
+  return [false,true].flatMap(es=> pages(es).map(page=>({
+    params:{slug:route(es,page.path).slice(1,-1)||undefined},props:{es,page}
+  })))
+}
+interface Props { es:boolean; page:Page }
+const {es,page}=Astro.props
+const {project,guide,note,path}=page
+const t=translator(es)
+const url=(p:string)=>route(es,p)
+const all=pages(es)
+const nextPath=project?.next||note?.next||(guide==='mqtt-threejs'?'/projects/ingreen/':(guide||path==='/impact/')?'/projects/ifc-viewer-online/':null)
+const next=all.find(p=>p.path===nextPath)
+const index=path==='/projects/'||path==='/blog/'
+const rows=path==='/projects/'?all.filter(p=>p.project):all.filter(p=>p.note||p.guide)
+const label=guide?t('Guide','Guía'):note?t('Field note','Nota técnica'):path==='/impact/'?t('Engineering decision','Decisión de ingeniería'):path==='/about/'?name:path==='/contact/'?t('Contact','Contacto'):path==='/projects/'?t('Selected work','Proyectos'):t('Writing','Artículos')
+---
+<Layout page={page} es={es}>
+  {path==='/'?<Home es={es} page={page}/>:project?<Project project={project} es={es}/>:<>
+    <div class:list={{bio:path==='/about/'}}>
+    <div class:list={['page-intro',{'editorial':guide||note||path==='/impact/'}]}>
+      <p class="eyebrow">{label}</p>
+      <h1>{page.title}</h1>
+      <p class="intro">{page.intro}</p>
+      {(guide||note)&&<div class="byline"><a href={url('/about/')}>{name}</a> · <time datetime={published}>{t('1 January 2027','1 de enero de 2027')}</time></div>}
+    </div>
+    {path==='/about/'&&<img class="portrait" src="/art/portrait.webp" alt={name} width="800" height="1200" srcset="/art/portrait-sm.webp 360w, /art/portrait.webp 800w" sizes="(max-width:860px) 44vw, 33vw"/>}
+    </div>
+    {index&&<>
+      {rows.map((p,i)=>p.project?<a href={url(p.path)} class="row project-row">
+        <StudyThumbnail id={p.project.id} eager={i===0}/>
+        <div><span class="micro">{p.project.company}</span><h2>{p.project.title}</h2><p>{p.intro}</p></div><Arrow size={24}/>
+      </a>:<a href={url(p.path)} class="row"><span class="micro">{(p.guide?t('Guide','Guía'):t('Note','Nota'))}</span>
+        <div><h2>{p.title}</h2><p>{p.intro}</p></div><Arrow size={24}/></a>)}
+      {path==='/projects/'&&<section class="block">
+        <h2>{t('WebGL experiments','Experimentos WebGL')}</h2>
+        <div class="tiles">{all.filter(p=>p.note).slice(0,3).map(p=><a href={url(p.path)}><Diagram art={p.note!.art} es={es}/><h3>{p.title} <Arrow/></h3></a>)}</div>
+      </section>}
+    </>}
+    {guide&&<article class="prose"><Guide es={es} slug={guide}/></article>}
+    {note&&<article class="prose">
+      <Diagram art={note.art} es={es}/>
+      {note.sections.map(([title,text])=><><h2>{title}</h2><p>{text}</p></>)}
+      <a href={note.href}>{note.action} {note.href.startsWith('http')?'↗':'→'}</a>
+    </article>}
+    <Profile es={es} path={path}/>
+  </>}
+  {project&&next?.project?<a class="row next project-row onward" href={url(next.path)}>
+    <StudyThumbnail id={next.project.id}/>
+    <div><span class="micro">{t('Next project','Siguiente proyecto')} · {next.project.title}</span><h2>{next.title}</h2></div>
+    <Arrow size={28}/>
+  </a>:next&&<a class="row next" href={url(next.path)}><span class="micro">{t('Read next','A continuación')}</span><h2>{next.title}</h2><Arrow size={24}/></a>}
+</Layout>
+<style>
+  @media(max-width:860px){
+    .onward{grid-template-columns:24% minmax(0,1fr) auto;gap:.8rem}
+    .onward :global(figure){grid-column:auto;margin:0}
+    .onward h2{font-size:clamp(1.45rem,5vw,2.4rem)}
+    .onward .micro{font-size:.72rem}
+  }
+</style>

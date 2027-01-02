@@ -1,0 +1,87 @@
+---
+import {translator} from '../data/site'
+const {id,es}=Astro.props
+const t=translator(es)
+const notes:Record<string,[string,string,string,string][]> = {
+  agv:[
+    ['01','36 %','D2',t('Delivery','Entrega')],
+    ['03','50 %','D2',t('Delivery','Entrega')],
+    ['04','82 %','D2',t('Delivery','Entrega')]
+  ],
+  ingreen:[
+    ['00 s','68 %','TK-02',t('Fresh sample','Muestra reciente')],
+    ['10 s','—','TK-02',t('Reading expired','Lectura caducada')],
+    ['11 s','42 %','TK-02',t('Older packet discarded','Mensaje anterior descartado')]
+  ],
+  bim:[
+    ['01',t('Show all','Mostrar todo'),'A / 04',t('Wall in front of valve','El muro tapa la válvula')],
+    ['02',t('Hide wall','Quitar muro'),'A / 04',t('Follow the connected pipes','Se puede seguir el circuito')],
+    ['03',t('Isolate','Aislar'),t('Valve','Válvula'),t('Inspect the flanges','Se pueden revisar las bridas')]
+  ],
+  maps:[
+    ['01',t('Base map','Mapa base'),'WMS',t('Roads, river and bridge','Calles, río y puente')],
+    ['02',t('Asset','Activo'),'P-07',t('A fixed location on the bank','Posición fija en la orilla')],
+    ['03',t('State','Estado'),t('Alarm','Alarma'),t('Only the pump marker changes','Cambia el símbolo de la bomba')]
+  ],
+  schedule:[
+    [t('Usual day','Habitual'),'15:00','16:00',t('One hour apart','Una hora de margen')],
+    [t('Holiday','Festivo'),'16:00','17:00',t('Same interval','Mismo intervalo')]
+  ],
+  zent:[
+    ['01','MQTT',t('Topic','Tema'),t('Did the next message arrive?','¿Llegó el siguiente mensaje?')],
+    ['02','InfluxDB',t('Time series','Serie'),t('When was the last sample stored?','¿Cuándo se guardó la última muestra?')],
+    ['03','Grafana',t('Chart','Gráfica'),t('Can I see the gap?','¿Se distingue el hueco?')]
+  ]
+}
+const titles:Record<string,string[]>={
+  agv:['AGV',t('Battery','Batería'),t('Dock','Muelle'),t('Mission','Misión')],
+  ingreen:[t('Time','Tiempo'),t('Level','Nivel'),'ID',t('Status','Estado')],
+  schedule:[t('Shift','Turno'),t('Reading','Lectura'),t('Review','Revisión'),t('Interval','Intervalo')]
+}
+const legend:Record<string,string>={
+  agv:t('Three missions in the snapshot','Tres misiones de la instantánea'),
+  ingreen:t('The same sensor, eleven seconds apart','Once segundos de un mismo sensor'),
+  bim:t('Three ways to inspect the assembly','Tres formas de revisar el montaje'),
+  maps:t('What changes when the alarm arrives','Qué cambia al llegar la alarma'),
+  schedule:t('Friday’s inspection','La inspección del viernes'),
+  zent:t('Where I would look for the break','Dónde buscaría el corte')
+}
+---
+<aside aria-label={legend[id]} class:list={['field',id]}>
+  {titles[id]?<table>
+    <caption>{legend[id]}</caption>
+    <thead><tr>{titles[id].map(title=><th scope="col">{title}</th>)}</tr></thead>
+    <tbody>{notes[id].map(([key,...values])=><tr><th scope="row">{key}</th>{values.map(v=><td>{v}</td>)}</tr>)}</tbody>
+  </table>:<>
+    <h3>{legend[id]}</h3>
+    <ol>{notes[id].map(([n,title,ref,explain])=><li><small>{n}</small><div><strong>{title}</strong><span>{explain}</span></div><code>{ref}</code></li>)}</ol>
+  </>}
+</aside>
+<style>
+  .field{padding-block:1.75rem;border-block:1px solid var(--ink);min-width:0}
+  h3,caption{text-align:left;font:530 clamp(1.4rem,2.05vw,2.2rem)/1.17 var(--display);letter-spacing:-.02em;color:var(--ink);padding-bottom:1.3rem}
+  ol{list-style:none;padding:0;margin:0}
+  li{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:1em;padding-block:1.15rem;align-items:baseline}
+  code,small{font:.87rem var(--mono);color:var(--ink)}
+  strong{font-weight:550}
+  li+li,tr{border-top:1px solid var(--line)}
+  span{display:block;color:var(--muted);font-size:.96rem;margin-top:.3rem}
+  table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+  th,td{font-weight:440;padding:1rem .5rem 1rem 0}
+  th:last-child,td:last-child{padding-right:0}
+  thead th{color:var(--muted);font-size:.86rem}
+  td:first-of-type,.schedule td:nth-of-type(2){font:530 clamp(1.6rem,2.6vw,2.5rem) var(--display);color:var(--ink)}
+  td:last-child{color:var(--muted);font-size:.94rem}
+  @media(max-width:540px){
+    li{gap:.65rem;grid-template-columns:1.5rem minmax(0,1fr) auto}
+    code{font-size:.77rem}
+    th,td,td:last-child,thead th{font-size:.8rem}
+    td:first-of-type,.schedule td:nth-of-type(2){font-size:1.4rem}
+    .ingreen table,.schedule table{table-layout:fixed}
+    .ingreen th:nth-child(1),.ingreen th:nth-child(2){width:20%}
+    .ingreen th:nth-child(3){width:22%}
+    .schedule th:nth-child(1){width:24%}
+    .schedule th:nth-child(2),.schedule th:nth-child(3){width:22%}
+    .ingreen td:last-child,.schedule td:last-child{hyphens:auto}
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+import {route,github,email,linkedin,translator} from '../data/site'
+import Arrow from './Arrow.astro'
+const {es,path}=Astro.props
+const t=translator(es)
+const url=(p:string)=>route(es,p)
+const career=[
+  [t('Feb 2026 – present','Feb 2026 – actualidad'),'Ingreen Innovación',t(
+    'I work in digital twin R&D, connecting industrial data and geospatial APIs to 3D scenes. To explain the tricky part, I built a small example with two identical tanks. One sensor goes quiet while its last reading still looks perfectly reasonable.',
+    'Trabajo en I+D de gemelos digitales. Integro datos industriales y API geoespaciales en escenas 3D. Para explicar una de las dificultades preparé un ejemplo con dos depósitos idénticos. Un sensor deja de transmitir y su última lectura sigue pareciendo perfectamente creíble.'
+  ),'/projects/ingreen/',t('See the two tanks','Ver los dos depósitos')],
+  ['2023 – 2025','Becolve Digital',t(
+    'I built interfaces for the GISize family of industrial software, from the BIM viewer to the calendar operators use to schedule recurring tasks. For Maps I wrote the guides that integrators could open while configuring the product.',
+    'En Becolve trabajé en la familia de productos industriales GISize. Desarrollé la interfaz del visor BIM junto al equipo de diseño. Para Maps escribí las guías que los integradores podían abrir mientras configuraban el mapa. También diseñé la interfaz para programar tareas periódicas.'
+  ),'/CasesStudy/gisizemaps/',t('Locate a pump in GISize Maps','Localizar una bomba en GISize Maps')],
+  ['2022 – 2023','Zentinel MDS',t(
+    'With ZentCore I could follow a reading all the way from a machine to a chart in Grafana. I worked on the MQTT connection and the web application people used to configure each data channel.',
+    'En ZentCore podía seguir una lectura desde la máquina hasta la gráfica de Grafana. Trabajé en la comunicación por MQTT y en la aplicación web que permitía configurar cada canal de datos.'
+  ),'/CasesStudy/zentcore/',t('Trace a missing reading','Investigar una lectura perdida')],
+  ['2021 – 2022','Emasa',t(
+    'I started as a junior automation technician in Reus. I worked on an MQTT project from the first implementation through commissioning on site, with a hand in both the automation code and the operator interface.',
+    'Empecé como técnico júnior de automatización en Reus. Participé en un proyecto MQTT desde el desarrollo inicial hasta la puesta en marcha en planta. Programé parte de la automatización y de la interfaz del operador.'
+  ),'/blog/mqtt-threejs/',t('Try a simulated MQTT message','Probar un mensaje MQTT simulado')]
+]
+---
+{path==='/about/'&&<>
+<section class="split contribution"><h2>{t('Running IFC Viewer Online','Al frente de IFC Viewer Online')}</h2><div>
+<p>{t(
+  'IFC Viewer Online is my own product. I decide what to build next, write the code and answer the people who use it. In December someone reported a problem I thought I’d already fixed. I could reproduce it by adding a road to a tiny test model.',
+  'IFC Viewer Online es mi producto. Decido qué desarrollar, escribo el código y atiendo a quienes lo usan. En diciembre me avisaron de un fallo que creía haber resuelto. Bastó con añadir una carretera a un pequeño modelo de prueba para reproducirlo.'
+)}</p>
+<a class="textlink" href={url('/impact/')}>{t('Read about the validator fix','Ver cómo corregí el validador')} <Arrow/></a></div></section>
+<section class="split contribution">
+  <h2>{t('What I ask of AI','Qué le pido a la IA')}</h2>
+  <div><p>{t('An AI assistant can draft a change to silence a warning. I still have to decide which mistakes an engineer needs to see. My test includes both a valid pipe and a misplaced kerb. If both go quiet, the fix has gone too far.', 'Una IA puede proponer un cambio para eliminar un aviso. A mí me toca decidir qué errores necesita detectar el ingeniero. Por eso mi prueba incluye una tubería válida y un bordillo mal asignado. Si desaparecen los dos avisos, la solución se ha pasado de largo.')}</p></div>
+</section>
+{career.map(([year,company,body,path,label])=><section class="split career"><div><p class="micro">{year}</p><h2>{company}</h2></div><div><p>{body}</p><a class="textlink" href={url(path)}>{label} <Arrow/></a></div></section>)}
+<figure class="walk"><img loading="lazy" src="/art/forest.webp" srcset="/art/forest-sm.webp 640w, /art/forest.webp 1280w" sizes="90vw" width="1280" height="720" alt={t('A walker on a forest path lined with lanterns','Un caminante en un sendero de bosque entre faroles')}/></figure>
+</>}
+{path==='/contact/'&&<div class="contacts">
+{[['Email',email,'mailto:'+email],['LinkedIn','Joel Benítez Donari',linkedin],['GitHub','j03rul4nd',github]].map(([network,label,href])=><a class="row" href={href}><span class="micro">{network}</span><span>{label}</span><Arrow angle={-45}/></a>)}
+</div>}
+{path==='/impact/'&&<article class="prose">
+  <h2>{t('Add a road and the message comes back','Basta con añadir una carretera')}</h2>
+  <p>{t(
+    'My earlier fix let a drainage pipe sit directly under IfcSite, the part of an IFC model that represents the site. Then a user reported seeing “Wrong container” again. The same pipe passed on its own. Add a road or a bridge and the validator suggested moving the pipe under it.',
+    'Con la primera corrección, el validador ya aceptaba una tubería de drenaje asignada directamente a IfcSite, el emplazamiento del modelo. Un usuario volvió a recibir el aviso «Wrong container». La tubería sola pasaba la prueba. En cuanto aparecía una carretera o un puente, el visor sugería asignarle la tubería.'
+  )}</p>
+  <a href={github+'/ifc-viewer-online/issues/1087'}>{t('Read the follow-up report','Leer el segundo aviso del usuario')} #1087 ↗</a>
+  <h2>{t('Why I kept the kerb in the test','Por qué dejé un bordillo en la prueba')}</h2>
+  <p>{t(
+    'A drainage network can cross a road and carry on for miles. The site is a sensible home for that network. A kerb sitting loose beside a road is worth a second look. I made an exception for network components and kept the hint for the kerb.',
+    'Una red de drenaje puede cruzar una carretera y continuar kilómetros más allá. Tiene sentido asignarla al emplazamiento. En cambio, si un bordillo queda sin vincular a la carretera, conviene revisarlo. Acoté la excepción a los componentes de la red y mantuve el aviso para el bordillo.'
+  )}</p>
+  <div class="comparison">{[t('Pipe, fitting and chamber','Tubería, accesorio y arqueta'),t('Kerb','Bordillo')].map((item,i)=><div><strong>{item}</strong><code>IfcSite + IfcRoad</code><span>{i?t('One hint','Un aviso'):t('No hints','Sin avisos')}</span></div>)}</div>
+  <p>{t(
+    'I put all four elements in one small IFC 4.3 file. The test expects exactly one message from this rule, on element #11, the kerb. It fails if the pipe gets flagged again. It also fails if someone silences the rule altogether.',
+    'Reuní los cuatro elementos en un pequeño IFC 4.3. La prueba espera un único aviso de esta regla, en el elemento #11, el bordillo. Si vuelve a aparecer el de la tubería, la prueba falla. Si alguien desactiva la regla por completo, también.'
+  )}</p>
+  <a href={github+'/ifc-viewer-online/pull/1088/files'}>{t('Inspect the fix and regression test','Ver la corrección y la prueba de regresión')} #1088 ↗</a>
+</article>}
+<style>.walk img{display:block;width:100%;height:auto}.walk{margin-block:2rem 5rem}</style>

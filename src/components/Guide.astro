@@ -1,0 +1,202 @@
+---
+interface Props {
+  es: boolean
+  slug: 'inspect-ifc' | 'mqtt-threejs'
+}
+const { es, slug } = Astro.props
+const t = (en: string, spanish: string) => es ? spanish : en
+const samples = [
+  [0, t('TK-02 reads 68%. TK-01 has no reading.', 'TK-02 marca un 68 %. TK-01 sigue sin lectura.')],
+  [10, t('TK-02 is stale. Its last reading was 68%.', 'Dato caducado. La última lectura de TK-02 fue del 68 %.')],
+  [11, t('TK-02 reads 42%. The delayed 68% is ignored.', 'TK-02 marca un 42 %. Se descarta el 68 % que llegó tarde.')],
+] as const
+---
+
+{slug === 'inspect-ifc' ? (
+  <>
+    <h2>{t('Which wall is marked as external?', '¿Qué muro figura como exterior?')}</h2>
+    <p>
+      {t('I made a small IFC4 model of two walls meeting at a corner. Only one carries an explicit answer. ', 'He preparado un modelo IFC4 con dos muros que forman una esquina. Solo uno tiene una respuesta explícita. ')}
+      <a href="/examples/walls.ifc" download>{t('Download walls.ifc', 'Descarga walls.ifc')}</a>
+      {t(' and open it in ', ' y ábrelo en ')}
+      <a href={es?'https://www.ifcvieweronline.eu/es/':'https://www.ifcvieweronline.eu/'}>IFC Viewer Online</a>
+      {t(' or any viewer that shows property sets.', ' o en cualquier visor que muestre conjuntos de propiedades.')}
+    </p>
+    <figure>
+      <svg viewBox="0 0 530 308" aria-hidden="true">
+        <defs>
+          <pattern id="grid" width="48" height="24" patternUnits="userSpaceOnUse" x="6" y="2">
+            <path d="M0 0 48 24M48 0 0 24" stroke="currentColor" opacity=".13"/>
+          </pattern>
+          <linearGradient id="face" x2="1" y2="1">
+            <stop stop-color="var(--accent)" stop-opacity=".7"/>
+            <stop offset="1" stop-color="var(--accent)" stop-opacity=".23"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#grid)" d="M0 133H530V308H0Z"/>
+        <g stroke="#c1c9ca" stroke-linejoin="round">
+          <path fill="#343a3d" d="M92 201V51l144 72v150Z"/>
+          <path fill="#727a7c" d="M92 51l10-5 144 72-10 5Z"/>
+        </g>
+        <g stroke="var(--accent)" stroke-linejoin="round">
+          <path fill="#3c492a" d="M236 273V123l10 5v150Z"/>
+          <path fill="var(--accent)" d="M236 123l192-96 10 5-192 96Z"/>
+          <path fill="url(#face)" d="M246 278V128l192-96v150Z"/>
+        </g>
+        <g fill="currentColor" text-anchor="middle" font-family="monospace" font-size="22">
+          <path d="M164 160H36M340 156H494" stroke="currentColor" stroke-dasharray="3 4"/>
+          <circle cx="164" cy="160" r="4" fill="currentColor"/>
+          <circle cx="340" cy="156" r="4" fill="var(--accent)"/>
+          <text x="45" y="150">B</text>
+          <text x="485" y="146" fill="var(--accent)">A</text>
+        </g>
+      </svg>
+      <figcaption>{t('Illustration of walls.ifc. Wall A is the longer wall on the right, shown here in colour.', 'Esquema de walls.ifc. Wall A es el muro más largo, resaltado a la derecha.')}</figcaption>
+    </figure>
+
+    <h2>{t('Find the element, then the property', 'Localiza el elemento y después la propiedad')}</h2>
+    <p>
+      {t('Select ', 'Selecciona ')}<strong>Wall A</strong>
+      {t(' in the model. In its attributes, check that the class is ', ' en el modelo. Comprueba en sus atributos que la clase sea ')}
+      <code>IfcWall</code>{t(' and copy its ', ' y copia el ')}<code>GlobalId</code>.
+      {t(' Send that ID together with the file revision when asking a colleague to check the same wall.', ' Si pides a un compañero que revise el mismo muro, envíale ese identificador junto con la revisión del archivo.')}
+    </p>
+    <dl>
+      <div><dt>GlobalId</dt><dd>2Jodc13OP5jfhpXdcVbyq5</dd></div>
+      <div><dt>Pset_WallCommon</dt><dd>IsExternal = TRUE</dd></div>
+    </dl>
+    <p>
+      {t('In the property sets, expand ', 'En los conjuntos de propiedades, despliega ')}
+      <code>Pset_WallCommon</code>{t(' and look for ', ' y busca ')}<code>IsExternal</code>.
+      {t(' Here TRUE means the author designated the wall for exterior use. The two walls alone tell us very little about the building envelope.', ' Aquí TRUE indica que el autor ha definido el muro para uso exterior. Con solo estos dos muros sabemos muy poco de la envolvente del edificio.')}
+    </p>
+
+    <h2>{t('Which revision did you open from the CDE?', '¿Qué revisión has abierto desde el CDE?')}</h2>
+    <p>{t('If your team uses a common data environment (CDE), note the file revision and its status before reporting a discrepancy. A wall can keep its GlobalId across revisions while its properties change. Include both the revision and the GlobalId so another engineer can repeat your check.', 'Si el equipo trabaja con un entorno común de datos (CDE), anota la revisión del archivo y su estado antes de comunicar una discrepancia. Un muro puede conservar su GlobalId entre revisiones aunque cambien sus propiedades. Incluye la revisión y el GlobalId para que otro técnico pueda repetir la comprobación.')}</p>
+    <h2>{t('What should a missing value mean?', '¿Qué significa que falte el dato?')}</h2>
+    <p>
+      {t('Select Wall B. This file leaves its classification open. If I were counting exterior walls, I would report one confirmed and one unknown. Treating every blank as FALSE would quietly turn missing information into a design decision.', 'Selecciona Wall B. En este archivo queda sin clasificar. Si tuviera que contar los muros exteriores, indicaría uno confirmado y otro pendiente de clasificar. Convertir cada ausencia en FALSE supondría tomar una decisión de diseño por el autor.')}
+    </p>
+    <p>
+      {t('In a project file, check for properties inherited from the wall type too. If the value is still missing, ask the author to verify the export settings and the property mapping against your delivery requirements.', 'En un proyecto, revisa también las propiedades heredadas del tipo de muro. Si sigue faltando el dato, pide al autor que contraste la configuración de exportación y la correspondencia de propiedades con los requisitos de entrega.')}
+    </p>
+    <details>
+      <summary>{t('Verify the answer in a text editor', 'Comprueba la respuesta en un editor de texto')}</summary>
+      <p>{t('Search for #43=. This relationship connects only #27 (Wall A) to #42, the property set. Follow #42 to #41 to see IFCBOOLEAN(.T.). Wall B is #37. These numbers refer to records in this particular file and can change on export.', 'Busca #43=. Esta relación enlaza solo #27 (Wall A) con el conjunto de propiedades #42. Sigue #42 hasta #41 y verás IFCBOOLEAN(.T.). Wall B es #37. Los números corresponden a registros de este archivo y pueden cambiar al exportar.')}</p>
+    </details>
+    <p class="refs">buildingSMART IFC4 · <a href="https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifckernel/lexical/ifcroot.htm">IfcRoot</a> · <a href="https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcsharedbldgelements/pset/pset_wallcommon.htm">Pset_WallCommon</a></p>
+  </>
+) : (
+  <>
+    <h2>{t('When should the liquid disappear?', '¿Cuándo debería desaparecer el líquido?')}</h2>
+    <p>{t('A tank reports 68% and then its sensor goes quiet. If the scene keeps showing that level, someone might plan a refill around an old reading. I give each sample a lifetime and check its age even when nothing arrives.', 'Un depósito marca un 68 % y el sensor deja de emitir. Si la escena mantiene ese nivel, alguien podría planificar una recarga con un dato antiguo. Por eso asigno una vigencia a cada muestra y compruebo su antigüedad incluso cuando no llega nada.')}</p>
+    <figure id="tank-example">
+      <svg viewBox="0 0 520 285" aria-hidden="true">
+        <defs>
+          <linearGradient id="steel">
+            <stop stop-color="#303639"/>
+            <stop offset=".25" stop-color="#43494c"/>
+            <stop offset=".8" stop-color="#202529"/>
+            <stop offset="1" stop-color="#323638"/>
+          </linearGradient>
+        </defs>
+        <path d="M40 210H480M40 60H480" stroke="currentColor" stroke-dasharray="4 5" opacity=".32"/>
+        {[1, 2].map(n => (
+          <g transform={`translate(${n === 1 ? 145 : 375} 0)`}>
+            <path fill="url(#steel)" stroke="#858e92" d="M-70 60V210a70 18 0 0 0 140 0V60Z"/>
+            {n === 2 && (
+              <g id="liquid">
+                <path id="volume" fill="var(--accent)" opacity=".55" d="M-70 108V210a70 18 0 0 0 140 0V108Z"/>
+                <ellipse id="surface" fill="var(--accent)" cy="108" rx="70" ry="18"/>
+              </g>
+            )}
+            <ellipse cy="60" rx="70" ry="18" stroke="#aab3b4" fill="#404649"/>
+            {Array.from({ length: 11 }, (_, i) => <path stroke="currentColor" d={`M77 ${60 + i * 15}h${i % 5 ? 7 : 14}`}/>)}
+            <text fill="currentColor" font-family="monospace" font-size="21" text-anchor="middle" y="264">TK-0{n}</text>
+          </g>
+        ))}
+      </svg>
+      <div hidden id="timeline" role="group" aria-label={t('Simulation time', 'Tiempo de simulación')}>
+        {samples.map(([time, description]) => <button type="button" data-time={time} data-note={description} aria-pressed={time === 0 ? 'true' : 'false'}>{time} s</button>)}
+      </div>
+      <figcaption>
+        {t('Simulated MQTT messages', 'Mensajes MQTT simulados')} · <span aria-live="polite">{samples[0][1]}</span>
+      </figcaption>
+    </figure>
+    <script type="module" is:inline>
+      import { scenario } from '/examples/tank.mjs'
+      const figure = document.querySelector('#tank-example')
+      const controls = figure.querySelector('#timeline')
+      const buttons = controls.querySelectorAll('button')
+      for (const button of buttons) {
+        button.addEventListener('click', () => {
+          // Project the same state onto an SVG without shipping Three.js to the reader.
+          const mesh = { scale: {}, position: {}, userData: {} }
+          scenario(new Map([['TK-02', mesh]]), Number(button.dataset.time))
+          const y = 210 - 150 * mesh.scale.y
+          figure.querySelector('#liquid').style.display = mesh.visible ? '' : 'none'
+          figure.querySelector('#surface').setAttribute('cy', y)
+          figure.querySelector('#volume').setAttribute('d', `M-70 ${y}V210a70 18 0 0 0 140 0V${y}Z`)
+          figure.querySelector('[aria-live]').textContent = button.dataset.note
+          for (const b of buttons) b.setAttribute('aria-pressed', String(b === button))
+        })
+      }
+      controls.hidden = false
+    </script>
+    <h2>{t('Match the topic to a mesh', 'Asocia el tema MQTT a una malla')}</h2>
+    <p>
+      {t('In this simulation the topic is ', 'En esta simulación el tema es ')}
+      <code>demo/TK-02/level</code>{t('. I map each asset ID to its liquid mesh. I accept the JSON payload only if the topic and asset agree, the level is between 0 and 100 and the timestamp is fresh and newer than the last accepted sample.', '. Asocio el identificador de cada depósito a la malla de su líquido. Solo acepto el mensaje JSON cuando el tema y el identificador coinciden, el nivel está entre 0 y 100 y la muestra sigue vigente y es posterior a la última aceptada.')}
+    </p>
+    <pre><code>{JSON.stringify({ asset: 'TK-02', percent: 68, measuredAt: 1800000000000 }, null, 2)}</code></pre>
+    <p>{t('The timestamp is in Unix milliseconds. The liquid starts as a cylinder one unit tall, centred on its origin. I scale its height and move the centre up by half the new height to keep its base on the floor.', 'La marca de tiempo se expresa en milisegundos Unix. El líquido parte de un cilindro de una unidad de altura centrado en el origen. Escalo su altura y subo el centro la mitad de la nueva altura para que la base siga apoyada en el suelo.')}</p>
+    <pre><code>{'mesh.scale.y = percent / 100\nmesh.position.y = mesh.scale.y / 2'}</code></pre>
+
+    <h2>{t('Replay three moments locally', 'Reproduce tres instantes en local')}</h2>
+    <p>
+      {t('Save ', 'Guarda ')}<a href="/examples/tank.mjs" download>tank.mjs</a>
+      {t(' and ', ' y ')}<a href="/examples/run.mjs" download>run.mjs</a>
+      {t(' in an empty directory. From that directory, use Node.js and npm to run the scene without a renderer or MQTT broker. The illustration above uses SVG and the same message handler.', ' en una carpeta vacía. Desde esa carpeta, usa Node.js y npm para ejecutar la escena sin renderizador ni bróker MQTT. El esquema anterior usa SVG y la misma lógica de recepción.')}
+    </p>
+    <pre><code>{'npm init -y\nnpm install three@0.180.0\nnode run.mjs'}</code></pre>
+    <dl>
+      <div><dt>0 s</dt><dd>{t('68% · visible, centre at 0.34', '68 % · visible, centro a 0,34')}</dd></div>
+      <div><dt>10 s</dt><dd>{t('Stale · liquid hidden', 'Dato caducado · líquido oculto')}</dd></div>
+      <div><dt>11 s</dt><dd>{t('42% · delayed 68% discarded', '42 % · se descarta el 68 % tardío')}</dd></div>
+    </dl>
+    <p>{t('The ten-second limit is a choice for this example. In a real integration I would agree a maximum age with operators, check clock synchronisation, call receive on each decoded message and run expire on a timer. The interface should say whether a tank is empty, the reading is stale or no data has ever arrived.', 'He elegido diez segundos para el ejemplo. En una integración real acordaría la vigencia con los operadores, comprobaría la sincronización de los relojes, llamaría a receive con cada mensaje decodificado y ejecutaría expire con un temporizador. La interfaz debe distinguir un depósito vacío, una lectura caducada y la ausencia total de lecturas.')}</p>
+    <p class="refs"><a href="https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html">OASIS MQTT 5.0</a> · <a href="https://threejs.org/docs/pages/Object3D.html">Three.js Object3D</a></p>
+  </>
+)}
+
+<style>
+  figure {
+    margin: 2rem 0;
+    background: #191d1f;
+    border: 1px solid var(--line);
+    color: #eef1ed;
+  }
+  figure svg { display: block; width: 100%; max-height: 24rem; margin: auto; }
+  figcaption, .refs { font-size: .94rem; line-height: 1.6; color: var(--muted); }
+  figcaption { padding: 1rem 1.25rem; border-top: 1px solid var(--line); }
+  #timeline:not([hidden]) { display: flex; justify-content: center; gap: .5rem; padding: 0 .4rem 1.25rem; }
+  button {
+    background: transparent;
+    color: inherit;
+    font: 1rem ui-monospace, monospace;
+    border: 1px solid var(--muted);
+    cursor: pointer;
+    min-width: 4.5rem;
+    min-height: 44px;
+  }
+  button[aria-pressed="true"] { background: var(--accent); color: #101316; border-color: var(--accent); }
+  button:hover { border-color: var(--accent); }
+  dl { margin: 1.75rem 0; border-top: 1px solid var(--line); }
+  dl div { display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  dt, dd { font: .95rem/1.5 ui-monospace, monospace; }
+  dt { flex: 1; color: var(--muted); }
+  dd { margin: 0; color: var(--accent); overflow-wrap: anywhere; }
+  p code { color: inherit; overflow-wrap: anywhere; }
+  summary { cursor: pointer; color: var(--accent); padding: 1rem 0; }
+  details { margin: 1.75rem 0; border-block: 1px solid var(--line); }
+</style>

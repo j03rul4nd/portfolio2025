@@ -1,0 +1,15 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/blog/second-post/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/using-mdx/",
+      "destination": "/blog/",
+      "permanent": true
+    }
+  ]
+}

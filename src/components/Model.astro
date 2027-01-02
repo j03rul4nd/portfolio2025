@@ -1,0 +1,9 @@
+---
+import {translator} from '../data/site'
+const {es,eager=false}=Astro.props
+const t=translator(es)
+const n='warehouse'
+---
+<img class="model" width="1500" height="1100" decoding="async" loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'}
+  src={`/art/${n}-960.webp`} srcset={`/art/${n}-600.webp 600w, /art/${n}-960.webp 960w, /art/${n}-1500.webp 1500w`} sizes="(max-width: 860px) 100vw, 58vw"
+  alt={t('Six warehouse vehicles between pallet racks. The green route follows AGV-03 towards the loading docks.','Seis vehículos entre estanterías. La ruta verde sigue al AGV-03 hacia los muelles de carga.')} />

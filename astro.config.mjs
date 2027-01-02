@@ -1,14 +1,8 @@
-import { defineConfig } from 'astro/config';
-import mdx from '@astrojs/mdx';
+import { defineConfig } from 'astro/config'
+import sitemap from '@astrojs/sitemap'
 
-import sitemap from '@astrojs/sitemap';
-
-import tailwind from '@astrojs/tailwind';
-
-import react from '@astrojs/react';
-
-// https://astro.build/config
 export default defineConfig({
-    site: 'https://joelbenitez.dev',
-    integrations: [mdx(), sitemap(), tailwind(), react()],
-});
+  site: 'https://joelbenitez.dev',
+  trailingSlash: 'always',
+  integrations: [sitemap({ filter: url => !/\/404(?:\.html|\/)?$/.test(url) })],
+})
