@@ -6,6 +6,7 @@ import Home from '../components/Home.astro'
 import Project from '../components/Project.astro'
 import Guide from '../components/Guide.astro'
 import Profile from '../components/Profile.astro'
+import Plate from '../components/Plate.astro'
 import Arrow from '../components/Arrow.astro'
 import Diagram from '../components/Diagram.astro'
 
@@ -28,15 +29,21 @@ const label=guide?t('Guide','Guía'):note?t('Field note','Nota técnica'):path==
 ---
 <Layout page={page} es={es}>
   {path==='/'?<Home es={es} page={page}/>:project?<Project project={project} es={es}/>:<>
+    <div class:list={{bio:path==='/about/'}}>
     <div class:list={['page-intro',{'editorial':guide||note||path==='/impact/'}]}>
       <p class="eyebrow">{label}</p>
       <h1>{page.title}</h1>
       <p class="intro">{page.intro}</p>
       {(guide||note)&&<div class="byline"><a href={url('/about/')}>{name}</a> · <time datetime={published}>{t('1 January 2027','1 de enero de 2027')}</time></div>}
     </div>
+    {path==='/about/'&&<img class="portrait" src="/art/portrait.webp" alt={name} width="560" height="560"/>}
+    </div>
     {index&&<>
-      {rows.map(p=><a href={url(p.path)} class="row"><span class="micro">{p.project?.company||(p.guide?t('Guide','Guía'):t('Note','Nota'))}</span>
-        <div><h2>{p.project?.title||p.title}</h2><p>{p.intro}</p></div><Arrow size={24}/></a>)}
+      {rows.map((p,i)=>p.project?<a href={url(p.path)} class="row project-row">
+        <Plate id={p.project.id} es={es} thumb eager={i===0}/>
+        <div><span class="micro">{p.project.company}</span><h2>{p.project.title}</h2><p>{p.intro}</p></div><Arrow size={24}/>
+      </a>:<a href={url(p.path)} class="row"><span class="micro">{(p.guide?t('Guide','Guía'):t('Note','Nota'))}</span>
+        <div><h2>{p.title}</h2><p>{p.intro}</p></div><Arrow size={24}/></a>)}
       {path==='/projects/'&&<section class="block">
         <h2>{t('WebGL experiments','Experimentos WebGL')}</h2>
         <div class="tiles">{all.filter(p=>p.note).slice(0,3).map(p=><a href={url(p.path)}><Diagram art={p.note!.art} es={es}/><h3>{p.title} <Arrow/></h3></a>)}</div>

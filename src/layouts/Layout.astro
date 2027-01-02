@@ -2,6 +2,7 @@
 import '../styles/global.css'
 import {email, name, github, linkedin, translator, route, published} from '../data/site'
 import {pageTitle, type Page} from '../data/pages'
+import Icon from '../components/Icon.astro'
 import Arrow from '../components/Arrow.astro'
 interface Props {page:Page; es:boolean}
 const {page, es}=Astro.props
@@ -14,9 +15,11 @@ const article=path.startsWith('/blog/') && path!=='/blog/'
 const absolute=(p:string)=>new URL(p,Astro.site!).href
 const canonical=absolute(url(path))
 const title=pageTitle(page)
-const image=absolute('/art/'+(page.project?.art==='building'||path.includes('ifc')||path==='/impact/'?'building':'warehouse')+'.jpg')
-const nav=[['/projects/',t('Work','Proyectos')],['/impact/',t('Decisions','Decisiones')],['/blog/',t('Writing','Artículos')],['/about/',t('About','Perfil')]]
-const parent=article?nav[2]:page.project?nav[0]:null
+const image=absolute('/art/'+(page.project?.id==='agv'?'warehouse-1500.webp':
+  page.project?.id==='ifc'?'tunnel-1200.webp':
+  page.project?page.project.id+'.webp':'joel-'+language+'.jpg'))
+const nav=[['/projects/',t('Work','Proyectos')],['/blog/',t('Notes','Notas')],['/about/',t('About','Perfil')]]
+const parent=article?nav[1]:page.project?nav[0]:null
 const author={'@type':'Person','@id':absolute('/#joel'),name,url:absolute('/about/'),sameAs:[github,linkedin],worksFor:{'@type':'Organization',name:'Ingreen Innovación'}}
 const graph=[
   author,
@@ -33,7 +36,13 @@ const graph=[
   <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="theme-color" content="#101214"/>
+    <meta name="theme-color" content="#091829"/>
+    <script is:inline>
+      try {
+        const theme=localStorage.getItem('joel-theme')
+        if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme
+      }catch{}
+    </script>
     <title>{title}</title>
     <meta name="description" content={intro}/>
     <meta name="author" content={name}/>
@@ -57,35 +66,39 @@ const graph=[
       <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}/>
     </>}
   </head>
-  <body data-project={page.project?.id}>
+  <body class:list={{home:path==='/'}} data-project={page.project?.id}>
     <a class="skip" href="#main">{t('Skip to content','Ir al contenido')}</a>
-    <header>
+    <header class:list={{night:path==='/'}}>
       <div class="wrap bar">
-        <a class="brand" href={url('/')}><img src="/favicon.svg" width="30" height="30" alt=""/>{name}</a>
-        <nav class="links" aria-label={t('Main','Principal')}>{nav.map(([p,label])=><a href={url(p)} aria-current={path===p?'page':undefined}>{label}</a>)}</nav>
+        <a class="brand" href={url('/')}><svg width="48" height="42" viewBox="0 0 52 46" aria-hidden="true"><path d="M4 28v5l10 6 8-5V7L11 13M29 7v32l13-8c8-5 5-15-3-11 5-2 6-7 1-9L29 7Zm0 19 10-6" fill="none" stroke="currentColor" stroke-width="3.3"/></svg><span class="sr">{name}</span></a>
+        <nav class="links" id="navigation" aria-label={t('Main','Principal')}>{nav.map(([p,label])=><a href={url(p)} aria-current={path===p?'page':undefined}>{label}</a>)}</nav>
+        <button hidden class="mode" aria-label={t('Dark mode','Modo oscuro')} title={t('Change theme','Cambiar tema')}><Icon name="theme" size={21}/></button>
         <div class="switch">
           <a lang="en" href={missing?'/':path} aria-label="EN · English" aria-current={!es?'true':undefined}>EN</a>
           <span>/</span>
           <a lang="es" href={missing?'/es/':'/es'+path} aria-label="ES · Español" aria-current={es?'true':undefined}>ES</a>
         </div>
         <a class="contact" href={url('/contact/')}>{t('Contact','Contacto')} <Arrow angle={-45} size={16}/></a>
+        <button hidden class="menu-toggle" aria-label={t('Menu','Menú')} aria-controls="navigation" aria-expanded="false"><Icon name="menu"/></button>
       </div>
     </header>
     <main id="main" class="wrap">
       {parent&&<nav class="crumb micro" aria-label={t('Breadcrumb','Ruta')}><a href={url('/')}>{t('Home','Inicio')}</a><span>/</span><a href={url(parent[0])}>{parent[1]}</a></nav>}
       <slot/>
-      {path!=='/contact/'&&!missing&&<section class:list={['close',{inner:path!=='/'}]}>
-        {path==='/'&&<p class="eyebrow">{t('Contact','Contacto')}</p>}
-        <h2>{article?t('What happened when you tried it?', '¿Qué pasó al probarlo?'):page.project?t('Working on a similar problem?', '¿Trabajas en un problema parecido?'):path==='/about/'?t('Looking for an engineer for your team?', '¿Buscas un ingeniero para tu equipo?'):t('What decision is your team stuck on?', '¿Qué decisión le cuesta tomar a tu equipo?')}</h2>
-        <a class="textlink" href={'mailto:'+email}>{email}<Arrow angle={-45}/></a>
-      </section>}
+
     </main>
-    <footer><div class="wrap"><span>© {new Date().getFullYear()} {name}</span>
+    <footer>
+      {path!=='/contact/'&&!missing&&<div class="wrap invitation">
+        <h2>{t('Get in touch','Contacto')}</h2>
+        <a href={'mailto:'+email}>{email}<Arrow angle={-45} size={26}/></a>
+      </div>}
+      <div class="wrap"><span>© {new Date().getFullYear()} {name}</span>
       <a href={linkedin}>LinkedIn <Arrow size={15} angle={-45}/></a>
       <a href={github}>GitHub <Arrow size={15} angle={-45}/></a>
       <a href={url('/contact/')}>{t('Contact','Contacto')}</a>
     </div></footer>
     <script>
+      import '../scene/header'
       // Inert until a consent-aware integration subscribes to this local event.
       document.addEventListener('click', event => {
         if (!(event.target instanceof Element)) return

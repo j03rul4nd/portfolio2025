@@ -16,9 +16,11 @@ En una segunda terminal se pueden ejecutar las siguientes pruebas.
 
 Las rutas y traducciones parten de src/data/pages.ts, work.ts, previous.ts y notes.ts. El layout centraliza idioma, datos estructurados y navegación. Cada ruta nueva necesita título, descripción, enlaces entrantes y contraparte real en ambos idiomas. Las guías y sus ejemplos se mantienen juntos en src/components/Guide.astro, public/examples y tests. La ficha de Envalira conserva los identificadores de la escena. El mapa de enlaces y las capturas en docs documentan esta revisión.
 
-Los renders de almacén y edificio están versionados como WebP. Para regenerarlos, crear .qa, ejecutar `blender -b -t 6 -P scripts/art.py -- warehouse`, repetir con `building` y ejecutar `node scripts/media.mjs`. Verificar las coordenadas PINS con las etiquetas del almacén si cambia la cámara. No se necesita Blender en el build.
+El almacén está versionado en WebP. Para regenerarlo, crear .qa, ejecutar `blender -b -t 6 -P scripts/art.py -- warehouse` y ejecutar `node scripts/media.mjs`. Verificar las coordenadas PINS con las etiquetas del almacén si cambia la cámara. No se necesita Blender en el build.
 
 Las capturas de [Tokio](https://www.ifcvieweronline.eu/blog/ifc-station-live-trains-tokyo/), [Envalira](https://www.ifcvieweronline.eu/blog/tunnel-bim-model-ventilation-systems/) y [Shanghái](https://www.ifcvieweronline.eu/) proceden de IFC Viewer Online. Las imágenes de estación y túnel se optimizaron desde station-live-trains-1600x900.jpg, station-live-trains-3.jpg, station-live-trains-4.jpg y tunnel-at-work-1600x900.jpg en /blog/images/. La vista urbana procede de /images/home/ifc-viewer-online-shanghai-ifc-models-3d-city-map-1920.webp. Se usan copias locales WebP de ancho 640, 1200 y, en la galería, 1536 px. Las atribuciones y límites del modelo se detallan en [la verificación](docs/portfolio/05-verificacion.md).
+
+La portada utiliza geometría IFC procesada sin conexión. El tema sigue al sistema hasta que se pulsa el selector de la cabecera. La preferencia queda en localStorage bajo `joel-theme`. El [inventario de medios](docs/portfolio/09-archivo.md) recoge fuentes, comandos de generación, tratamiento visual y comprobaciones.
 
 ## Investigación y QA
 
@@ -26,5 +28,6 @@ Las capturas de [Tokio](https://www.ifcvieweronline.eu/blog/ifc-station-live-tra
 - [Contraste de fuentes](docs/portfolio/05-verificacion.md)
 - [Tipografía y criterio visual](docs/portfolio/06-tipografia-y-criterio.md)
 - [Mapa editorial](docs/portfolio/07-mapa-editorial.md)
+- [Dirección de arte y estudios de 2026](docs/portfolio/08-referencias-editoriales.md)
 - [Mediciones y capturas](docs/seo-baseline.md)
 - [Plan de búsqueda y contacto](docs/seo-90-days.md)

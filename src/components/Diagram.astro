@@ -11,7 +11,7 @@ const t = translator(es)
 const id = (part: string) => `drawing-${art}-${uid}-${part}`
 const paint = (part: string) => `url(#${id(part)})`
 const range = (n: number) => Array.from({ length: n }, (_, i) => i)
-const lime = '#bef86b'
+const highlight = '#ffbd83'
 const alt: Partial<Record<Illustration, string>> = {
   tanks: t('Two example tanks. TK-02 is 68% full. TK-01 has no reading.', 'Dos depósitos de ejemplo. TK-02 está al 68 %. TK-01 no tiene lectura.'),
   map: t('Illustrative network map. Pump P-07 by the river is in alarm.', 'Mapa ficticio de la red. La bomba P-07 junto al río está en alarma.'),
@@ -77,8 +77,8 @@ const trace = ['M50 229L66 221 82 227 98 206 114 214 130 188 146 193 162 163 178
             <path d="M-84 0V150a84 26 0 0 0 168 0V0Z" fill={paint('shell')} stroke="#abb8ba"/>
             {i === 1 && (
               <g>
-                <path d="M-84 48v102a84 26 0 0 0 168 0V48Z" fill={paint('liquid')} stroke={lime}/>
-                <ellipse cy="48" rx="84" ry="26" fill={lime} stroke="#d7ff99" stroke-width="2"/>
+                <path d="M-84 48v102a84 26 0 0 0 168 0V48Z" fill={paint('liquid')} stroke={highlight}/>
+                <ellipse cy="48" rx="84" ry="26" fill={highlight} stroke="#d7ff99" stroke-width="2"/>
                 <ellipse cy="48" rx="72" ry="21" stroke="#719946" opacity=".55"/>
               </g>
             )}
@@ -95,7 +95,7 @@ const trace = ['M50 229L66 221 82 227 98 206 114 214 130 188 146 193 162 163 178
               <path d="M-76 164V7q0 -9 8 -6M-59 171V14q0 -9 8 -6"/>
               {range(14).map(n => <path d={`M-76 ${10 + n * 11}l17 7`}/>)}
             </g>
-            <text y="245" text-anchor="middle" fill={i ? lime : '#d4dddf'}>
+            <text y="245" text-anchor="middle" fill={i ? highlight : '#d4dddf'}>
               {i ? t('TK-02 · 68%', 'TK-02 · 68 %') : t('TK-01 · No data', 'TK-01 · Sin dato')}
             </text>
           </g>
@@ -131,17 +131,17 @@ const trace = ['M50 229L66 221 82 227 98 206 114 214 130 188 146 193 162 163 178
           <circle cx={x} cy={y} r="5" fill="#131b1c" stroke="#c6d6d9" stroke-width="2"/>
         )}
         <g transform="translate(395 183)">
-          <circle r="49" fill={lime} fill-opacity=".08" stroke={lime} stroke-opacity=".42" stroke-dasharray="3 5"/>
-          <circle r="32" fill="#15191b" stroke={lime} stroke-width="2"/>
-          <circle r="24" fill={lime}/>
+          <circle r="49" fill={highlight} fill-opacity=".08" stroke={highlight} stroke-opacity=".42" stroke-dasharray="3 5"/>
+          <circle r="32" fill="#0a1828" stroke={highlight} stroke-width="2"/>
+          <circle r="24" fill={highlight}/>
           {range(5).map(n => (
-            <path transform={`rotate(${n*72})`} d="M0 -3Q-11 -7 -9 -15L-3 -18Q-6 -10 3 -5Z" fill="#15191b"/>
+            <path transform={`rotate(${n*72})`} d="M0 -3Q-11 -7 -9 -15L-3 -18Q-6 -10 3 -5Z" fill="#0a1828"/>
           ))}
-          <circle r="4.5" fill="#15191b"/>
-          <path d="M-23 -23L-85 -85H-115" stroke={lime} stroke-width="2"/>
+          <circle r="4.5" fill="#0a1828"/>
+          <path d="M-23 -23L-85 -85H-115" stroke={highlight} stroke-width="2"/>
         </g>
-        <rect x="74" y="71" width="207" height="54" rx="5" fill="#14191b" stroke={lime}/>
-        <text x="177" y="106" text-anchor="middle" fill={lime}>{t('P-07 · Alarm','P-07 · Alarma')}</text>
+        <rect x="74" y="71" width="207" height="54" rx="5" fill="#14191b" stroke={highlight}/>
+        <text x="177" y="106" text-anchor="middle" fill={highlight}>{t('P-07 · Alarm','P-07 · Alarma')}</text>
         <path d="M542 317l11 -39 11 39 -11 -7Z" fill="#d2dcde"/>
         <text x="553" y="269" text-anchor="middle" fill="#d2dcde">N</text>
       </g>
@@ -151,18 +151,18 @@ const trace = ['M50 229L66 221 82 227 98 206 114 214 130 188 146 193 162 163 178
       <g>
         {[15,16,17,18].map((hour,i) => (
           <g transform={`translate(${78 + i * 148} 0)`}>
-            <text y="65" text-anchor="middle" fill={i === 1 ? lime : '#ced7da'}>{hour}:00</text>
-            <path d="M0 82V301" stroke={i === 1 ? lime : '#536165'} stroke-dasharray="5 6"/>
+            <text y="65" text-anchor="middle" fill={i === 1 ? highlight : '#ced7da'}>{hour}:00</text>
+            <path d="M0 82V301" stroke={i === 1 ? highlight : '#536165'} stroke-dasharray="5 6"/>
           </g>
         ))}
         <path d="M45 83H555M45 194H555M45 301H555" stroke="#536165"/>
         <rect x="78" y="111" width="113" height="54" rx="4" fill={paint('hatch')} stroke="#819095"/>
         <path d="M134 138H210m-10 -9 10 9 -10 9" stroke="#dae1e2" stroke-width="3"/>
-        <rect x="226" y="111" width="122" height="54" rx="4" fill={lime}/>
-        <text x="287" y="146" text-anchor="middle" fill="#15191b">{t('Record','Anotar')}</text>
-        <rect x="374" y="219" width="124" height="54" rx="4" fill="#2c3c29" stroke={lime} stroke-width="2"/>
-        <text x="436" y="254" text-anchor="middle" fill={lime}>{t('Review','Revisar')}</text>
-        <path d="M287 165V238Q287 246 295 246H359m-10 -9 10 9 -10 9" stroke={lime} stroke-width="3"/>
+        <rect x="226" y="111" width="122" height="54" rx="4" fill={highlight}/>
+        <text x="287" y="146" text-anchor="middle" fill="#0a1828">{t('Record','Anotar')}</text>
+        <rect x="374" y="219" width="124" height="54" rx="4" fill="#2c3c29" stroke={highlight} stroke-width="2"/>
+        <text x="436" y="254" text-anchor="middle" fill={highlight}>{t('Review','Revisar')}</text>
+        <path d="M287 165V238Q287 246 295 246H359m-10 -9 10 9 -10 9" stroke={highlight} stroke-width="3"/>
       </g>
     )}
 
@@ -170,7 +170,7 @@ const trace = ['M50 229L66 221 82 227 98 206 114 214 130 188 146 193 162 163 178
       <g>
         <defs>
           <linearGradient id={id('under')} x2="0" y2="1">
-            <stop stop-color={lime} stop-opacity=".3"/><stop offset="1" stop-color={lime} stop-opacity="0"/>
+            <stop stop-color={highlight} stop-opacity=".3"/><stop offset="1" stop-color={highlight} stop-opacity="0"/>
           </linearGradient>
         </defs>
         <text x="49" y="54" fill="#e1e9e9">{t('Pressure','Presión')}</text>
@@ -180,8 +180,8 @@ const trace = ['M50 229L66 221 82 227 98 206 114 214 130 188 146 193 162 163 178
         {trace.map((d,i) => (
           <g>
             <path d={d + (i ? 'V270H370Z' : 'V270H50Z')} fill={paint('under')}/>
-            <path d={d} stroke={lime} stroke-width="3.5"/>
-            <circle cx={i ? 370 : 226} cy={i ? 128 : 142} r="6" stroke={lime} stroke-width="3" fill="#15191b"/>
+            <path d={d} stroke={highlight} stroke-width="3.5"/>
+            <circle cx={i ? 370 : 226} cy={i ? 128 : 142} r="6" stroke={highlight} stroke-width="3" fill="#0a1828"/>
           </g>
         ))}
         <text x="298" y="319" text-anchor="middle" fill="#d4dee0">{t('Missing samples', 'Sin muestras')}</text>
@@ -196,11 +196,11 @@ const trace = ['M50 229L66 221 82 227 98 206 114 214 130 188 146 193 162 163 178
           <g>
             <path d={`M${rows[j].join(' ')}L${row.slice().reverse().join(' ')}Z`} fill="#223232"/>
             <path d={row.map((p,i) => `M${rows[j][i]}L${p}`).join('')} stroke="#597074" stroke-width=".9"/>
-            <polyline points={row.join(' ')} stroke={j % 4 === 1 ? lime : '#96b5ae'} stroke-width={j % 4 === 1 ? 2 : 1}/>
+            <polyline points={row.join(' ')} stroke={j % 4 === 1 ? highlight : '#96b5ae'} stroke-width={j % 4 === 1 ? 2 : 1}/>
           </g>
         ))}
-        <path d="M69 203V67m-8 12 8 -12 8 12" stroke={lime} stroke-width="2"/>
-        <text x="92" y="84" fill={lime}>{t('Height', 'Altura')}</text>
+        <path d="M69 203V67m-8 12 8 -12 8 12" stroke={highlight} stroke-width="2"/>
+        <text x="92" y="84" fill={highlight}>{t('Height', 'Altura')}</text>
       </g>
     )}
 
@@ -225,7 +225,7 @@ const trace = ['M50 229L66 221 82 227 98 206 114 214 130 188 146 193 162 163 178
               <g filter={i ? paint('blur') : undefined}>
                 <path d="M-79 -39Q-66 -69 -38 -80L-14 -53Q-44 -37 -54 -14Z" fill="#fbffff"/>
                 <path d="M-30 -82Q-18 -86 -7 -86L7 -64 -7 -57Z" fill="#fbffff"/>
-                <path d="M-96 30Q-65 90 44 79Q-4 93 -73 76Z" fill={lime} opacity=".68"/>
+                <path d="M-96 30Q-65 90 44 79Q-4 93 -73 76Z" fill={highlight} opacity=".68"/>
                 <path d="M83 -49Q103 -10 82 49Q88 5 83 -49" fill="#c6dbdf"/>
               </g>
             </g>
@@ -240,13 +240,13 @@ const trace = ['M50 229L66 221 82 227 98 206 114 214 130 188 146 193 162 163 178
     {art === 'qr' && (
       <g>
         <path d="M216 53H600V360H216Z" fill="#e5eaeb"/>
-        <path d="M216 53H600V125H288V360H216Z" fill={lime}/>
-        <path d="M216 89H288M216 75V103M288 75V103" stroke="#15191b" stroke-width="2"/>
-        {[234,252,270].map(x => <path d={`M${x} 82v14`} stroke="#15191b" stroke-width="2"/>)}
-        <path d="M174 150H191L221 103" stroke={lime} stroke-width="2"/>
-        <text x="35" y="155" fill={lime}>{t('Clear zone','Margen')}</text>
+        <path d="M216 53H600V125H288V360H216Z" fill={highlight}/>
+        <path d="M216 89H288M216 75V103M288 75V103" stroke="#0a1828" stroke-width="2"/>
+        {[234,252,270].map(x => <path d={`M${x} 82v14`} stroke="#0a1828" stroke-width="2"/>)}
+        <path d="M174 150H191L221 103" stroke={highlight} stroke-width="2"/>
+        <text x="35" y="155" fill={highlight}>{t('Clear zone','Margen')}</text>
         <text x="35" y="191" fill="#dae3e4">{t('4 modules','4 módulos')}</text>
-        <g fill="#15191b" transform="translate(288 125) scale(18)" shape-rendering="crispEdges">
+        <g fill="#0a1828" transform="translate(288 125) scale(18)" shape-rendering="crispEdges">
           <path d="M0 0h7v7H0ZM1 1v5h5V1ZM2 2h3v3H2Z" fill-rule="evenodd"/>
           <path d="M8 0h2v1H9v2H8ZM11 0h1v2h2v2h-1V3h-2ZM15 0h3v1h-1v2h-2ZM8 4h3v1h2v1h-3V5H8ZM14 5h2v2h-2ZM17 4h1v4h-1ZM8 6h1v3H6V8h2ZM0 8h3v1H2v1H0ZM4 8h1v2H4ZM10 7h3v2h-2V8h-1ZM14 8h2v2h-1v1h-1ZM3 10h1v3H2v-2h1ZM5 11h3v2H6v-1H5ZM8 10h2v1H8ZM11 10h2v1h-1v2h-2v-1h1ZM16 11h2v1h-1v2h-1Z"/>
         </g>
@@ -256,6 +256,6 @@ const trace = ['M50 229L66 221 82 227 98 206 114 214 130 188 146 193 162 163 178
 )}
 
 <style>
-  .diagram { display:block; width:100%; height:auto; background:#15191b; }
+  .diagram { display:block; width:100%; height:auto; background:#0a1828; }
   text { font:600 23px/1.2 system-ui, sans-serif; font-variant-numeric:tabular-nums; }
 </style>

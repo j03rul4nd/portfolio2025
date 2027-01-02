@@ -1,68 +1,114 @@
 ---
-import {translator,route,agv,product} from '../data/site'
+import {translator,route,product} from '../data/site'
 import {pages,type Page} from '../data/pages'
 import {work} from '../data/work'
 import Arrow from './Arrow.astro'
 import Warehouse from './Warehouse.astro'
 import Scene from './Scene.astro'
-import Diagram from './Diagram.astro'
-import Model from './Model.astro'
+import Vela from './Vela.astro'
+import Icon from './Icon.astro'
+import Film from './Film.astro'
+import Plate from './Plate.astro'
 interface Props { es:boolean; page:Page }
 const {page,es}=Astro.props
 const t=translator(es)
 const url=(p:string)=>route(es,p)
-const [,fleet,ingreen,bim,maps]=work(es)
+const [ifc,fleet,ingreen]=work(es)
 ---
-<section class="hero">
-  <div class="pitch">
-    <p class="eyebrow">Industrial IoT <span> / </span> BIM <span> / </span> GIS</p>
-    <h1>{page.title}<em>.</em></h1>
-    <p class="intro">{page.intro.split('IFC Viewer Online')[0]}<a href={url('/projects/ifc-viewer-online/')}>IFC Viewer Online</a>{page.intro.split('IFC Viewer Online')[1]}</p>
-    <div class="actions">
-      <a class="button" href={agv} data-project="agv">{t('Open 3D warehouse','Abrir almacén 3D')} <Arrow angle={-45}/></a>
-      <a class="quiet" href={url(fleet.path)}>{t('How it works','Cómo funciona')} <Arrow/></a>
+<section class="hero night">
+  <div class="wrap spread">
+    <div class="pitch">
+      <h1>Joel Benítez <em>Donari</em> <span>{page.title}</span></h1>
+      <p>{t('I work in R&D at','Trabajo en I+D en')} <a href={url(ingreen.path)}>Ingreen</a>{t(' and I’m the creator of ',' y soy el creador de ')}<a href={url(ifc.path)}>IFC Viewer Online</a>.</p>
+      <Film es={es}/>
     </div>
+    <Vela es={es}/>
+    <a class="scroll" href="#work"><Icon name="down" size={18}/>{t('Selected work','Proyectos seleccionados')}</a>
   </div>
-  <Warehouse es={es}/>
 </section>
-<section class="block" id="work">
+<section class="chapter" id="work">
   <div class="section-top">
-    <h2>{t('Selected work','Proyectos destacados')}</h2>
-    <a class="quiet" href={url('/projects/')}>{t('All projects','Ver todos')} <Arrow/></a>
+    <p class="eyebrow">{t('Independent product','Producto propio')} / BIM · GIS</p>
+    <a class="quiet" href={url('/projects/')}>{t('All projects','Todos los proyectos')} <Arrow/></a>
   </div>
   <div class="feature">
-    <Scene es={es} cover />
+    <h2>IFC Viewer <em>Online</em></h2>
     <div>
-      <p class="eyebrow">{t('Independent product','Producto propio')}</p>
-      <h3>IFC Viewer Online</h3>
-      <p>{t('Look beneath a Tokyo street, find a fan in a tunnel or line up three towers in Shanghai. I built a browser-based BIM viewer that lets you move from a city map down to the properties of one component.', 'Mira bajo una calle de Tokio, localiza un ventilador en un túnel o sitúa tres torres en Shanghái. Creé un visor BIM para pasar del mapa de una ciudad a las propiedades de una pieza en el navegador.')}</p>
+      <p>{t('Someone sends you a new tunnel model before a meeting. You need the power rating of one fan. I built a viewer that lets you open the IFC file, find the fan and check its properties in a browser.', 'Te llega una revisión del túnel antes de una reunión. Solo necesitas saber la potencia de un ventilador. Creé un visor para abrir el IFC, localizar la pieza y consultar su ficha desde el navegador.')}</p>
       <div class="actions">
-        <a class="textlink" href={url('/projects/ifc-viewer-online/')}>{t('Inside the product','Cómo lo construí')} <Arrow/></a>
-        <a class="quiet" data-project="ifc" href={product+url('/')}>{t('Open viewer','Abrir visor')} <Arrow angle={-45}/></a>
+        <a class="textlink" href={url(ifc.path)}>{t('Find the fan','Buscar el ventilador')} <Arrow/></a>
+        <a class="quiet" data-project="ifc" href={product+url('/')}>{t('Open viewer','Abrir el visor')} <Arrow angle={-45}/></a>
       </div>
     </div>
   </div>
-  <div class="tiles">
-    {[ingreen,maps,bim].map(item=><a href={url(item.path)}>
-      <div class="tile-art">{item.id==='bim'?<Model es={es} building/>:<Diagram es={es} art={item.art} uid={item.id}/>}</div>
-      <p class="micro">{item.company}</p>
-      <h3>{item.title}<Arrow angle={-45} size={23}/></h3>
-      <p>{item.id==='bim'?t('Keeping a selected part in view while the renderer skips unnecessary geometry.', 'Mantener una pieza a la vista mientras el motor descarta geometría innecesaria.'):item.intro}</p>
-    </a>)}
+  <Scene es={es} cover/>
+</section>
+<section class="block split research">
+  <div>
+    <p class="eyebrow">{t('Industrial IoT / R&D','IoT industrial / I+D')}</p>
+    <h2>Ingreen <em>Innovación</em></h2>
+    <p>{t('At Ingreen I connect industrial signals to 3D models. One of the hardest things to show on screen is silence. If a level sensor stops transmitting, the last reading can still look entirely plausible.', 'En Ingreen conecto señales industriales con modelos 3D. Una de las cosas más difíciles de representar es el silencio. Si un sensor deja de transmitir, la última lectura puede seguir pareciendo válida.')}</p>
+    <a class="textlink" href={url(ingreen.path)}>{t('When a sensor goes quiet','Qué hago si se pierde la señal')} <Arrow/></a>
+  </div>
+  <a href={url(ingreen.path)}><Plate id="ingreen" es={es} thumb/><span class="caption">{t('Independent simulation · Tank 02','Simulación propia · Depósito 02')}</span></a>
+</section>
+<section class="block split fleet">
+  <Warehouse es={es}/>
+  <div>
+    <p class="eyebrow">{t('Simulation / Logistics','Simulación / Logística')}</p>
+    <h2>{t('Six vehicles,','Seis vehículos,')} <em>{t('three heading to D2','tres hacia D2')}</em></h2>
+    <p>{t('Vehicles 01, 03 and 04 are all heading to the same dock. Before changing the dispatch order, I want to know which of them are still picking. Select a vehicle to see its mission.', 'Los vehículos 01, 03 y 04 van al mismo muelle. Antes de cambiar el orden de las expediciones, quiero saber cuáles siguen entre las estanterías. Selecciona uno para ver su misión.')}</p>
+    <a class="textlink" href={url(fleet.path)}>{t('Follow a mission','Seguir una misión')} <Arrow/></a>
   </div>
 </section>
-<section class="block split">
-  <div><p class="eyebrow">IFC 4.3 · #1087</p>
-  <h2>{t('Why did a road change a pipe check?', '¿Por qué una carretera cambió la validación de una tubería?')}</h2></div>
-  <div><p>{t('A user reported a false warning in IFC Viewer Online. I had already fixed the pipe. What I missed was the road. Here’s how I narrowed the rule and tested both sides of it.', 'Un usuario señaló un aviso incorrecto en IFC Viewer Online. Ya había corregido el caso de la tubería. Se me había escapado la carretera. Así acoté la regla y probé cuándo debía saltar el aviso.')}</p>
-  <a class="textlink" href={url('/impact/')}>{t('Read the decision','Ver la decisión')} <Arrow/></a></div>
-</section>
 <section class="block">
-  <div class="section-top"><h2>{t('Engineering notes','Notas de ingeniería')}</h2><a class="quiet" href={url('/blog/')}>{t('All notes','Ver todas')} <Arrow/></a></div>
+  <div class="section-top"><h2>{t('Engineering','Notas de')} <em>{t('notes','ingeniería')}</em></h2><a class="quiet" href={url('/blog/')}>{t('All notes','Ver todas')} <Arrow/></a></div>
+  <a class="row" href={url('/impact/')}><span class="micro">IFC 4.3 / #1087</span><h3>{t('A pipe passed validation until I added a road','La tubería pasaba la prueba hasta que añadí una carretera')}</h3><Arrow/></a>
   {pages(es).filter(p=>p.guide).map(p=><a class="row" href={url(p.path)}><span class="micro">{p.guide==='inspect-ifc'?'BIM / IFC':'IoT / Three.js'}</span><h3>{p.title}</h3><Arrow/></a>)}
 </section>
-<section class="block split">
-  <h2>{t('From the factory floor to the browser','De la planta industrial al navegador')}</h2>
-  <div><p>{t('I trained in automation and robotics. The habit that stayed with me is tracing a signal back to its source. Today I use it to design software at Ingreen and build products of my own.', 'Me formé en automatización y robótica. Conservo la costumbre de seguir cada señal hasta su origen. Hoy la aplico al diseño de software en Ingreen y al desarrollo de mis propios productos.')}</p>
-  <a class="textlink" href={url('/about/')}>{t('My path into engineering','Mi trayectoria')} <Arrow/></a></div>
-</section>
+<style>
+  .hero{position:relative;isolation:isolate;overflow:clip;display:grid;align-items:center;margin-inline:calc((100% - 100vw)/2);background:radial-gradient(ellipse 52% 62% at 75% 51%,#24598388,transparent 90%),linear-gradient(112deg,var(--veil) 18%,var(--sky) 70%,var(--veil))}
+  .hero:before{content:'';position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(90deg,transparent 23%,#3679ac 55%,#255170);mask: url('/art/sea.webp') 50% 50% / 100% 100% luminance;z-index:-1}
+  .hero:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 63%,var(--veil) 98%);z-index:-1}
+  .spread{position:relative;display:grid;grid-template-columns:minmax(0,45%) minmax(0,55%);align-items:center;padding-top:var(--header);min-height:min(100svh,1120px)}
+  .spread:before{content:'';position:absolute;bottom:3.64rem;left:0;right:0;height:1px;background:var(--line)}
+  .pitch{padding-block:3rem 6rem;position:relative;z-index:1}
+  h1{font-size:clamp(4.5rem,min(10vw,16svh),10.75rem);letter-spacing:-.043em;line-height:.89;text-wrap:initial}
+  h1 em{display:block;color:var(--tint)}
+  h1 span,.pitch p{display:block;font:435 clamp(1.05rem,1.48vw,1.44rem)/1.44 Inter,sans-serif;letter-spacing:-.025em;max-width:34ch;text-wrap:pretty}
+  h1 span{margin-top:clamp(1.6rem,2.4vw,2.6rem)}
+  .pitch p{margin-top:.45rem;color:var(--muted);font-size:clamp(1rem,1.2vw,1.22rem);max-width:34ch}
+  .pitch p a{text-decoration:underline;text-underline-offset:.2em;text-decoration-color:var(--line)}
+  .scroll{position:absolute;bottom:0;display:flex;align-items:center;gap:.8rem;height:3.64rem;font-size:.88rem}
+  .chapter{padding-block:clamp(3rem,7vw,7.5rem)}
+  .chapter .eyebrow{margin:0}
+  .feature{grid-template-columns:1fr 1fr;gap:6%;margin-bottom:3rem}
+  .feature h2{font-size:clamp(4.75rem,8vw,9rem);line-height:.96}
+  .actions{margin-top:.9rem}
+  .split h2{margin-bottom:1.55rem}
+  .split{align-items:center}
+  .fleet{grid-template-columns:1.3fr 1fr}
+  .caption{display:block;margin-top:.7rem;font-size:.82rem;color:var(--muted)}
+  @media(max-width:1000px){
+    .pitch{max-width:89%}.spread{min-height:min(750px,95svh)}
+    .spread:before{bottom:5.25rem}
+    .scroll{height:5.25rem}
+  }
+  @media(max-width:860px){.fleet,.feature{grid-template-columns:1fr}.feature{gap:1.6rem}.feature h2{font-size:clamp(3rem,10vw,5rem)}.fleet>div{order:-1}}
+  @media(max-width:740px){
+    .spread{grid-template-columns:100%;padding-top:calc(var(--header) + 1.4rem);min-height:min(100svh,850px)}
+    .pitch{padding:0;max-width:none}
+    h1{font-size:clamp(3.1rem,15.2vw,6.6rem);line-height:.96}
+    h1 em{display:inline}
+    .spread{grid-template-rows:auto 1fr;padding-top:calc(var(--header) + clamp(1.4rem,5svh,3.8rem))}
+    h1 span,.pitch p{font-size:1rem;line-height:1.42;max-width:36ch}
+    h1 span{margin-top:1.1rem}
+    .pitch p{margin-top:.28rem;font-size:.94rem}
+    .scroll,.spread:before{display:none}
+    .hero{background:radial-gradient(ellipse 75% 37% at 55% 65%,#21547d88,transparent),var(--veil)}
+    .hero:before{height:37%;background:#428ed0}
+    .hero:after{background:linear-gradient(transparent 76%,var(--veil) 90%)}
+    .feature{margin-bottom:1.5rem}
+    .chapter .section-top{gap:.1rem}
+  }
+</style>

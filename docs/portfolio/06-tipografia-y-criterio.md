@@ -2,7 +2,9 @@
 
 Revisión de diseño del 2 de enero de 2027. El lector de referencia es un CTO que dispone de un minuto o un ingeniero que llega desde una consulta concreta. La primera persona debe poder abrir una prueba de producto y contactar. La segunda debe poder seguir un ejemplo sin conocer a Joel.
 
-## Decisiones de lectura
+## Primera iteración de lectura
+
+La versión de trabajo descrita en este apartado se conserva para comparar los criterios. En la revisión posterior se sustituyeron la tipografía de titulares, la portada, la paleta y la organización de los casos. Las [decisiones vigentes](08-referencias-editoriales.md) se acompañan de [capturas y pruebas](../seo-baseline.md).
 
 - **Una idea por nivel.** El H1 de la portada nombra la especialidad. La primera frase identifica a quién sirve el software. El segundo enunciado separa la I+D en Ingreen del producto propio. El lector puede abrir el visor desde ese texto. En los casos, el primer párrafo parte de una decisión del usuario y la presentación del rol aparece antes del análisis. La guía de [estructura de GOV.UK](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/tone-of-voice/clear-structure/) recomienda adelantar lo importante para facilitar el barrido visual.
 - **Una familia de lectura.** Inter variable en WOFF2 local para el alfabeto latino, con una familia de sistema de reserva. El cuerpo usa peso 400, los títulos 560–590 y las acciones 550–620. La negrita de 650 se reserva a identificadores y diferencias que cambian una tarea, por ejemplo el nombre del muro. La tipografía monoespaciada distingue datos breves y código. En lectura larga, mantener el espaciado natural de las letras. En la portada se pasó de −0,062 em a −0,044 em y de 1,035 a 1,07 de interlineado para separar mejor palabras y renglones.

@@ -1,7 +1,7 @@
 ---
 import Model from './Model.astro'
 import {translator} from '../data/site'
-const {es}=Astro.props
+const {es,eager=false}=Astro.props
 const t=translator(es)
 const vehicles=[
   [49.79,36.66,36,'D2'],[51.96,51.67,61,'D3'],[45.21,60.34,50,'D2'],
@@ -10,7 +10,7 @@ const vehicles=[
 ---
 <figure class="warehouse" aria-label={t('Explore six simulated vehicles','Explora seis vehículos simulados')}>
   <div class="drawing">
-    <Model es={es} eager />
+    <Model es={es} eager={eager} />
     {vehicles.map(([x,y,level,dock],i)=>
       <div class="vehicle" style={`left:${x}%;top:${y}%`}>
         <input type="radio" name="vehicle" id={'v'+i} checked={i===2} aria-label={`AGV-0${i+1}, ${level}%, ${dock}`} />
@@ -37,9 +37,9 @@ const vehicles=[
   input{opacity:0}
   label{display:grid;place-items:center;cursor:pointer}
   label span{width:12px;aspect-ratio:1;border-radius:50%;background:#fafcf9;border:3px solid #222831;box-shadow:0 0 0 1px #fff9}
-  input:focus-visible+label span,input:checked+label span,label:hover span{width:17px;background:var(--accent);box-shadow:0 0 0 2px var(--accent),0 0 0 7px #baff6a46}
+  input:focus-visible+label span,input:checked+label span,label:hover span{width:17px;background:var(--accent);box-shadow:0 0 0 2px var(--accent),0 0 0 7px #ffbd8346}
   input:focus-visible+label{outline:2px solid white;outline-offset:3px;border-radius:50%}
-  .callout{position:absolute;width:max-content;max-width:45vw;display:none;pointer-events:none;bottom:54px;left:28px;background:#101416f5;border:1px solid #99c765;border-radius:8px;grid-template-columns:1fr auto;gap:.45rem 1rem;padding:.8rem 1rem;box-shadow:0 9px 28px #0005;font:500 .84rem var(--mono);white-space:nowrap;z-index:2}
+  .callout{position:absolute;width:max-content;max-width:45vw;display:none;pointer-events:none;bottom:54px;left:28px;background:#101416f5;border:1px solid var(--accent);border-radius:2px;grid-template-columns:1fr auto;gap:.45rem 1rem;padding:.8rem 1rem;box-shadow:0 9px 28px #0005;font:500 .84rem var(--mono);white-space:nowrap;z-index:2}
   .callout:before{content:'';position:absolute;left:-30px;bottom:-55px;width:1px;height:62px;background:var(--accent);transform-origin:bottom;transform:rotate(28deg)}
   .callout.flip{left:auto;right:28px}
   .callout.flip:before{left:auto;right:-30px;transform:rotate(-28deg)}
@@ -66,4 +66,9 @@ const vehicles=[
   }
   @media(min-width:601px) and (max-width:860px){.warehouse:before{inset:-10% -3% 0}}
   @media(max-width:360px){.callout{padding:.44rem;gap:.24rem .35rem;font-size:.73rem}.callout small{font-size:.72rem}}
+  @media(prefers-reduced-motion:no-preference){
+    label span{transition:box-shadow .3s,width .3s}
+    input:checked~.callout{animation:rise .32s var(--ease)}
+    @keyframes rise{from{opacity:0;transform:translateY(8px)}}
+  }
 </style>

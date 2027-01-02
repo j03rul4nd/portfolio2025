@@ -43,6 +43,20 @@ try {
   await p.keyboard.press('Tab')
   await p.keyboard.press('Enter')
   assert.equal(new URL(p.url()).hash,'#main')
+  await p.locator('.mode').click()
+  assert.equal(await p.locator('html').getAttribute('data-theme'),'dark')
+  await p.locator('.menu-toggle').click()
+  assert.ok(await p.locator('#navigation').isVisible())
+  await p.keyboard.press('Escape')
+  assert.ok(!await p.locator('#navigation').isVisible())
+  await p.locator('.reel').click()
+  assert.ok(await p.locator('dialog').isVisible())
+  await p.keyboard.press('Escape')
+  assert.ok(await p.locator('video').evaluate(video=>video.paused))
+  for(const i of [1,2,0]){
+    await p.locator('label[for="layer-'+i+'"]').click()
+    assert.ok(await p.locator('#layer-'+i).isChecked())
+  }
   await p.locator('#v2').focus()
   await p.keyboard.press('ArrowRight')
   assert.ok(await p.locator('#v3').isChecked())
@@ -52,6 +66,7 @@ try {
   }
   await p.locator('.switch [lang=es]').click()
   await p.waitForURL(base+'/es/')
+  assert.equal(await p.locator('.mode').getAttribute('aria-pressed'),'true')
   await p.locator('.feature .textlink').click()
   await p.waitForURL(base+'/es/projects/ifc-viewer-online/')
   await p.goBack()

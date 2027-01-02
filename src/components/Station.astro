@@ -21,11 +21,11 @@ const states=[
 <style>
   figure{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:1.75rem}
   div{display:none;order:2;width:100%;margin-top:.65rem}
-  img{width:100%;display:block;height:auto;border-radius:.65rem}
-  label{cursor:pointer;min-height:44px;padding:.7rem 1rem;border:1px solid var(--line);border-radius:3rem;font-size:.87rem}
+  img{width:100%;display:block;height:auto;border-radius:0}
+  label{cursor:pointer;min-height:44px;padding:.7rem 1rem;border:1px solid var(--line);border-radius:0;font-size:.87rem}
   input:checked+label{color:var(--accent);border-color:var(--accent)}
   input:checked+label+div{display:block}
-  input:focus-visible+label{outline:2px solid white;outline-offset:3px}
+  input:focus-visible+label{outline:2px solid currentColor;outline-offset:3px}
   figure div p{font-size:.98rem;margin:.75rem 0 0}
   figcaption{order:3;color:var(--muted);font-size:.74rem}
 </style>

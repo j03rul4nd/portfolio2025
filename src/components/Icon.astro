@@ -1,0 +1,43 @@
+---
+type Glyph='facade'|'slabs'|'pipe'|'orbit'|'play'|'dismiss'|'theme'|'expand'|'down'|'menu'|'back'
+const {name,size=24}=Astro.props as {name:Glyph,size?:number}
+const shapes:Record<Glyph,string[]> = {
+  facade:['M4 20V7l10-4 6 3v14H4ZM14 3v17','M7 10l4-1.5M7 14l4-1.5M7 18l4-1.5'],
+  slabs:['m3 16 9 4.5 9-4.5','m3 12 9 4.5 9-4.5','M3 8l9-4.5L21 8l-9 4.5Z'],
+  pipe:['M3 6h9q5 0 5 5v10M3 10h8q2 0 2 2v9','M6 4v8M10.8 17h8.4'],
+  orbit:['M5.2 16.9C-3 13 4 7 12 7c12 0 14 9 1 11H9','m12 15-3 3 3 3M12 3v8'],
+  play:['M7 4.5 20 12 7 19.5Z'],
+  dismiss:['M5 5l14 14','M19 5 5 19'],
+  theme:['M17 16A8 8 0 0 1 8 5a8.3 8.3 0 1 0 11 10Z','M16 3v6m-3-3h6M21 9v2m-1-1h2'],
+  expand:['M4 10V4h6M14 20h6v-6','M14 4h6v6M4 14v6h6'],
+  down:['M12 2v19','m5 14 7 7 7-7'],
+  menu:['M2 9h20','M2 15h20'],
+  back:['M3 12h18','m10 5-7 7 7 7']
+}
+---
+<svg aria-hidden="true" class={'glyph '+name} viewBox="0 0 24 24" width={size} height={size} stroke="currentColor" fill="none" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  {shapes[name].map(d=><path d={d}/>)}
+  {name==='theme'&&<g><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g>}
+</svg>
+<style is:global>
+  .glyph path,.glyph{transform-origin:center}
+  .glyph.play{fill:currentColor;stroke-width:1}
+  [aria-expanded=true] .menu path:first-child{transform:translateY(3px) rotate(45deg);transform-origin:12px 9px}
+  [aria-expanded=true] .menu path:last-child{transform:translateY(-3px) rotate(-45deg);transform-origin:12px 15px}
+  .theme g,[aria-pressed=true] .theme>path{display:none}
+  [aria-pressed=true] .theme g{display:block}
+  @media(prefers-reduced-motion:no-preference){
+    .glyph,.glyph path{transition:transform .35s var(--ease),stroke-dashoffset .45s var(--ease)}
+    :is(button,a):active .glyph{scale:.9}
+    :is(button,a):hover .dismiss{transform:rotate(90deg)}
+    button:hover .orbit{transform:rotate(-25deg)}
+    button:hover .theme{transform:rotate(24deg)}
+    :is(a,button):hover .expand{transform:scale(1.16)}
+    a:hover .down{transform:translateY(5px)}
+    label:hover .slabs path:first-child{transform:translateY(2px)}
+    label:hover .slabs path:last-child{transform:translateY(-2px)}
+    :is(.pipe,.facade) path:last-child{stroke-dasharray:36}
+    label:hover :is(.pipe,.facade) path:last-child,input:checked+label :is(.pipe,.facade) path:last-child{animation:trace .65s var(--ease)}
+    @keyframes trace{from{stroke-dashoffset:36}}
+  }
+</style>

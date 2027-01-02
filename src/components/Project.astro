@@ -1,15 +1,24 @@
 ---
 import {type Case, translator, decisions, github, route, product, tokyo} from '../data/site'
-import Diagram from './Diagram.astro'
+import Plate from './Plate.astro'
 import Scene from './Scene.astro'
 import Warehouse from './Warehouse.astro'
 import Arrow from './Arrow.astro'
-import Model from './Model.astro'
 import Fan from './Fan.astro'
 import Station from './Station.astro'
 interface Props { es:boolean; project:Case }
 const {es,project:p}=Astro.props
 const t=translator(es)
+const cases:Record<string,[string,string]>={
+  ifc:[t('From a user report to a fix','Del aviso de un usuario a la corrección'), t('What stays local?', '¿Qué se queda en el dispositivo?')],
+  agv:[t('Simulating a shift','Simular un turno'),t('Before taking it onto the floor','Antes de llevarlo a planta')],
+  ingreen:[t('The link between a sensor and its model','El vínculo entre el sensor y su modelo'),t('Why ten seconds?', '¿Por qué diez segundos?')],
+  bim:[t('Designing selection in 3D','La selección de piezas en 3D'),t('Out of sight, still in memory','Fuera de la vista, todavía en memoria')],
+  maps:[t('A map integrators can configure','Un mapa que el integrador puede configurar'),t('Two swapped identifiers','Dos identificadores intercambiados')],
+  schedule:[t('Designing the calendar','Diseñar el calendario'),t('Five minutes later','Cinco minutos después')],
+  zent:[t('From MQTT to Grafana','De MQTT a Grafana'),t('When readings stop','Cuando dejan de llegar las lecturas')]
+}
+const [contribution,limit]=cases[p.id]
 ---
 <article>
   <div class="case-top">
@@ -19,21 +28,18 @@ const t=translator(es)
       <p class="intro">{p.intro}</p>
       <a class="button" href={p.href}>{p.action} <Arrow angle={p.href.startsWith('http')?-45:0}/></a>
     </div>
-    {p.id==='ifc'?<Scene es={es} eager/>:p.id==='agv'?<Warehouse es={es}/>:<figure>
-      {p.art==='building'?<Model es={es} building eager/>:<Diagram art={p.art} es={es} uid={p.id}/>}
-      <figcaption class="micro">{t('Illustrative example','Ejemplo ilustrativo')}</figcaption>
-    </figure>}
+    {p.id==='ifc'?<Scene es={es} eager/>:p.id==='agv'?<Warehouse es={es} eager/>:<Plate es={es} id={p.id} eager/>}
   </div>
   <div class="facts"><span>{p.company}</span><span>{p.role}</span></div>
   <section class="split contribution">
-    <h2>{t('My contribution','Mi aportación')}</h2>
+    <h2>{contribution}</h2>
     <p>{p.contribution}</p>
   </section>
   {p.id==='ifc'&&<Fan es={es}/>}
   <div class="prose">
     <h2>{p.question}</h2><p>{p.decision}</p>
     {p.id==='ifc'&&<a href={decisions}>{t('Engineering decision D-16','Decisión de ingeniería D-16')} ↗</a>}
-    <h2>{p.id==='ifc'?t('What stays local?', '¿Qué se queda en el dispositivo?'):t('What I would verify','Qué comprobaría')}</h2>
+    <h2>{limit}</h2>
     <p>{p.limit}</p>
     {p.id==='maps'&&<>
       <h2>{t('Industry context','Contexto industrial')}</h2>

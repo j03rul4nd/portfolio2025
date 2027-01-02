@@ -16,25 +16,25 @@ export function notes(es: boolean): Note[] {
   return [
     {
       slug: 'terrain3dmap',
-      title: t('How steep is that ridge in Three.js?', '¿Qué pendiente tiene esa cresta en Three.js?'),
+      title: t('Drawing the ridges of Niseko in Three.js', 'El relieve de Niseko en Three.js'),
       intro: t(
-        'A ski trip to Niseko led me to build a 3D terrain viewer. One setting can make the same hillside look twice as steep.',
-        'Al preparar un viaje de esquí a Niseko, creé un visor de terreno 3D. Un solo ajuste puede hacer que una ladera parezca el doble de empinada.'
+        'I built a terrain viewer for a ski trip to Niseko, Japan. Exaggerating the height brought out small valleys and made every slope look steeper.',
+        'Creé un visor de terreno al preparar un viaje de esquí a Niseko. Al exagerar la altura se distinguían mejor los valles y aumentaba la pendiente aparente.'
       ),
       art: 'terrain',
       sections: [
         [
-          t('Start with a flat grid', 'El punto de partida es una cuadrícula plana'),
+          t('A mountain starts as a plane', 'De un plano a una montaña'),
           t(
-            'I wanted to see how the ridges around Niseko fit together. I divided a plane into a grid in Three.js. For each vertex, the shader samples the red channel of a texture, multiplies it by a scale factor and moves the vertex along its normal.',
-            'Quería entender cómo se enlazan las crestas de Niseko. Dividí un plano en una cuadrícula en Three.js. Para cada vértice, el shader lee el canal rojo de una textura, lo multiplica por un factor de escala y desplaza el vértice en la dirección de su normal.'
+            'In Three.js I divided a plane into a grid and laid a texture over it. My vertex shader reads the red channel at each point. A sample of 0.5, multiplied by a displacement scale of 3, lifts that vertex 1.5 scene units above the plane.',
+            'En Three.js dividí un plano en una cuadrícula y le apliqué una textura. El shader de vértices lee el canal rojo en cada punto. Si la muestra vale 0,5 y la escala de desplazamiento es 3, ese vértice se eleva 1,5 unidades sobre el plano.'
           )
         ],
         [
-          t('Keep the camera still', 'Deja la cámara quieta'),
+          t('Try the same view at two scales', 'La misma ladera a dos escalas'),
           t(
-            'Double the displacement scale and the vertical difference between two points doubles. Their horizontal separation stays fixed. That makes a shallow valley easier to spot. To measure a slope, I’d first need to decode the source elevations and put all three axes in the same units.',
-            'Si duplicas la escala de desplazamiento, se duplica el desnivel entre dos puntos. La distancia horizontal sigue igual. Así se distingue mejor un valle poco profundo. Para medir una pendiente, primero tendría que decodificar las cotas originales y expresar los tres ejes en las mismas unidades.'
+            'Keep the camera still and move Displacement Scale from 3 to 6. The rise between two points doubles while the horizontal distance stays fixed. I use that setting to read the shape of the terrain. Measuring a slope would require elevation data and a common unit for all three axes.',
+            'Deja la cámara quieta y sube Displacement Scale de 3 a 6. El desnivel entre dos puntos se duplica y la distancia horizontal sigue igual. Ese ajuste me sirve para explorar las formas del terreno. Para medir una pendiente necesitaría las cotas y una misma unidad en los tres ejes.'
           )
         ]
       ],
@@ -44,25 +44,25 @@ export function notes(es: boolean): Note[] {
     },
     {
       slug: 'pbr-editor',
-      title: t('What makes a PBR material look rough?', '¿Qué hace que un material PBR parezca rugoso?'),
+      title: t('Reading a PBR material by its reflection', 'Lo que revela un reflejo en un material PBR'),
       intro: t(
-        'I built a Three.js material editor to preview textures. Here’s how I separate the effects of roughness, normal maps and displacement.',
-        'Creé un editor de materiales en Three.js para probar texturas. Así distingo el efecto de la rugosidad, el mapa de normales y el desplazamiento.'
+        'Under the same light, one sphere reflects a crisp rectangle. On the other its edges dissolve. That’s how I judge roughness in my Three.js editor.',
+        'Con la misma luz, una esfera refleja un rectángulo nítido. En la otra se difuminan los bordes. Así ajusto la rugosidad en mi editor de Three.js.'
       ),
       art: 'pbr',
       sections: [
         [
-          t('Follow one reflection', 'Sigue un reflejo'),
+          t('Hold the light still', 'Mantén fija la iluminación'),
           t(
-            'Start with the metal panel in the editor. Pick a bright reflection, keep the camera and lighting fixed, then increase roughness. Watch the highlight spread across the surface. The metalness setting can stay exactly where it is.',
-            'Empieza con la chapa metálica del editor. Elige un reflejo intenso, mantén fijas la cámara y la iluminación y aumenta la rugosidad. Fíjate en cómo se extiende el brillo por la superficie. Puedes dejar la metalicidad tal como está.'
+            'Choose the metal texture, stop the rotation and pick a reflection you can recognise. Increase roughness without touching metalness. Watch the highlight spread. If the surface barely changes, look at the roughness map. Three.js multiplies the slider value by the green channel of that texture.',
+            'Elige la textura de metal, detén el giro y busca un reflejo fácil de reconocer. Sube la rugosidad sin tocar la metalicidad. El brillo se extiende por la superficie. Si apenas ves diferencia, revisa el mapa de rugosidad. Three.js multiplica el valor del control por el canal verde de esa textura.'
           )
         ],
         [
-          t('Check the silhouette', 'Mira el contorno'),
+          t('A ridge seen edge-on', 'El relieve visto de perfil'),
           t(
-            'Turn the panel until you can see its edge. A normal map changes how light falls across the ridges. Displacement moves vertices and can change the outline itself. If a ridge disappears at the edge, check whether the mesh has enough vertices to describe it before reaching for a larger texture.',
-            'Gira la chapa hasta ver el canto. El mapa de normales cambia la iluminación de las estrías. El desplazamiento mueve los vértices y puede modificar el contorno. Si una estría desaparece en el borde, comprueba si la malla tiene vértices suficientes para dibujarla antes de cargar una textura de mayor resolución.'
+            'Now follow one raised strip of metal to the edge of the object. A normal map can make the strip catch the light while the outline stays smooth. To put the ridge in the silhouette, I need displacement and enough vertices along that edge to hold the shape.',
+            'Sigue ahora una de las estrías del metal hasta el borde del objeto. Con un mapa de normales, la estría puede captar la luz y dejar el contorno liso. Para que sobresalga también de perfil necesito desplazar la geometría y tener suficientes vértices en el borde.'
           )
         ]
       ],
@@ -72,25 +72,25 @@ export function notes(es: boolean): Note[] {
     },
     {
       slug: 'qrlinker',
-      title: t('Can you scan a QR code in 3D?', '¿Se puede escanear un código QR en 3D?'),
+      title: t('A phone test for a 3D QR code', 'Probar con el móvil un QR en 3D'),
       intro: t(
-        'In QRLinker I turned a QR code into a Three.js texture. The useful test starts when someone points a phone at the result.',
-        'En QRLinker convertí un código QR en una textura de Three.js. La prueba decisiva empieza cuando alguien apunta al resultado con el móvil.'
+        'Putting a QR code on a spinning object in Three.js was fun. Holding up a phone and waiting for the code to come round again is less fun.',
+        'Hacer girar un QR en Three.js tiene su gracia. Esperar con el móvil en alto a que el código vuelva a quedar de frente tiene bastante menos.'
       ),
       art: 'qr',
       sections: [
         [
-          t('One URL, two views', 'Una URL, dos vistas'),
+          t('Keep the original image handy', 'Ten a mano la imagen original'),
           t(
-            'QRLinker generates an image from a URL and loads it as a texture in a 3D scene. The flat image gives me a reference. If a phone reads that image but struggles with the 3D version, I can isolate the effect of the viewing angle or the animation.',
-            'QRLinker genera una imagen a partir de una URL y la carga como textura en una escena 3D. La imagen plana me sirve de referencia. Si el móvil la lee bien y falla con la versión 3D, puedo aislar el efecto del ángulo de visión o del movimiento.'
+            'I generate the flat code from a URL and use it as the texture. Scan that image first. Then scan the stationary object head-on, move to one side and finally start the animation. Keep the phone at the same distance. The first failed scan tells you which change to investigate.',
+            'Genero el QR a partir de una URL y uso la imagen como textura. Escanea primero esa imagen. Prueba después con el objeto quieto y de frente, luego desde un lado y por último en movimiento. Mantén la distancia al móvil. El primer fallo te da una pista de qué ajuste revisar.'
           )
         ],
         [
-          t('Test at the final size', 'Prueba el tamaño definitivo'),
+          t('Leave room around the code', 'Deja espacio alrededor del código'),
           t(
-            'For a sign at an exhibition, I’d print the code at its intended size, leave a clear margin and scan it from where visitors will stand. I’d check the full destination, including the path. On a screen I’d also keep a still version and a clickable link within reach.',
-            'Para un cartel de feria, imprimiría el código a tamaño real, dejaría un margen libre y lo escanearía desde donde se situarán los visitantes. Comprobaría la dirección completa, incluida la ruta. En una pantalla dejaría también a mano una versión estática y un enlace directo.'
+            'One module is the width of a single small square. Leave four modules clear on every side, including where the texture meets the edge of the object. For an exhibition screen, I’d keep a still code visible and give visitors a short address they can type.',
+            'Un módulo equivale al ancho de uno de los cuadrados pequeños. Deja cuatro módulos libres por cada lado, también donde la textura llega al borde del objeto. En la pantalla de una feria mantendría un código fijo a la vista y ofrecería una dirección corta que se pueda teclear.'
           )
         ]
       ],
@@ -100,25 +100,25 @@ export function notes(es: boolean): Note[] {
     },
     {
       slug: 'first-post',
-      title: t('Before building a new dashboard', 'Antes de crear otro panel de control'),
+      title: t('The phone call at shift change', 'La llamada del cambio de turno'),
       intro: t(
-        'A request for a dashboard can hide a handover problem. I’d start product discovery by asking someone to walk me through their last shift.',
-        'Una petición de otro panel puede esconder un problema de relevo. Para definir el producto, empezaría por reconstruir el último cambio de turno.'
+        'If a supervisor asked for a chart of pump alarms, I’d sit in on a handover first. I’m interested in the moment someone reaches for the phone.',
+        'Si me pidieran una gráfica de alarmas de las bombas, antes asistiría a un relevo. Me interesa el momento en que alguien descuelga el teléfono.'
       ),
       art: 'signal',
       sections: [
         [
-          t('Ask for the last example', 'Pide el último ejemplo'),
+          t('The alarm is already on screen', 'La alarma ya está en pantalla'),
           t(
-            'Imagine a supervisor asking for a chart of pump alarms. I’d ask which alarm came up at the last handover, what the incoming team needed to know and where they looked. If they already had the alarm history open, I’d ask what made them pick up the phone.',
-            'Imagina que un supervisor pide una gráfica de alarmas de las bombas. Le preguntaría qué alarma salió en el último relevo, qué necesitaba saber el turno entrante y dónde lo buscó. Si ya tenían abierto el historial, ¿qué les hizo levantar el teléfono?'
+            'In this example, the incoming shift can see when P-07 went into alarm. They call the previous shift to find out whether anyone has gone to inspect it. I’d want to hear the answer. A name, a dispatch time and a promise to call back each suggest a different change to the screen.',
+            'En este ejemplo, el turno entrante ya ve a qué hora saltó la alarma de la P-07. Llaman a sus compañeros para saber si alguien ha salido a revisarla. Escucharía con atención la respuesta. Un nombre, una hora de salida o un «te aviso cuando vuelva» sugieren cambios distintos en la pantalla.'
           )
         ],
         [
-          t('Give the team a decision to test', 'Pon a prueba una decisión concreta'),
+          t('A sketch for the next handover', 'Un boceto para el siguiente relevo'),
           t(
-            'Suppose the call was about who had taken the job. I’d sketch the name of the person handling the alarm and the time of their last update beside it. Then I’d replay the handover with the team. Can the next shift tell which alarms still need someone to take responsibility?',
-            'Supongamos que llamaron para averiguar quién se había hecho cargo. En un boceto, pondría junto a cada alarma el nombre del responsable y la hora de su última actualización. Repetiría el relevo con el equipo. ¿Puede el turno entrante distinguir qué alarmas siguen sin asignar?'
+            'If the missing detail is who took the job, I’d add a name and a last update time to a copy of the alarm list. I’d leave one job unassigned and ask the team to run the handover again. The test is whether they spot the pump still waiting for a visit.',
+            'Si falta saber quién se ha hecho cargo, añadiría un nombre y la hora de la última actualización a una copia de la lista de alarmas. Dejaría una tarea sin asignar y pediría al equipo que repitiera el relevo. Me fijaría en si detectan qué bomba sigue pendiente de visita.'
           )
         ]
       ],
@@ -128,25 +128,25 @@ export function notes(es: boolean): Note[] {
     },
     {
       slug: 'markdown-style-guide',
-      title: t('Where should an MCP tool stop?', '¿Hasta dónde debe llegar una herramienta MCP?'),
+      title: t('An MCP tool for drafting a work order', 'Una herramienta MCP para preparar órdenes de trabajo'),
       intro: t(
-        'A maintenance request is a useful way to design a Model Context Protocol tool. Drafting a work order and assigning a crew have different consequences.',
-        'Al diseñar una herramienta de Model Context Protocol para mantenimiento, ¿cuándo debería pedir confirmación antes de asignar una cuadrilla?'
+        '“Check pump P-17 tomorrow morning.” Two sites have a P-17. I’d want a Model Context Protocol (MCP) tool to catch that before booking a crew.',
+        '«Revisad mañana la bomba P-17». Dos plantas tienen una P-17. Una herramienta de Model Context Protocol (MCP) puede aclararlo antes de asignar la tarea.'
       ),
       art: 'scheduler',
       sections: [
         [
-          t('Make the first call a draft', 'La primera llamada prepara un borrador'),
+          t('Put the site in the draft', 'La planta debe figurar en el borrador'),
           t(
-            'Take a request to inspect pump P-17 tomorrow morning. I’d define a draft tool that takes the site, asset ID and proposed time window. Its response would show the exact pump, local date and time zone. If the site is missing, the assistant can ask for it before anyone gets a job.',
-            'Imagina que alguien pide revisar la bomba P-17 mañana por la mañana. Diseñaría una herramienta que reciba la planta, el identificador del equipo y la franja propuesta. El borrador mostraría la bomba concreta, la fecha local y la zona horaria. Si falta la planta, el asistente puede preguntarla antes de asignar el trabajo.'
+            'I’d make the site a required field alongside the asset ID and the proposed time window. Once the planner chooses a site, the tool can return a draft showing the exact pump, the local date and the time zone. The crew’s calendar stays untouched.',
+            'La planta sería un campo obligatorio junto con el identificador del equipo y la franja horaria. Al elegir la planta, la herramienta devolvería un borrador con la bomba, la fecha local y la zona horaria. La agenda de la cuadrilla seguiría intacta.'
           )
         ],
         [
-          t('What if the schedule changes?', '¿Y si cambia el calendario?'),
+          t('Book the crew twice in a test', 'Una prueba con dos reservas a la misma hora'),
           t(
-            'I’d use a separate action to confirm the reviewed draft. Test it by booking the same crew elsewhere between preview and confirmation. The server should flag the conflict and return the draft for review. A valid tool input can still describe an impossible schedule.',
-            'Usaría otra acción para confirmar el borrador revisado. Para probarla, asignaría la cuadrilla a otra tarea entre la vista previa y la confirmación. El servidor debería señalar el conflicto y devolver el borrador para revisión. Una petición bien formada puede proponer un horario imposible.'
+            'Confirmation would be a separate action. To test it, open a draft and assign the crew to another job in the same time slot before approving it. The server should catch the conflict when it tries to reserve the slot and send the draft back to the planner.',
+            'Reservaría una segunda acción para confirmar la orden. Para probarla, abre el borrador y asigna la cuadrilla a otra tarea en esa misma franja antes de aprobarlo. Al intentar reservar la hora, el servidor debería detectar el conflicto y devolver el borrador a quien planifica el trabajo.'
           )
         ]
       ],
@@ -156,25 +156,25 @@ export function notes(es: boolean): Note[] {
     },
     {
       slug: 'third-post',
-      title: t('What does an integration cost to keep?', '¿Cuánto cuesta mantener una integración?'),
+      title: t('The cost of a weekly equipment report', 'Lo que cuesta un informe semanal de equipos'),
       intro: t(
-        'Before committing to an AI integration, I’d compare a recurring task with and without it, including setup, corrections and support.',
-        'Antes de invertir en una integración con IA, compararía una tarea recurrente con y sin ella, contando la configuración, las correcciones y el soporte.'
+        'A script can draft a report in seconds. The expensive part may be the Friday afternoon a maintenance lead spends tracking down missing readings.',
+        'Un script prepara el borrador en segundos. Lo caro puede ser la tarde del viernes que dedica el responsable de mantenimiento a buscar los datos que faltan.'
       ),
       art: 'signal',
       sections: [
         [
-          t('Count completed reports', 'Cuenta los informes terminados'),
+          t('Stop the clock at approval', 'Para el reloj al aprobar el informe'),
           t(
-            'Consider an assistant that drafts a weekly equipment report. Time the current process from opening the data to approving the report. Repeat with the assistant on a comparable week. Include the time spent checking values, fixing omissions and following up on missing readings.',
-            'Piensa en un asistente que prepara el informe semanal de equipos. Mide el proceso actual desde la consulta de los datos hasta la aprobación. Repite la prueba con el asistente en una semana comparable. Incluye el tiempo de revisar cifras, corregir omisiones y localizar las lecturas que faltan.'
+            'I’d pick a past week and give both methods the same readings, gaps and all. For each report I’d count the time spent preparing it, checking the figures and resolving discrepancies. A reviewer should apply the same acceptance criteria to both versions.',
+            'Elegiría una semana ya cerrada y usaría los mismos datos, con sus lagunas, para preparar el informe a mano y con el script. Contaría el tiempo de elaboración, revisión de cifras y resolución de discrepancias. Aplicaría el mismo criterio para aprobar ambas versiones.'
           )
         ],
         [
-          t('Find the break-even point', 'Calcula el umbral de rentabilidad'),
+          t('The quiet weeks count too', 'El soporte también se paga en semanas tranquilas'),
           t(
-            'Subtract the cost of each assisted report from the cost of doing it manually, including review time in both. If there’s a saving, add monthly support costs to one month’s share of setup costs. Divide that sum by the saving per report. Would the team use enough reports each month to cover the cost?',
-            'Resta al coste de cada informe manual el del informe asistido, incluida la revisión en ambos. Si hay ahorro, suma el soporte mensual y la parte de la puesta en marcha que corresponde a ese mes. Divide esa suma por el ahorro por informe y compara el volumen necesario con la demanda real antes de ampliar el piloto.'
+            'Take the saving per approved report, after review and running costs, and multiply it by the number the team actually issues each month. That gives you a monthly budget for support and recovering the initial investment. If it falls short, I’d find out why readings go missing before automating the report.',
+            'Multiplica el ahorro por informe aprobado, descontando la revisión y el coste de ejecución, por los informes que el equipo emite al mes. Ese es el margen para pagar el soporte y recuperar la inversión inicial. Si se queda corto, empezaría por investigar por qué faltan lecturas.'
           )
         ]
       ],

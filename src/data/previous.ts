@@ -8,24 +8,24 @@ export function previous(es: boolean): Case[] {
       path: '/CasesStudy/gisizebim/',
       company: 'Becolve Digital · 2024–2025',
       title: 'GISize BIM',
-      h1: t('Finding one component in a large BIM model', 'Encontrar una pieza en un modelo BIM de gran tamaño'),
+      h1: t('The valve behind the wall', 'La válvula que queda detrás del muro'),
       intro: t(
-        'An operator knows which valve to inspect. On screen, it sits behind a wall and three runs of pipe. How do you get from its name to a clear view of the connections?',
-        'Un operador sabe qué válvula quiere revisar. En pantalla, un muro y tres tuberías le impiden verla. ¿Cómo pasar del nombre de la válvula a una vista clara de sus conexiones?'
+        'Isolate a valve in a BIM model and the pipes you need to trace disappear. Sometimes the most useful control is the one that hides just the wall.',
+        'Al aislar una válvula en un modelo BIM, desaparecen las tuberías que querías seguir. A veces basta con poder ocultar el muro.'
       ),
       role: t('Lead frontend developer', 'Responsable de frontend'),
       contribution: t(
-        'I led frontend work on the move to the browser. I built the visibility controls in the model tree and worked with the design team on a shared set of CSS variables so we could adjust the interface across components.',
-        'Lideré el desarrollo del frontend en la migración al navegador. Implementé los controles de visibilidad del árbol del modelo y trabajé con el equipo de diseño en un sistema de variables CSS para ajustar la interfaz en varios componentes a la vez.'
+        'I led frontend development as we brought GISize BIM to the browser. I built the controls for showing and hiding elements in the model tree. Working with the design team, I used shared CSS variables so a single adjustment could carry across the interface.',
+        'Dirigí el desarrollo del frontend durante la migración de GISize BIM a la web. Incorporé al árbol del modelo los controles para mostrar y ocultar elementos. Con el equipo de diseño adopté variables CSS compartidas para aplicar un mismo ajuste en toda la interfaz.'
       ),
-      question: t('Which geometry should the browser draw?', '¿Qué geometría tiene que dibujar el navegador?'),
+      question: t('What the camera can decide', 'Lo que puede decidir la cámara'),
       decision: t(
-        'I used Three.js to skip geometry outside the camera’s view. Inside that view, the operator makes the call. They can hide a wall from the tree and keep the adjacent pipes visible for context.',
-        'Con Three.js descarté del renderizado la geometría que quedaba fuera del campo de la cámara. Dentro de ese campo decide el operador. Desde el árbol puede ocultar un muro y conservar a la vista las tuberías cercanas.'
+        'I used Three.js to skip geometry outside the camera’s field of view. The wall in this example is squarely in frame. Only the person inspecting the valve knows it’s in the way. That’s where the tree earns its screen space.',
+        'Usé Three.js para descartar la geometría que quedaba fuera del campo de visión. El muro del ejemplo está justo delante de la cámara. Solo quien revisa la válvula sabe que estorba. Para eso merece la pena reservarle espacio al árbol.'
       ),
       limit: t(
-        'Skipping a draw call saves rendering work. The model can still occupy memory. I would test navigation and memory separately on the hardware operators actually use.',
-        'Evitar dibujar una pieza ahorra trabajo de renderizado, aunque la pieza puede seguir ocupando memoria. Evaluaría la navegación y el uso de memoria por separado en los equipos de los operadores.'
+        'Hidden geometry can still occupy memory. On a workstation with little to spare, I’d measure peak memory while loading the model as well as frame times while moving through it.',
+        'La geometría oculta puede seguir en memoria. En un equipo con pocos recursos mediría tanto el pico de memoria al abrir el modelo como el tiempo que tarda en dibujar cada fotograma al recorrerlo.'
       ),
       art: 'building',
       action: t('Explore the GISize BIM module', 'Ver el módulo GISize BIM en inglés'),
@@ -37,24 +37,24 @@ export function previous(es: boolean): Case[] {
       path: '/CasesStudy/gisizemaps/',
       company: 'Becolve Digital · 2024',
       title: 'GISize Maps',
-      h1: t('Putting an industrial alarm on the map', 'Situar una alarma industrial en el mapa'),
+      h1: t('A pump alarm on the far bank', 'Una alarma al otro lado del río'),
       intro: t(
-        'A pump raises an alarm. The tag tells the operator which pump changed state. To send someone out, they also need to know where it sits in the network.',
-        'Salta una alarma en una bomba. El identificador permite saber qué equipo ha cambiado de estado. Para enviar a un técnico también hay que localizarlo en la red.'
+        'In this example, the alarm list tells a dispatcher that pump P-07 needs attention. The map shows the crew where to cross the river to reach it.',
+        'En este ejemplo, la alarma identifica la bomba P-07. Al técnico que sale a revisarla, el plano le indica por dónde cruzar el río.'
       ),
       role: t('Lead frontend developer', 'Responsable de frontend'),
       contribution: t(
-        'I led the frontend work to bring the map from AVEVA’s Operations Management Interface (OMI) to web browsers. I wrote step-by-step guides for integrators and operators and put them inside the interface, alongside parameter explanations and troubleshooting advice.',
-        'Lideré el desarrollo del frontend para llevar el mapa de la interfaz de operaciones de AVEVA (OMI) al navegador. Escribí guías paso a paso para integradores y operadores y las incorporé a la interfaz, con explicaciones de los parámetros y soluciones a problemas frecuentes.'
+        'I led frontend development as we extended GISize Maps from AVEVA’s Operations Management Interface (OMI) to the web. I also wrote the guides for integrators and operators. They could look up a parameter or troubleshoot a configuration from inside the application.',
+        'Me encargué del frontend cuando ampliamos GISize Maps para que funcionara tanto en la interfaz de operaciones de AVEVA (OMI) como en la web. También escribí las guías para integradores y operadores. Podían consultar un parámetro o resolver dudas de configuración desde la propia aplicación.'
       ),
-      question: t('What should change when a reading arrives?', '¿Qué debería cambiar cuando llega una lectura?'),
+      question: t('The map stays put as the alarm changes', 'El plano permanece, la alarma cambia'),
       decision: t(
-        'I integrated WMS map layers with Leaflet. The map provides the geography. Industrial graphics represent the equipment, so a change in pump status can appear in place while the operator keeps the surrounding network in view.',
-        'Integré capas cartográficas WMS con Leaflet. El mapa aporta el contexto geográfico y los gráficos industriales representan los equipos. Así, el operador puede ver cómo cambia el estado de la bomba sin perder de vista el resto de la red.'
+        'I used Leaflet to bring in map layers over WMS. We drew the equipment as industrial graphics on top. That lets the pump symbol change as an alarm comes in while the operator keeps the same view of the network.',
+        'Con Leaflet integré capas de cartografía servidas por WMS. Encima situamos los símbolos de los equipos. Al llegar la alarma cambia el símbolo de la bomba y el operador conserva la misma vista de la red.'
       ),
       limit: t(
-        'A marker can look convincing even if it points to the wrong pump. Before handover, I would check the asset identifier and coordinates together with the team that maintains the network.',
-        'Un marcador puede parecer correcto y señalar otra bomba. Antes de entregar el mapa, comprobaría el identificador y las coordenadas de cada activo con el equipo que mantiene la red.'
+        'Swap two pump IDs and the map will look just as plausible. Before handing it over, I’d ask a technician to match each marker to the equipment register and check the location against what they know from the field.',
+        'Si intercambias los identificadores de dos bombas, el plano sigue pareciendo correcto. Antes de entregarlo, contrastaría los marcadores con el inventario y pediría a un técnico que revisara las ubicaciones que conoce sobre el terreno.'
       ),
       art: 'map',
       action: t('Explore the GISize geospatial module', 'Ver el módulo geoespacial de GISize en inglés'),
@@ -66,24 +66,24 @@ export function previous(es: boolean): Case[] {
       path: '/CasesStudy/gisizescheduler/',
       company: 'Becolve Digital · 2023–2025',
       title: 'GISize Scheduler & Sequencer',
-      h1: t('When a shift changes, what happens to the sequence?', '¿Qué ocurre con la secuencia al cambiar de turno?'),
+      h1: t('Rescheduling a shift inspection', 'Una inspección cambia de hora'),
       intro: t(
-        'Imagine a team moving a recurring inspection to a later shift for a holiday. They need to change the start time while keeping every step in the same order.',
-        'Imagina que, por un festivo, el equipo traslada una inspección periódica al turno de tarde. Necesita cambiar la hora de inicio y mantener el orden de todos los pasos.'
+        'A holiday moves the inspection from three to four. Rewriting the procedure for a one-hour change would make it easy to miss a step.',
+        'Por un festivo, la inspección pasa de las tres a las cuatro. Si hubiera que rehacer el procedimiento para moverlo una hora, sería fácil dejarse un paso.'
       ),
       role: t('Frontend developer and UI/UX designer', 'Desarrollador frontend y diseñador de interfaces'),
       contribution: t(
-        'I redesigned the scheduling interface and implemented calendar features in the web portal. The team’s module let operators define recurring plans and start a sequence from a calendar event, a trigger or a manual request.',
-        'Rediseñé la interfaz de planificación e implementé funciones de calendario en el portal web. El módulo del equipo permitía definir planes periódicos e iniciar una secuencia desde el calendario, mediante una señal o a petición del operador.'
+        'I redesigned the planning interface and built calendar features for the GISize web portal. Our team supported several ways to start the same sequence. An operator could run it on demand, set it to repeat or let a signal trigger it.',
+        'Rediseñé la interfaz de planificación y desarrollé funciones de calendario para el portal web de GISize. En el módulo que hicimos, el operador podía iniciar una secuencia a mano, programar su repetición o dejar que una señal la activase.'
       ),
-      question: t('Which part of the plan needs to change?', '¿Qué parte del plan hay que modificar?'),
+      question: t('One sequence, several ways to start it', 'Una secuencia con varios puntos de partida'),
       decision: t(
-        'The calendar sets the start time. The sequence defines what follows. In the inspection example, recording the reading still comes before reviewing it, even when the calendar moves the inspection by several hours.',
-        'El calendario fija el inicio. La secuencia determina qué viene después. En el ejemplo de la inspección, primero hay que registrar la lectura para poder revisarla, aunque el calendario retrase la inspección varias horas.'
+        'We kept the start time in the calendar and the order of work in the sequence. In this example the technician logs a reading at 16:00 for review at 17:00. Next week the usual schedule can resume with the same steps intact.',
+        'El calendario fija la hora de inicio y la secuencia conserva el orden de las tareas. En el ejemplo, el técnico anota la lectura a las 16:00 para que se revise a las 17:00. La semana siguiente puede recuperar el horario habitual con los mismos pasos.'
       ),
       limit: t(
-        'A scheduled start tells you when work is due. To show that the inspection actually finished, the interface would need confirmation from the system executing the steps.',
-        'La hora programada indica cuándo está prevista la tarea. Para mostrar que la inspección ha terminado, la interfaz necesitaría la confirmación del sistema que ejecuta los pasos.'
+        'At 17:05 I’d still want to see a record of the review. The calendar tells me it was due. Marking it complete requires confirmation from whoever did the work or the system that ran it.',
+        'A las 17:05 buscaría constancia de la revisión. El calendario solo indica que ya era la hora. Para darla por terminada hace falta que la confirme quien la hizo o el sistema que la ejecutó.'
       ),
       art: 'scheduler',
       action: t('See how GISize schedules operations', 'Ver el planificador de GISize en inglés'),
@@ -95,24 +95,24 @@ export function previous(es: boolean): Case[] {
       path: '/CasesStudy/zentcore/',
       company: 'Zentinel MDS · 2023',
       title: 'ZentCore',
-      h1: t('From an MQTT message to a machine’s history', 'De un mensaje MQTT al historial de una máquina'),
+      h1: t('The gap in a machine’s pressure history', 'Un hueco en el historial de presión'),
       intro: t(
-        'A technician sees a pressure reading on a dashboard. Has it been climbing all shift, or did it just jump? To answer that, the team needs a history of readings from the same sensor.',
-        'Un técnico consulta la presión en un panel. ¿Lleva todo el turno subiendo o acaba de dar un salto? Para responder necesita el historial de lecturas del mismo sensor.'
+        'Join the two circles in the chart and the pressure looks almost steady. Leave the gap and a technician can see where the readings stopped.',
+        'Si unes los dos círculos de la gráfica, parece que la presión apenas ha variado. El hueco indica dónde dejaron de llegar lecturas.'
       ),
       role: t('Full-stack developer', 'Desarrollador full stack'),
       contribution: t(
-        'I built the web interface for configuring data channels and worked on the path from an MQTT message to a Grafana chart. Our team used sensors to collect signals from industrial machinery while it kept running.',
-        'Desarrollé la interfaz web para configurar canales de datos y trabajé en el recorrido del mensaje MQTT hasta la gráfica de Grafana. El equipo usó sensores para captar señales de las máquinas mientras seguían en marcha.'
+        'At Zentinel MDS we collected readings from industrial machinery while it was running. I built the web interface for configuring channels, connected sensors over MQTT and integrated Grafana so the team could follow a signal through a shift.',
+        'En Zentinel MDS recogíamos lecturas de las máquinas en marcha. Desarrollé la interfaz web para configurar los canales, conecté sensores por MQTT e integré Grafana para consultar la evolución de una señal a lo largo del turno.'
       ),
-      question: t('How do you keep a reading tied to its source?', '¿Cómo mantener el vínculo entre la lectura y su origen?'),
+      question: t('Following a channel back to the sensor', 'Seguir el rastro de una lectura'),
       decision: t(
-        'I used InfluxDB for time series and PostgreSQL for relational data. Grafana could plot readings for one channel over a shift. Keeping the two stores in sync meant paying close attention to channel identifiers.',
-        'Usé InfluxDB para las series temporales y PostgreSQL para los datos relacionales. Grafana permitía ver la evolución de un canal a lo largo del turno. Para mantener la coherencia entre las dos bases de datos, había que cuidar los identificadores de cada canal.'
+        'I used InfluxDB for time series and PostgreSQL for relational data. With a gap like this, I’d check the last timestamp for that channel in InfluxDB, then look for the next message on its MQTT topic. That helps locate the break.',
+        'Usé InfluxDB para las series temporales y PostgreSQL para los datos relacionales. Ante un hueco así, consultaría la hora de la última muestra del canal en InfluxDB y buscaría el siguiente mensaje en su tema MQTT. Con esas dos pistas acotaría dónde se pierden las lecturas.'
       ),
       limit: t(
-        'A flat line could mean steady pressure or a sensor that stopped reporting. In the linked example, you can see how I handle a reading that has gone stale.',
-        'Una línea plana puede indicar presión estable o un sensor que ha dejado de enviar datos. En el ejemplo enlazado puedes ver cómo trato una lectura que ha perdido vigencia.'
+        'A missing sample tells us very little about pressure in the pipe. I built a separate Three.js example where you can let a reading expire and see what happens to the model.',
+        'Mientras faltan muestras, seguimos sin saber qué presión había en la tubería. Preparé un ejemplo aparte en Three.js para que puedas dejar caducar una lectura y ver qué ocurre en el modelo.'
       ),
       art: 'signal',
       action: t('Follow a simulated MQTT reading in Three.js', 'Seguir una lectura MQTT simulada en Three.js'),

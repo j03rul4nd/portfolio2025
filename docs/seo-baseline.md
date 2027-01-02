@@ -16,18 +16,18 @@ Chromium headless en Windows, sesión independiente por URL, altura 900 px, DPR 
 
 | URL y ancho | Bytes en producción anterior | Bytes en preview local | Solicitudes observadas | LCP observado antes / local | CLS observado antes / local |
 | --- | ---: | ---: | --- | --- | --- |
-| / · 375 | 3.308.233 | 155.458 | 37 / 8 | 3.556 / 184 ms | 0 / 0 |
-| / · 1440 | 3.308.621 | 246.116 | 37 / 8 | 764 / 172 ms | 0,00007 / 0,00206 |
-| /CasesStudy/gisizebim/ · 375 | 1.163.136 | 80.527 | 14 / 6 | 648 / 76 ms | 0 / 0 |
-| /CasesStudy/gisizebim/ · 1440 | 775.214 | 95.441 | 14 / 6 | 632 / 116 ms | 0,00008 / 0,00096 |
+| / · 375 | 3.308.233 | 510.899 | 37 / 14 | 3.556 / 208 ms | 0 / 0 |
+| / · 1440 | 3.308.621 | 736.119 | 37 / 14 | 764 / 204 ms | 0,00007 / 0,02051 |
+| /CasesStudy/gisizebim/ · 375 | 1.163.136 | 138.012 | 14 / 9 | 648 / 100 ms | 0 / 0 |
+| /CasesStudy/gisizebim/ · 1440 | 775.214 | 180.000 | 14 / 9 | 632 / 128 ms | 0,00008 / 0,00575 |
 
-El servidor, la compresión y la latencia difieren. Estos resultados describen la carga observada y no predicen el LCP de producción. En disco, public/ pasa de 7.972.115 bytes a unos 1,21 MB. Se eliminaron imágenes de plantilla y material de facturación, el iframe Spline, dos fuentes redundantes, la carga global de MapLibre, Chart.js y React y el componente de facturas. Se sirven variantes WebP locales, tamaño reservado, prioridad alta para el almacén, carga diferida en contenido posterior y controles HTML sin exigir un motor 3D. Las escenas completas se abren fuera del portfolio por decisión del lector.
+El servidor, la compresión y la latencia difieren. Estos resultados describen la carga observada y no predicen el LCP de producción. En disco, public/ pasa de 7.972.115 bytes a 6.445.892 bytes, incluidos 3.686.511 bytes de vídeo bajo demanda. Se eliminaron imágenes de plantilla y material de facturación, el iframe Spline, dos fuentes redundantes, la carga global de MapLibre, Chart.js y React y el componente de facturas. Se sirven variantes WebP locales, tamaño reservado, prioridad alta para la imagen del Hotel Vela en portada, carga diferida en contenido posterior y controles HTML sin exigir un motor 3D. Las escenas completas se abren fuera del portfolio por decisión del lector.
 
 ## Comprobaciones
 
 - Node 22.15.0 y npm 11.3.0. Build de partida con 18 páginas. `npm run check` en la rama nueva supera cuatro pruebas de IFC y telemetría y genera 43 HTML, incluida la 404. La comprobación de TypeScript estricta de los módulos de datos también pasa.
 - `node scripts/audit.mjs --external` detectó cero incidencias en HTML, enlaces internos, anclas, assets, metadatos, idioma, JSON-LD, sitemap, robots, RSS y profundidad. La sintaxis y los tipos esperados se validaron localmente. La aparición de resultados enriquecidos queda fuera del alcance de esta prueba.
-- Se solicitaron las 32 URL externas con GET y seguimiento de redirecciones. 31 devolvieron 200. LinkedIn devolvió 999 al cliente automático. El enlace coincide con el perfil público de GitHub. Revisarlo manualmente tras la publicación. Un 200 de entrada no garantiza disponibilidad futura, datos en directo ni capacidad de renderizado de la GPU.
+- Se solicitaron las 34 URL externas con GET y seguimiento de redirecciones. 33 devolvieron 200. LinkedIn devolvió 999 al cliente automático. El enlace coincide con el perfil público de GitHub. Revisarlo manualmente tras la publicación. Un 200 de entrada no garantiza disponibilidad futura, datos en directo ni capacidad de renderizado de la GPU.
 - `node scripts/browser.mjs` recorrió 43 destinos en Chromium a 375, 768 y 1440 px, tomó 129 capturas y ejecutó axe a 375 y 1440 px. También probó contenido sin JS a 320 px, movimiento reducido, teclado, idioma, atrás, correo, escenas, vehículos, ventiladores y simulación MQTT. Sin incidencias detectadas en la última pasada.
 - `node scripts/reading.mjs` recorrió 42 rutas en WebKit 27.2 y Chromium 159 con interacción táctil, ancho 390, orientación horizontal 844, espaciado modificado y tamaño de raíz al 200 % en escritorio. Sin desbordamiento detectado. Se corrigieron el nombre accesible de EN/ES, la identificación de enlaces en la fuente de Envalira, la cuadrícula que sobresalía en móvil y el texto de la ficha AGV. Faltan Safari físico, lector de pantalla y pruebas con personas. Las herramientas automáticas no certifican conformidad integral.
 - En la demo publicada de almacén se abrió Fleet en escritorio y móvil. AGV-01, 03 y 04 compartían D2 en la muestra observada. Un destino compartido no confirma espera. La portada ilustra una instantánea con posiciones recreadas. El estado del visor externo cambia con el tiempo.
@@ -39,6 +39,10 @@ Antes de pedir una conversación, un responsable técnico puede comprobar produc
 
 No se encontró un proveedor de analítica conectado al sitio ni acceso a datos de Search Console en esta sesión. El evento local `portfolio:event` solo emite nombre, ruta sin consulta, idioma e identificador de proyecto cuando procede. Ningún destino de analítica está activo. Los pasos de verificación, consentimiento y seguimiento están en [el plan de 90 días](seo-90-days.md). No se ha modificado el dominio, indexación ni producción.
 
+En la segunda pasada, la prueba del tema oscuro cubrió diez rutas representativas con axe. El recorrido de la portada reprodujo la película, giró la maqueta, cambió de disciplina y comprobó que la película no se solicitase antes de abrirla. Se verificaron también la animación de los depósitos y la ampliación de la captura de GISize BIM. Se corrigieron los eventos del puntero de la película, un error del inicializador en páginas sin visor y el contraste de la ola bajo el texto en el tema claro.
+
 ## Capturas
+
+[Arquitectura](portfolio/screens/vela-0.webp) · [Estructura](portfolio/screens/vela-1.webp) · [Instalaciones](portfolio/screens/vela-2.webp)
 
 [Inicio anterior](portfolio/screens/antes.webp) · [Inicio actual](portfolio/screens/inicio.webp) · [Móvil anterior](portfolio/screens/antes-movil.webp) · [Móvil actual](portfolio/screens/inicio-movil.webp) · [Página completa en WebKit](portfolio/screens/webkit-es.webp) · [Caso IFC en español](portfolio/screens/ifc.webp)

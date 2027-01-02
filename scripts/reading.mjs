@@ -26,6 +26,10 @@ for(const [engine,binary] of [[webkit,process.env.WEBKIT_BIN],[chromium,process.
       await check('phone')
       if([0,16,20,22,35,40].includes(i))await p.screenshot({path:'.qa/reading/'+engine.name()+i+'.jpg',quality:80,fullPage:true})
       if(path==='/es/'){
+        for(const id of ['layer-1','layer-2','layer-0']){
+          await p.locator('label[for="'+id+'"]').tap()
+          assert.ok(await p.locator('#'+id).isChecked())
+        }
         for(const i of [0,1,2,3,4,5]){
           await p.locator('label[for="v'+i+'"]').tap()
           assert.ok(await p.locator('#v'+i).isChecked())

@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro'
+import {translator} from '../data/site'
+const {es}=Astro.props
+const t=translator(es)
+---
+<a href="/film/viewer.mp4" class="reel">
+  <span><Icon name="play" size={18}/></span>
+  {t('Watch the film','Ver la película')} <small>00:23</small>
+</a>
+<dialog aria-label="IFC Viewer Online">
+  <div><span>IFC Viewer Online</span><form method="dialog"><button aria-label={t('Close film','Cerrar película')}><Icon name="dismiss"/></button></form></div>
+  <video controls playsinline preload="none" src="/film/viewer.mp4" width="1280" height="720" aria-describedby="description" aria-label={t('Silent architectural film','Película de arquitectura sin sonido')}></video>
+  <p id="description">{t('The floors of Wukang Mansion separate, glow green and slide back together. The camera pulls away from Shanghai Tower as the city lights come on. Silent renders.', 'Las plantas de Wukang Mansion se separan, se iluminan en verde y vuelven a encajar. La cámara se aleja de Shanghai Tower mientras se encienden las luces de la ciudad. Recreación sin sonido.')}</p>
+  <p><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://www.ifcvieweronline.eu/media/film/CREDITS.txt">{t('Credits','Créditos')}</a></p>
+</dialog>
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('.reel').forEach(reel=>{
+    const film=reel.nextElementSibling as HTMLDialogElement
+    const video=film.querySelector('video')!
+    reel.addEventListener('click',e=>{
+      if(!film.showModal||e.ctrlKey||e.metaKey||e.shiftKey)return
+      e.preventDefault()
+      video.poster='/film/viewer.webp'
+      film.showModal()
+      video.play().catch(()=>{})
+    })
+    film.addEventListener('close',()=>{video.pause();reel.focus({preventScroll:true})})
+    film.addEventListener('click',e=>{if(e.target===film)film.close()})
+  })
+</script>
+<style>
+  .reel,.reel span,dialog div{display:flex;align-items:center}
+  .reel{width:max-content;max-width:100%;font-size:.98rem;gap:.9rem;margin-top:clamp(1.35rem,3vw,3rem);flex-wrap:wrap;font-weight:510}
+  small{font:.77rem var(--mono);color:var(--muted)}
+  .reel span{position:relative;width:52px;height:52px;border-radius:50%;border:1px solid currentColor;justify-content:center;color:var(--accent)}
+  .reel span:before{content:'';position:absolute;inset:-5px;border:1px solid transparent;border-top-color:currentColor;border-radius:50%;transform:rotate(35deg)}
+  .reel:hover span{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+  .reel:hover span:before{border-top-color:var(--accent);transform:rotate(250deg)}
+  dialog{width:min(90vw,1140px);max-width:100%;background:#081420;color:white;border:0;padding:0}
+  dialog::backdrop{background:#020a15eb}
+  dialog div{justify-content:space-between;padding-left:1rem}
+  button{width:48px;height:48px}
+  video{display:block;width:100%;height:auto;max-height:68svh;background:black}
+  dialog p{font-size:.9rem;color:#c5d5e5;margin:1rem}
+  dialog a{text-decoration:underline}
+  @media(max-width:740px){.reel span{width:42px;height:42px}.reel{font-size:.9rem;margin-top:1.1rem}}
+  @media(prefers-reduced-motion:no-preference){
+    .reel span,.reel span:before{transition:all .55s var(--ease)}
+    dialog[open]{animation:film .32s var(--ease)}
+    @keyframes film{from{opacity:0;transform:scale(.97) translateY(8px)}}
+  }
+</style>
